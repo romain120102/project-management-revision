@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S2 · Scoping & structuring — PM Revision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-chap="2">
+<div class="layout">
+<aside class="toc" aria-label="Sections"></aside>
+<main>
+
+<header class="chap-head">
+  <div class="eyebrow">Session 2</div>
+  <h1>Scoping &amp; structuring</h1>
+  <p class="lede">From an objective to a scope baseline, then to a target operating model, then to deliverables, and finally to a Work Breakdown Structure (WBS).</p>
+  <div class="legend"><span class="chip key">★ Must know</span><span class="chip ex">Example</span><span class="chip fr">🇫🇷 Français</span><span class="chip trap">⚠ Trap</span><span class="chip mi">Good to know</span></div>
+</header>
+
+<div class="box fr"><span class="tag">🇫🇷 Le fil du chapitre</span>
+  <p>On part du <strong>périmètre</strong> (ce qu'on fait / ne fait pas), on décrit <strong>comment l'activité tournera</strong> le jour J (le TOM), on transforme ça en <strong>livrables</strong> concrets, puis on découpe les livrables en <strong>paquets de travail et tâches</strong> (la WBS). La WBS sert ensuite à faire le Gantt (S3) et le budget (S4).</p>
+  <p style="font-family:var(--mono);font-size:.9rem">Objective → Scope → TOM → Deliverables → WBS → (Gantt, budget)</p>
+</div>
+
+<h2 id="scope">Project scope</h2>
+<div class="box key"><span class="tag">★ Must know</span>
+  <p><mark>Scope</mark> defines the agreed limits of the project: <strong>what will be delivered, what will not, and how completion will be accepted.</strong></p>
+  <p>Scope = an <strong>agreement</strong>: a shared finish line before execution starts. It turns ambition into boundaries the team can plan, estimate and control.</p>
+  <p class="big-rule">Scope is the baseline used to plan, budget and control change.</p>
+</div>
+<figure class="fig">
+<svg viewBox="0 0 560 260" role="img" aria-label="Scope boundary">
+  <rect x="5" y="5" width="550" height="250" rx="14" fill="#F0F1F3" stroke="#9CA3AF" stroke-dasharray="6 4"/>
+  <text x="20" y="30" font-family="Archivo" font-weight="800" font-size="13" fill="#6B7280">OUTSIDE SCOPE · excluded work, future ideas</text>
+  <rect x="45" y="45" width="470" height="190" rx="12" fill="#FFF4DE" stroke="#C27803"/>
+  <text x="60" y="68" font-family="Archivo" font-weight="800" font-size="13" fill="#C27803">AT THE EDGE · limits, dependencies</text>
+  <rect x="85" y="82" width="390" height="138" rx="10" fill="#ECEBF8" stroke="#3D348B" stroke-width="2"/>
+  <text x="100" y="106" font-family="Archivo" font-weight="800" font-size="14" fill="#3D348B">INSIDE THE BOUNDARY</text>
+  <g font-family="Atkinson Hyperlegible" font-size="13" fill="#14213D">
+    <text x="100" y="134"><tspan font-weight="700">Deliverables</tspan> · outputs and capabilities</text>
+    <text x="100" y="162"><tspan font-weight="700">Requirements</tspan> · conditions they must meet</text>
+    <text x="100" y="190"><tspan font-weight="700">Acceptance</tspan> · proof of completion</text>
+  </g>
+</svg>
+<figcaption>Control question during the project: "are we still building the agreed result?"</figcaption>
+</figure>
+
+<h3>From objective to scope statement: 5 steps</h3>
+<div class="flow">
+  <div class="step"><b>Clarify value</b>Why now? What result?</div>
+  <div class="step"><b>Identify needs</b>Stakeholders, must-have needs</div>
+  <div class="step"><b>Define outputs</b>Deliverables, milestones, WBS</div>
+  <div class="step"><b>Set boundaries</b>In / out, assumptions, constraints</div>
+  <div class="step"><b>Validate acceptance</b>Sign-off, change-control rule</div>
+</div>
+<div class="box key"><span class="tag">★ Must know · the scope statement contains</span>
+  <p>Objective · deliverables · requirements · <strong>exclusions</strong> · assumptions · constraints · <strong>acceptance criteria</strong> · <strong>change-control rule</strong>.</p>
+  <p>If an answer is unclear, refine the scope <em>before</em> estimating.</p>
+</div>
+
+<div class="box ex"><span class="tag">Example · scope of the repo clearing MVP</span>
+  <p><strong>Objective:</strong> launch a controlled first release of cleared repo for selected buy-side clients, with approved controls and pilot readiness. <em>A strong scope is credible enough to launch, and narrow enough to deliver.</em></p>
+  <div class="tbl-wrap"><table>
+    <tr><th>In scope (MVP)</th><th>Out of scope (later)</th><th>Acceptance criteria</th></tr>
+    <tr><td>Pilot buy-side segment<br>Repo product + pricing<br>CCP of choice and operating model<br>Controls + readiness</td><td>All clients and CCPs<br>Bespoke client builds<br>House repo activity<br>Global rollout</td><td>Sponsor approves baseline<br>Risk / Legal sign-off<br>Ops + IT tests passed<br>Pilot clients confirmed</td></tr>
+  </table></div>
+  <p>Core deliverables: scope statement · operating model · workstream plan · risk controls · pilot launch plan.</p>
+</div>
+
+<h2 id="scope-creep">Scope creep &amp; change control</h2>
+<div class="box key"><span class="tag">★ Must know</span>
+  <p><mark>Scope creep</mark>: work grows beyond the agreed baseline <strong>without a formal decision on its impact</strong>. Unapproved work is added, but the baseline (deadline, budget, team) is not updated while expectations quietly increase.</p>
+  <p><span class="formula">baseline + extras (unapproved) = <span class="hl">scope creep</span></span></p>
+  <div class="vs" style="margin:8px 0 0">
+    <div><h4>Common triggers</h4><ol><li>Informal stakeholder requests</li><li>Unclear exclusions</li><li>Late "must-have" needs</li></ol></div>
+    <div><h4>What it damages</h4><ul><li><strong>Time</strong> (same deadline)</li><li><strong>Cost</strong> (same budget)</li><li><strong>Quality</strong> (same capacity)</li></ul></div>
+  </div>
+</div>
+<h3>Change control</h3>
+<div class="flow">
+  <div class="step"><b>Capture</b>Formal change request</div>
+  <div class="step"><b>Assess impact</b>Value, cost, timing, risk</div>
+  <div class="step"><b>Decide</b>Sponsor / SteerCo</div>
+  <div class="step"><b>Update</b>Baseline, plan, budget</div>
+</div>
+<p><strong>No change enters the plan until value, impact and decision owner are explicit.</strong> Rule: no informal promises.</p>
+
+<div class="box ex"><span class="tag">Example · the hedge fund request</span>
+  <p>A major hedge fund asks the bank to add <strong>real-time margin analytics and direct API connectivity</strong> before the first launch. It could strengthen the business case, but it was not in the MVP scope.</p>
+  <p><strong>Answer: yes, it is scope creep</strong> unless Sponsor / SteerCo approve a formal trade-off. New API build, analytics, controls, legal review and procedures are outside the approved baseline.</p>
+  <ul><li><strong>Time:</strong> pilot launch delay · <strong>Cost:</strong> extra IT / vendor effort · <strong>Risk:</strong> legal + ops review · <strong>Quality:</strong> less MVP testing</li></ul>
+  <p><strong>PM response:</strong> 1. capture a formal change request → 2. assess value, cost, timing, risk → 3. escalate options to Sponsor / SteerCo → 4. approve a trade-off or defer to backlog.</p>
+  <p><strong>Recommended decision:</strong> protect the MVP launch; put API and analytics in the backlog unless the sponsor approves extra budget and timeline.</p>
+</div>
+<div class="box fr"><span class="tag">🇫🇷 En français</span>
+  <p>Le <strong>scope creep</strong> (« dérive du périmètre »), c'est quand on accepte petit à petit des demandes en plus « parce que c'est pas grand-chose », sans changer ni la date ni le budget. Le chef de projet ne dit pas « non » : il dit « oui, <em>mais</em> voici l'impact, c'est au sponsor de décider ».</p>
+</div>
+
+<h2 id="tom">Target Operating Model (TOM)</h2>
+<div class="box key"><span class="tag">★ Must know</span>
+  <p>The <mark>TOM</mark> is the <strong>blueprint for how the business will run</strong>. It turns the project scope into the decisions, processes, roles, technology and controls needed to operate safely.</p>
+  <div class="cols" style="margin:8px 0 0">
+    <div class="card"><h4>What it defines</h4><p>Client journey · decision rights · end-to-end (E2E) flow · controls + KPIs</p></div>
+    <div class="card"><h4>What it connects</h4><p>MVP scope baseline · Product, Ops, Risk, Legal, IT · data, platforms, vendors · pilot launch → BAU handover</p></div>
+    <div class="card"><h4>What it is NOT</h4><p>Not only an org chart · not a tech design · not every exception · not a substitute for decisions</p></div>
+  </div>
+  <p><strong>Output:</strong> day-one TOM blueprint = service model · roles/RACI · process map · controls · KPIs · open decisions.</p>
+</div>
+<div class="box fr"><span class="tag">🇫🇷 En français</span>
+  <p>Le TOM, c'est la <strong>photo de l'organisation cible</strong> : « une fois le projet fini, qui fait quoi, avec quels outils, quels contrôles ? ». <strong>BAU</strong> = <em>Business As Usual</em>, l'activité courante (les opérations). <strong>RACI</strong> = tableau qui dit qui est <em>Responsible</em> (fait), <em>Accountable</em> (décide/valide), <em>Consulted</em>, <em>Informed</em>.</p>
+</div>
+
+<h3>Six design dimensions</h3>
+<div class="box mi"><span class="tag">Good to know · details</span>
+  <div class="cols">
+    <div class="card"><h4>1 · Capabilities &amp; services</h4><p>Integrated business–IT chain; core vs commodity; buy / build / outsource; standard vs BU-specific</p></div>
+    <div class="card"><h4>2 · Organisation &amp; governance</h4><p>Speed vs stability; centralised vs decentralised; product / customer centricity</p></div>
+    <div class="card"><h4>3 · Tools &amp; technology</h4><p>Modular architecture, automation, harmonisation, IT landscape mastery</p></div>
+    <div class="card"><h4>4 · Sourcing</h4><p>Internal + external multi-sourcing; country, skills, cost targets, SLAs; supplier performance</p></div>
+    <div class="card"><h4>5 · People &amp; skills</h4><p>Size and capacity; multidisciplinary teams; T-shaped profiles; leadership + culture</p></div>
+    <div class="card"><h4>6 · Performance management</h4><p>Team objectives / key results; control mechanisms; investments + financial management</p></div>
+  </div>
+  <p>Know the 6 names; the bullet details are less likely to be asked.</p>
+</div>
+
+<div class="box ex"><span class="tag">Example · day-one TOM for repo sponsored clearing</span>
+  <p>Day-one TOM: selected clients, one CCP, agreed service model, named owners, tested hand-offs and go/no-go evidence.</p>
+  <div class="tbl-wrap"><table>
+    <tr><th>Dimension</th><th>To define</th></tr>
+    <tr><td>Service</td><td>Clients, products, cut-offs</td></tr>
+    <tr><td>Governance</td><td>Sponsor / SteerCo decisions</td></tr>
+    <tr><td>Process</td><td>Trade capture to settlement</td></tr>
+    <tr><td>Controls</td><td>Limits, reconciliations, escalation</td></tr>
+  </table></div>
+  <p><strong>MVP answer:</strong> 1. freeze client + product eligibility · 2. name the RACI across FO, Ops, Risk, Legal, IT + CCP · 3. test trade-to-settlement hand-offs · 4. approve controls, KPIs + escalation. <strong>Rule: if not tested, not in the TOM.</strong></p>
+</div>
+
+<figure class="fig">
+<svg viewBox="0 0 720 190" role="img" aria-label="End-to-end operational flow">
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3D348B"/></marker></defs>
+  <g font-family="Archivo" font-weight="700" font-size="13" text-anchor="middle">
+    <rect x="10" y="20" width="140" height="60" rx="8" fill="#ECEBF8" stroke="#3D348B"/><text x="80" y="45" fill="#3D348B">VENUE</text><text x="80" y="64" font-size="11" font-weight="400" fill="#14213D">trade executed, matched</text>
+    <rect x="190" y="20" width="140" height="60" rx="8" fill="#ECEBF8" stroke="#3D348B"/><text x="260" y="45" fill="#3D348B">BANK</text><text x="260" y="64" font-size="11" font-weight="400" fill="#14213D">capture + validate</text>
+    <rect x="370" y="20" width="140" height="60" rx="8" fill="#ECEBF8" stroke="#3D348B"/><text x="440" y="45" fill="#3D348B">CCP</text><text x="440" y="64" font-size="11" font-weight="400" fill="#14213D">clear + margin</text>
+    <rect x="550" y="20" width="160" height="60" rx="8" fill="#ECEBF8" stroke="#3D348B"/><text x="630" y="45" fill="#3D348B">SETTLEMENT</text><text x="630" y="64" font-size="11" font-weight="400" fill="#14213D">cash + securities</text>
+  </g>
+  <line x1="150" y1="50" x2="188" y2="50" stroke="#3D348B" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="330" y1="50" x2="368" y2="50" stroke="#3D348B" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="510" y1="50" x2="548" y2="50" stroke="#3D348B" stroke-width="2" marker-end="url(#ar)"/>
+  <rect x="10" y="105" width="700" height="72" rx="8" fill="#FDECEE" stroke="#D7263D"/>
+  <text x="24" y="126" font-family="Archivo" font-weight="800" font-size="12" fill="#D7263D">CONTROL LAYER · basic checks to run the service safely</text>
+  <g font-family="Atkinson Hyperlegible" font-size="12" fill="#14213D">
+    <text x="24" y="148">Risk limits + monitoring</text><text x="260" y="148">Monitoring: KPIs + alerts</text><text x="480" y="148">Accounting: booking + recs</text>
+    <text x="24" y="168">Legal: docs + rules</text><text x="260" y="168">Capital: RWA impact</text><text x="480" y="168">Exceptions: breaks escalated</text>
+  </g>
+</svg>
+<figcaption>Operational E2E flow of one sponsored cleared repo trade. Next step: link each owner to deliverables, evidence and acceptance criteria.</figcaption>
+</figure>
+
+<h2 id="deliverables">Deliverables</h2>
+<div class="box key"><span class="tag">★ Must know</span>
+  <p>A <mark>deliverable</mark> is a <strong>reviewable work product</strong>, not just work performed. It can be read, tested, approved, used, handed over or audited.</p>
+  <p><span class="formula">Deliverable = <span class="hl">tangible output</span> + <span class="hl">accountable owner</span> + <span class="hl">acceptance evidence</span></span></p>
+  <h4>The 4 tests of a good deliverable</h4>
+  <ol>
+    <li><strong>Named output</strong>: a specific artefact, pack, runbook, decision log, report or sign-off.</li>
+    <li><strong>Clear owner</strong>: one accountable owner; contributors support but do not dilute ownership.</li>
+    <li><strong>Acceptance criteria</strong>: what "done" means and who approves it.</li>
+    <li><strong>Evidence of readiness</strong>: proof it can be used in day-one operations, controls or governance.</li>
+  </ol>
+</div>
+<div class="box trap"><span class="tag">⚠ Exam trap · task ≠ deliverable</span>
+  <p><strong>Task asks: "what do we do?"</strong> (activity, manages effort). <strong>Deliverable asks: "what can be accepted?"</strong> (output, manages outcomes).</p>
+  <p>Rule of thumb: <strong>if it cannot be reviewed or accepted, it is probably a task.</strong></p>
+  <div class="tbl-wrap"><table>
+    <tr><th>Task (activity)</th><th>Deliverable (output)</th><th>Why it matters</th></tr>
+    <tr><td>Run a workshop</td><td>Signed-off service model</td><td>Evidence of scope and service promises</td></tr>
+    <tr><td>Discuss RACI</td><td>Approved RACI / owner map</td><td>Named accountability</td></tr>
+    <tr><td>Configure reporting</td><td>Buy-side client reporting pack</td><td>Usable reports on day one</td></tr>
+    <tr><td>Review risk limits</td><td>Risk-limit control procedure</td><td>Control can be monitored and escalated</td></tr>
+    <tr><td>Hold settlement testing</td><td>Settlement + accounting test evidence</td><td>Proof the trade can settle and be booked</td></tr>
+  </table></div>
+</div>
+
+<h3>Turning the TOM into deliverables</h3>
+<div class="flow">
+  <div class="step"><b>Target TOM</b>What must be true?</div>
+  <div class="step"><b>Current state</b>What exists today?</div>
+  <div class="step"><b>Gap</b>What changes?</div>
+  <div class="step"><b>Deliverable</b>What is accepted?</div>
+</div>
+<p><strong>Every TOM gap becomes a deliverable, a decision, or a non-MVP backlog item.</strong></p>
+
+<div class="box ex"><span class="tag">Example · deliverables from the operating model</span>
+  <div class="tbl-wrap"><table>
+    <tr><th>Deliverable</th><th>Owner</th><th>Acceptance evidence</th></tr>
+    <tr><td>Legal client contract / clearing addendum</td><td>Legal + PB front office</td><td>Signed contract, legal approval recorded</td></tr>
+    <tr><td>Client + account structure design pack</td><td>PB operations + client service</td><td>Eligibility approved, account mapping signed off</td></tr>
+    <tr><td>Trade capture and risk-limit control procedure</td><td>PB operations + risk</td><td>Sample trade captured, breach path tested</td></tr>
+    <tr><td>Pre-trade monitoring and escalation path</td><td>Risk + operations</td><td>Limit monitoring live, breach actions agreed</td></tr>
+    <tr><td>CCP clearing and margin runbook</td><td>Clearing ops + risk</td><td>CCP acceptance confirmed, margin call tested</td></tr>
+    <tr><td>Capital treatment sign-off</td><td>Risk + compliance</td><td>Compliance sign-off on capital treatment</td></tr>
+    <tr><td>Settlement and accounting reconciliation pack</td><td>Settlement + finance</td><td>Test settled, booking and recs evidenced</td></tr>
+    <tr><td>Accounting treatment memo and approval</td><td>Finance team</td><td>Finance sign-off</td></tr>
+    <tr><td>Buy-side client reporting pack</td><td>Reporting + client service</td><td>Sample report approved, timing agreed</td></tr>
+  </table></div>
+</div>
+
+<h2 id="wbs">Work Breakdown Structure (WBS)</h2>
+<div class="box key"><span class="tag">★ Must know</span>
+  <p>A <mark>WBS</mark> turns accepted deliverables into <strong>manageable work packages</strong> that can be owned, planned and evidenced.</p>
+  <p class="big-rule">Deliverable = what must exist. Work package = the manageable work to create it.</p>
+  <h4>Simple rules</h4>
+  <ul>
+    <li><strong>Start with the deliverable</strong>, not a long task list.</li>
+    <li><strong>Break until it is ownable</strong>: each package has one accountable lead.</li>
+    <li><strong>Keep it outcome-based</strong>: name the output, then list the activities.</li>
+    <li><strong>Connect to evidence</strong>: every package needs review, sign-off or test proof.</li>
+  </ul>
+</div>
+<figure class="fig">
+<svg viewBox="0 0 720 250" role="img" aria-label="WBS hierarchy">
+  <g font-family="Archivo" font-weight="700" font-size="12" text-anchor="middle">
+    <rect x="240" y="8" width="240" height="38" rx="8" fill="#14213D"/><text x="360" y="25" fill="#fff">PROJECT OUTCOME</text><text x="360" y="39" fill="#C9D1E3" font-weight="400" font-size="10">Day-one sponsored clearing readiness</text>
+    <g fill="#3D348B">
+      <rect x="10" y="78" width="165" height="36" rx="7"/><rect x="190" y="78" width="165" height="36" rx="7"/><rect x="370" y="78" width="165" height="36" rx="7"/><rect x="550" y="78" width="160" height="36" rx="7"/>
+    </g>
+    <g fill="#fff" font-size="11"><text x="92" y="100">Legal + onboarding</text><text x="272" y="100">Execution + controls</text><text x="452" y="100">Clearing + capital</text><text x="630" y="100">Settlement, finance + reports</text></g>
+    <g fill="#ECEBF8" stroke="#3D348B"><rect x="190" y="140" width="165" height="34" rx="6"/><rect x="550" y="140" width="160" height="34" rx="6"/></g>
+    <g fill="#14213D" font-size="10.5" font-weight="700"><text x="272" y="161">Trade capture + limit checks</text><text x="630" y="161">Accounting treatment memo</text></g>
+    <g fill="#fff" stroke="#9CA3AF"><rect x="190" y="198" width="165" height="44" rx="6"/><rect x="550" y="198" width="160" height="44" rx="6"/></g>
+    <g fill="#3B4663" font-size="9.5" font-weight="400"><text x="272" y="215">specs → sign-off → build</text><text x="272" y="231">→ test → sign-off</text><text x="630" y="215">draft → review → sign-off</text><text x="630" y="231">→ committee</text></g>
+  </g>
+  <g stroke="#9CA3AF" stroke-width="1.5" fill="none">
+    <path d="M360 46 V62 H92 V78 M360 62 H630 V78 M272 62 V78 M452 62 V78"/>
+    <path d="M272 114 V140 M630 114 V140 M272 174 V198 M630 174 V198"/>
+  </g>
+  <g font-family="JetBrains Mono" font-size="10" fill="#6B7280"><text x="10" y="135">workstreams ↑</text><text x="10" y="165">deliverables →</text><text x="10" y="222">tasks →</text></g>
+</svg>
+<figcaption>Outcome → workstreams → deliverables → tasks. Each branch still points back to its deliverable and its sign-off.</figcaption>
+</figure>
+
+<h3>From deliverables to WBS: 5 steps</h3>
+<div class="flow">
+  <div class="step"><b>Confirm deliverable</b></div>
+  <div class="step"><b>Group by workstream</b></div>
+  <div class="step"><b>Break into tasks</b></div>
+  <div class="step"><b>Identify dependencies</b></div>
+  <div class="step"><b>Assign owner + evidence</b></div>
+</div>
+<div class="box trap"><span class="tag">⚠ Exam trap</span>
+  <p><strong>Do not start with tasks.</strong> Start by mapping deliverables to accountable workstreams; that is the WBS backbone. And do not lose the acceptance test: each branch points back to its deliverable and sign-off.</p>
+</div>
+
+<div class="box ex"><span class="tag">Example · two task breakdowns (reused in S3 and S4)</span>
+  <h4>Trade capture + limit checks</h4>
+  <div class="flow">
+    <div class="step"><b>Create the specs</b>FO Business Analyst</div>
+    <div class="step"><b>Sign off the specs</b>FO + Risk</div>
+    <div class="step"><b>Develop the build</b>IT</div>
+    <div class="step"><b>Test the build</b>IT / QA</div>
+    <div class="step"><b>Sign off completion</b>FO + Risk</div>
+  </div>
+  <h4>Accounting treatment memo</h4>
+  <div class="flow">
+    <div class="step"><b>Draft the memo</b>Business Analyst</div>
+    <div class="step"><b>Review the draft</b>Project Manager</div>
+    <div class="step"><b>Review &amp; sign off</b>Accountant / Financial Controller</div>
+    <div class="step"><b>Committee validation</b>Relevant committee (if required)</div>
+  </div>
+  <p>Also: Legal contract → work packages: draft contract pack, review and comments, client signature, evidence archive. Owner: Legal; proof: signed agreement; dependency: account setup.</p>
+</div>
+
+<h2 id="quiz">Self-test</h2>
+<div class="quiz">
+  <details><summary>What three things does a scope define?</summary><div>What will be delivered, what will not (exclusions), and how completion will be accepted (acceptance criteria).</div></details>
+  <details><summary>List the contents of a scope statement.</summary><div>Objective, deliverables, requirements, exclusions, assumptions, constraints, acceptance criteria, change-control rule.</div></details>
+  <details><summary>Define scope creep and give the 4 steps of change control.</summary><div>Work grows beyond the baseline without a formal decision on impact. Change control: capture → assess impact → decide → update.</div></details>
+  <details><summary>Is "hold a workshop on RACI" a deliverable?</summary><div>No, it is a task (an activity). The deliverable is the "approved RACI / owner map": it can be reviewed and accepted.</div></details>
+  <details><summary>Give the formula of a deliverable.</summary><div>Tangible output + accountable owner + acceptance evidence.</div></details>
+  <details><summary>What is a TOM and what is it NOT?</summary><div>The blueprint for how the business will run (decisions, processes, roles, technology, controls). Not only an org chart, not a tech design, not every exception, not a substitute for decisions.</div></details>
+  <details><summary>Where should a WBS start?</summary><div>From deliverables grouped into workstreams, never from a random task list.</div></details>
+</div>
+
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

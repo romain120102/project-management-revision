@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S7 · Execution & team management — PM Revision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-chap="7">
+<div class="layout">
+<aside class="toc" aria-label="Sections"></aside>
+<main>
+
+<header class="chap-head">
+  <div class="eyebrow">Session 7</div>
+  <h1>Execution &amp; team management</h1>
+  <p class="lede">Planning is done; now the project lives or dies on how you lead the team. Five models to know: situational leadership, Tuckman, Thomas-Kilmann, DISC and ADKAR, plus KPIs.</p>
+  <div class="legend"><span class="chip key">★ Must know</span><span class="chip ex">Example</span><span class="chip fr">🇫🇷 Français</span><span class="chip trap">⚠ Trap</span><span class="chip mi">Good to know</span></div>
+</header>
+
+<div class="box mi"><span class="tag">Good to know · what changes at execution</span>
+  <p>Plans meet reality (estimates get tested; people, not Gantt bars, deliver) · friction appears (priorities, personalities, pressure) · the PM's job shifts from <strong>designing to driving</strong>. The PM now owns: direction (a style per person), a healthy team (forming → performing), honest signals (KPIs) and change.</p>
+</div>
+
+<div class="box fr"><span class="tag">🇫🇷 Les 5 modèles du chapitre en une ligne</span>
+  <ul>
+    <li><strong>Situational leadership</strong> : comment je dirige <em>une personne</em> (selon sa compétence et sa confiance).</li>
+    <li><strong>Tuckman</strong> : les étapes de vie <em>d'une équipe</em>.</li>
+    <li><strong>Thomas-Kilmann</strong> : comment je gère <em>un conflit</em>.</li>
+    <li><strong>DISC</strong> : comment je <em>communique</em> selon le profil de la personne.</li>
+    <li><strong>ADKAR</strong> : comment je fais <em>adopter un changement</em> aux utilisateurs.</li>
+  </ul>
+</div>
+
+<h2 id="leadership">Situational leadership</h2>
+<div class="box key"><span class="tag">★ Must know</span>
+  <p>The best style depends on how <strong>ready (skill)</strong> and <strong>confident</strong> the person is for the task. No single style is best: great PMs flex.</p>
+</div>
+<figure class="fig">
+<svg viewBox="0 0 700 210" role="img" aria-label="Situational leadership styles">
+  <defs><linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#D7263D"/><stop offset="1" stop-color="#1B8A5A"/></linearGradient></defs>
+  <rect x="10" y="168" width="680" height="8" rx="4" fill="url(#gl)"/>
+  <text x="10" y="198" font-family="JetBrains Mono" font-size="11" fill="#3B4663">low skill · needs direction</text>
+  <text x="690" y="198" text-anchor="end" font-family="JetBrains Mono" font-size="11" fill="#3B4663">high skill + motivation · autonomous</text>
+  <g font-family="Archivo" text-anchor="middle">
+    <rect x="10" y="10" width="160" height="140" rx="10" fill="#FDECEE" stroke="#D7263D"/>
+    <text x="90" y="38" font-weight="800" font-size="16" fill="#D7263D">DIRECTING</text>
+    <rect x="183" y="10" width="160" height="140" rx="10" fill="#FFF4DE" stroke="#C27803"/>
+    <text x="263" y="38" font-weight="800" font-size="16" fill="#C27803">COACHING</text>
+    <rect x="356" y="10" width="160" height="140" rx="10" fill="#EAF0FD" stroke="#2F5DD3"/>
+    <text x="436" y="38" font-weight="800" font-size="16" fill="#2F5DD3">SUPPORTING</text>
+    <rect x="529" y="10" width="161" height="140" rx="10" fill="#E7F6EE" stroke="#1B8A5A"/>
+    <text x="609" y="38" font-weight="800" font-size="16" fill="#1B8A5A">DELEGATING</text>
+  </g>
+  <g font-family="Atkinson Hyperlegible" font-size="12" fill="#14213D" text-anchor="middle">
+    <text x="90" y="66">Low skill, high need</text><text x="90" y="86">→ clear, specific</text><text x="90" y="102">instructions</text><text x="90" y="128" fill="#6B7280">"Here's how, step by step"</text>
+    <text x="263" y="66">Growing skill</text><text x="263" y="86">→ explain the why,</text><text x="263" y="102">build judgement</text><text x="263" y="128" fill="#6B7280">"Here's why we do it"</text>
+    <text x="436" y="66">Capable but unsure</text><text x="436" y="86">→ share decisions,</text><text x="436" y="102">boost confidence</text><text x="436" y="128" fill="#6B7280">"What do you think?"</text>
+    <text x="609" y="66">Skilled + motivated</text><text x="609" y="86">→ hand over</text><text x="609" y="102">ownership, step back</text><text x="609" y="128" fill="#6B7280">"It's yours"</text>
+  </g>
+</svg>
+</figure>
+<div class="box ex"><span class="tag">Example · match the style</span>
+  <div class="tbl-wrap"><table>
+    <tr><th>Situation</th><th>Style</th><th>Why</th></tr>
+    <tr><td>Junior BA, unsure how to document the trade-capture flow</td><td><strong>Directing</strong></td><td>Low skill, low confidence: give steps, check often</td></tr>
+    <tr><td>Experienced IT lead, has delivered similar builds</td><td><strong>Delegating</strong></td><td>High skill, high confidence: hand over, stay available</td></tr>
+    <tr><td>Finance BA, skilled but rattled after the S4 slip</td><td><strong>Supporting</strong></td><td>High skill, low confidence: reassure, share the decision</td></tr>
+    <tr><td>Capable developer who waits for you to make every call</td><td><strong>Coaching</strong></td><td>Building judgement: explain why, then widen ownership</td></tr>
+  </table></div>
+  <p>Same person, different task, different day: expect to move between all four styles.</p>
+</div>
+
+<h2 id="tuckman">Team dynamics: Tuckman's stages</h2>
+<div class="box key"><span class="tag">★ Must know</span>
+  <div class="flow" style="margin-bottom:6px">
+    <div class="step"><b>Forming</b>Polite and unsure → set direction, roles, ground rules</div>
+    <div class="step"><b>Storming</b>Friction over roles and approach → face it, don't suppress it</div>
+    <div class="step"><b>Norming</b>Norms settle → reinforce what works, build trust</div>
+    <div class="step"><b>Performing</b>Autonomous and productive → delegate, protect focus</div>
+  </div>
+  <p class="big-rule">Storming is normal, not failure. Leading the team through it is the whole point.</p>
+</div>
+<div class="box fr"><span class="tag">🇫🇷 En français</span>
+  <p>Une équipe neuve passe par : la <strong>politesse</strong> (forming), les <strong>frictions</strong> (storming), l'installation de <strong>règles communes</strong> (norming), puis l'<strong>efficacité</strong> (performing). Remarque : le style de leadership suit la même logique, on dirige beaucoup au début, on délègue à la fin.</p>
+</div>
+<div class="box mi"><span class="tag">Good to know</span><p>Tuckman later added a 5th stage, <strong>adjourning</strong> (the team disbands at project end). It's not in the slides, but it's useful if a question mentions project closure.</p></div>
+
+<h2 id="conflict">Handling conflict: Thomas-Kilmann</h2>
+<div class="box key"><span class="tag">★ Must know · the 5 modes</span>
+  <div class="tbl-wrap"><table>
+    <tr><th>Mode</th><th>What it is</th><th>When to use it</th></tr>
+    <tr><td><strong>Competing</strong></td><td>Stand firm</td><td>Fast, vital calls (safety, compliance)</td></tr>
+    <tr><td><strong>Collaborating</strong></td><td>Solve it together</td><td>Important, lasting issues (default when time allows)</td></tr>
+    <tr><td><strong>Compromising</strong></td><td>Split the difference</td><td>When time is short</td></tr>
+    <tr><td><strong>Avoiding</strong></td><td>Step back</td><td>Trivial issues or cooling-off moments</td></tr>
+    <tr><td><strong>Accommodating</strong></td><td>Yield</td><td>When the relationship matters more than the issue</td></tr>
+  </table></div>
+  <p><strong>Diagnose first</strong>: how important is the issue vs the relationship? <strong>Name it early</strong>. Don't over-avoid: unspoken conflict festers and re-erupts.</p>
+</div>
+<figure class="fig">
+<svg viewBox="0 0 520 300" role="img" aria-label="Thomas-Kilmann grid">
+  <line x1="60" y1="260" x2="500" y2="260" stroke="#14213D" stroke-width="1.5"/><line x1="60" y1="260" x2="60" y2="15" stroke="#14213D" stroke-width="1.5"/>
+  <text x="280" y="290" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#3B4663">COOPERATIVENESS (satisfy the other) →</text>
+  <text x="20" y="140" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#3B4663" transform="rotate(-90 20 140)">ASSERTIVENESS (satisfy yourself) →</text>
+  <g font-family="Archivo" font-weight="800" font-size="14" text-anchor="middle">
+    <rect x="75" y="25" width="130" height="44" rx="8" fill="#FDECEE" stroke="#D7263D"/><text x="140" y="52" fill="#D7263D">Competing</text>
+    <rect x="355" y="25" width="130" height="44" rx="8" fill="#E7F6EE" stroke="#1B8A5A"/><text x="420" y="52" fill="#1B8A5A">Collaborating</text>
+    <rect x="215" y="118" width="130" height="44" rx="8" fill="#FFF4DE" stroke="#C27803"/><text x="280" y="145" fill="#C27803">Compromising</text>
+    <rect x="75" y="200" width="130" height="44" rx="8" fill="#F0F1F3" stroke="#9CA3AF"/><text x="140" y="227" fill="#6B7280">Avoiding</text>
+    <rect x="355" y="200" width="130" height="44" rx="8" fill="#EAF0FD" stroke="#2F5DD3"/><text x="420" y="227" fill="#2F5DD3">Accommodating</text>
+  </g>
+</svg>
+<figcaption>The two axes come from the standard Thomas-Kilmann model (not drawn in the slides, but they make the 5 modes easy to remember).</figcaption>
+</figure>
+<div class="box ex"><span class="tag">Example · FO desk vs Compliance</span>
+  <p>The FO desk wants speed; Compliance wants a full control review before go-live. Both escalate to you.</p>
+  <ul>
+    <li><strong>FO desk interest:</strong> hit the committed go-live and start clearing revenue.</li>
+    <li><strong>Compliance interest:</strong> avoid an unreviewed control gap that lands on them.</li>
+    <li><strong>Best mode: collaborate</strong>: both needs are vital and the relationship is long-term.</li>
+    <li><strong>The move:</strong> phase go-live: launch reviewed flows first, finish the rest under a dated plan. Both sponsors sign it.</li>
+  </ul>
+  <p><em>Competing would have won a battle and lost a sponsor.</em></p>
+</div>
+
+<h2 id="disc">DISC: how people prefer to work</h2>
+<div class="box key"><span class="tag">★ Must know</span>
+  <p>DISC maps behaviour on two axes: <strong>Pace</strong> (fast &amp; outspoken vs steady &amp; reflective) and <strong>Focus</strong> (task &amp; logic vs people &amp; feelings). It's a hint on how to communicate, <strong>not a label</strong>.</p>
+</div>
+<figure class="fig">
+  <div class="matrix">
+    <div class="ylab">PACE: reflective → fast</div>
+    <div class="cell c-red"><b>D · Dominance</b>Direct, results-driven.<br><em>Be brief, lead with outcomes.</em></div>
+    <div class="cell c-amb"><b>I · Influence</b>Enthusiastic, social.<br><em>Be warm, allow discussion.</em></div>
+    <div class="cell c-blu"><b>C · Compliance</b>Precise, analytical.<br><em>Be accurate, give detail.</em></div>
+    <div class="cell c-grn"><b>S · Steadiness</b>Calm, supportive.<br><em>Be patient, give reassurance.</em></div>
+    <div class="xlab">FOCUS: task ← → people</div>
+  </div>
+  <figcaption>Top = fast (decide quickly, push under pressure, like change). Bottom = reflective (gather input, check, prefer routine). Left = task, right = people.</figcaption>
+</figure>
+<div class="box ex"><span class="tag">Example · a blend</span>
+  <p>Most people are a blend of two. <strong>High D + high C</strong>: decides fast but wants it right, argues on data, little patience for a vague answer. The same message lands differently for a D (give the result) and a C (give the detail).</p>
+</div>
+<div class="box trap"><span class="tag">⚠ Exam trap</span>
+  <p>In DISC, <strong>C = Compliance</strong> (some books say Conscientiousness), not "Control". And <strong>don't label people</strong> by DISC: it's a communication hint, not a box.</p>
+</div>
+
+<h2 id="kpis">Monitoring &amp; KPIs</h2>
+<div class="box key"><span class="tag">★ Must know</span>
+  <div class="vs" style="margin:0">
+    <div><h4>What to measure</h4><ul><li><strong>Schedule</strong>: milestones hit vs planned; SPI</li><li><strong>Cost</strong>: spend vs budget; CPI, reserve drawn</li><li><strong>Quality</strong>: defects, rework, control sign-offs passed</li><li><strong>Team &amp; risk</strong>: capacity, morale, open high risks</li></ul></div>
+    <div><h4>A good KPI is</h4><ul><li><strong>Specific</strong>: one clear number</li><li><strong>Measurable</strong>: data you can collect each period</li><li><strong>Actionable</strong>: a red reading triggers a known response</li><li><strong>Owned</strong>: one person accountable</li></ul></div>
+  </div>
+  <p>A handful of live, owned KPIs beats a dashboard nobody reads.</p>
+</div>
+<div class="box ex"><span class="tag">Example · the KPI dashboard</span>
+  <div class="tbl-wrap"><table>
+    <tr><th>KPI</th><th>Target</th><th>Red threshold</th><th>Owner</th><th>Cadence</th></tr>
+    <tr><td>Schedule (SPI)</td><td>≥ 0.95</td><td>&lt; 0.90</td><td>PM</td><td>Weekly</td></tr>
+    <tr><td>Cost (CPI)</td><td>≥ 0.95</td><td>&lt; 0.90</td><td>PM</td><td>Weekly</td></tr>
+    <tr><td>Control sign-offs</td><td>100% by gate</td><td>Any gate missed</td><td>PM</td><td>At each gate</td></tr>
+    <tr><td>Open high risks</td><td>≤ 3</td><td>&gt; 5</td><td>PM</td><td>Weekly</td></tr>
+    <tr><td>Team capacity</td><td>≥ 90% booked</td><td>&lt; 75%</td><td>Resource lead</td><td>Fortnightly</td></tr>
+  </table></div>
+  <p>The red column is the point: every KPI names the moment you must step in.</p>
+</div>
+
+<h2 id="adkar">Change management: ADKAR</h2>
+<div class="box key"><span class="tag">★ Must know</span>
+  <p>A change only pays off when people actually work the new way. <strong>Deployment is a date; adoption is a journey.</strong></p>
+  <div class="flow" style="margin-bottom:0">
+    <div class="step"><b>Awareness</b>Explain why the change is happening, and why now</div>
+    <div class="step"><b>Desire</b>What's in it for them; handle resistance</div>
+    <div class="step"><b>Knowledge</b>Train on the new process and tools</div>
+    <div class="step"><b>Ability</b>Support real use</div>
+    <div class="step"><b>Reinforcement</b>Embed and reward it</div>
+  </div>
+</div>
+<div class="box fr"><span class="tag">🇫🇷 En français</span>
+  <p>ADKAR = <strong>A</strong>wareness (je sais pourquoi on change) → <strong>D</strong>esire (j'ai envie) → <strong>K</strong>nowledge (je sais comment faire) → <strong>A</strong>bility (j'arrive à le faire en vrai) → <strong>R</strong>einforcement (ça devient l'habitude). Si on saute « Desire », les gens sont formés mais reviennent discrètement à l'ancienne méthode.</p>
+</div>
+<div class="box ex"><span class="tag">Example · the go-live change plan</span>
+  <div class="tbl-wrap"><table>
+    <tr><th>Step</th><th>Action</th></tr>
+    <tr><td>Awareness</td><td>Brief the desk on why clearing moves in-house and the go-live date</td></tr>
+    <tr><td>Desire</td><td>Show the win (faster settlement, less manual work); hear concerns</td></tr>
+    <tr><td>Knowledge</td><td>Hands-on training on the new capture-to-clearing flow</td></tr>
+    <tr><td>Ability</td><td>Floor support and a fallback for the first live week</td></tr>
+    <tr><td>Reinforcement</td><td>Track an adoption KPI, fix friction fast, celebrate the first clean cycle</td></tr>
+  </table></div>
+</div>
+
+<div class="box mi"><span class="tag">Good to know · do's and don'ts</span>
+  <div class="dodont">
+    <div class="do"><ul><li>Flex your leadership style</li><li>Expect and lead storming</li><li>Brief a D and a C differently</li><li>Watch a few live KPIs; act when one goes red</li><li>Drive adoption, not just deployment</li></ul></div>
+    <div class="dont"><ul><li>Use one style for everyone</li><li>Suppress conflict</li><li>Label people by DISC</li><li>Drown in metrics</li><li>Confuse go-live with done</li></ul></div>
+  </div>
+</div>
+
+<h2 id="quiz">Self-test</h2>
+<div class="quiz">
+  <details><summary>An expert, motivated team member: which leadership style?</summary><div>Delegating.</div></details>
+  <details><summary>A skilled person who has lost confidence after a failure?</summary><div>Supporting: reassure and share the decision.</div></details>
+  <details><summary>Give Tuckman's 4 stages in order.</summary><div>Forming → Storming → Norming → Performing.</div></details>
+  <details><summary>Which conflict mode for an urgent compliance/safety decision? For an important long-term issue?</summary><div>Competing for fast vital calls; collaborating for important, lasting issues.</div></details>
+  <details><summary>What do D, I, S, C stand for?</summary><div>Dominance, Influence, Steadiness, Compliance.</div></details>
+  <details><summary>What are the 4 qualities of a good KPI?</summary><div>Specific, measurable, actionable, owned.</div></details>
+  <details><summary>Spell out ADKAR.</summary><div>Awareness, Desire, Knowledge, Ability, Reinforcement.</div></details>
+</div>
+
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

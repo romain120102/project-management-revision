@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S6 · Stakeholders & communication — PM Revision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-chap="6">
+<div class="layout">
+<aside class="toc" aria-label="Sections"></aside>
+<main>
+
+<header class="chap-head">
+  <div class="eyebrow">Session 6</div>
+  <h1>Stakeholders &amp; communication</h1>
+  <p class="lede">Map the people (power / interest), plan who hears what, set up governance and reporting, and manage expectations honestly.</p>
+  <div class="legend"><span class="chip key">★ Must know</span><span class="chip ex">Example</span><span class="chip fr">🇫🇷 Français</span><span class="chip trap">⚠ Trap</span><span class="chip mi">Good to know</span></div>
+</header>
+
+<h2 id="stakeholders">Who your stakeholders are</h2>
+<div class="box key"><span class="tag">★ Must know</span>
+  <p>A <mark>stakeholder</mark> is anyone who <strong>can affect the project or is affected by it</strong> (power over, or a stake in, the outcome: sponsor, desk, regulator). A <strong>bystander</strong> is merely aware: no leverage and no real interest.</p>
+  <p class="big-rule">Projects rarely fail on the tech; they fail on people not aligned.</p>
+</div>
+<p><strong>Why it pays off:</strong> faster decisions (the right people are briefed before you need a yes) · fewer surprises (concerns surface early, not at the steering committee) · protected scope (aligned sponsors defend the plan under pressure).</p>
+<h3>The stakeholder cycle</h3>
+<div class="flow loop">
+  <div class="step"><b>Identify</b>Everyone who can affect or is affected</div>
+  <div class="step"><b>Analyse</b>Rate power and interest</div>
+  <div class="step"><b>Engage</b>Tailor communication per quadrant</div>
+  <div class="step"><b>Monitor</b>Re-check as roles and sentiment shift</div>
+</div>
+<p>Same logic as the risk loop: a cycle repeated as the project (and the people) change.</p>
+
+<h2 id="grid">The power / interest grid</h2>
+<div class="box key"><span class="tag">★ Must know · Mendelow's grid</span>
+  <p><strong>Power</strong>: can they change scope, budget, priorities or approvals? · <strong>Interest</strong>: how much do they care about the day-to-day outcome?</p>
+  <p>The <strong>position</strong> decides the engagement level, not the job title.</p>
+</div>
+<figure class="fig">
+  <div class="matrix">
+    <div class="ylab">POWER →</div>
+    <div class="cell c-amb"><b>KEEP SATISFIED</b>High power, low interest. Brief enough to keep their backing; don't let them turn.<br><span class="dot">Compliance &amp; Risk</span><span class="dot">Regulator / CCP</span></div>
+    <div class="cell c-red"><b>MANAGE CLOSELY</b>High power, high interest. Your inner circle: engage fully on decisions and detail.<br><span class="dot">Executive Sponsor</span><span class="dot">FO desk head</span></div>
+    <div class="cell c-gry"><b>MONITOR</b>Low power, low interest. Light touch, re-check periodically.<br><span class="dot">Other trading desks</span></div>
+    <div class="cell c-blu"><b>KEEP INFORMED</b>Low power, high interest. Willing helpers: regular updates, use their energy.<br><span class="dot">Finance BA + IT</span><span class="dot">Operations</span></div>
+    <div class="xlab">INTEREST →</div>
+  </div>
+  <figcaption>High power always sets the ceiling on your effort; interest decides how you spend the rest.</figcaption>
+</figure>
+<div class="box fr"><span class="tag">🇫🇷 En français</span>
+  <p>Retiens les 4 cases : <strong>Manage closely</strong> (gérer de près) · <strong>Keep satisfied</strong> (garder satisfait : ils ont le pouvoir de tout bloquer mais ne s'intéressent pas au détail, donc on leur envoie des synthèses courtes) · <strong>Keep informed</strong> (tenir informé : ceux qui font le boulot) · <strong>Monitor</strong> (surveiller de loin). Piège : le régulateur a <em>beaucoup</em> de pouvoir mais peu d'intérêt au quotidien → keep satisfied.</p>
+</div>
+<div class="box ex"><span class="tag">Example · the stakeholder register</span>
+  <div class="tbl-wrap"><table>
+    <tr><th>Stakeholder</th><th>Power</th><th>Interest</th><th>Stake</th></tr>
+    <tr><td>Executive Sponsor (COO)</td><td>High</td><td>High</td><td>Owns budget, scope, go-live</td></tr>
+    <tr><td>FO desk head</td><td>High</td><td>High</td><td>Drives readiness and dates</td></tr>
+    <tr><td>Compliance &amp; Risk</td><td>High</td><td>Low</td><td>Gate sign-offs, controls</td></tr>
+    <tr><td>Regulator / CCP</td><td>High</td><td>Low</td><td>Attestations, onboarding rules</td></tr>
+    <tr><td>Finance BA + IT build</td><td>Low</td><td>High</td><td>Do the work, feel the blockers</td></tr>
+    <tr><td>Operations / back office</td><td>Low</td><td>High</td><td>Cutover, training, run state</td></tr>
+    <tr><td>Other trading desks</td><td>Low</td><td>Low</td><td>Aware, not yet affected</td></tr>
+  </table></div>
+  <p>Ratings are judgements: agree them with the sponsor, don't guess alone.</p>
+</div>
+
+<h2 id="comms">The communication plan</h2>
+<div class="box key"><span class="tag">★ Must know · the 5 questions</span>
+  <p><strong>Audience</strong> (who?) · <strong>Message</strong> (what do they need: decisions, status, assurance?) · <strong>Channel</strong> (meeting, one-page report, email, formal letter?) · <strong>Frequency</strong> (weekly, monthly, at each gate?) · <strong>Owner</strong> (who prepares and sends it?)</p>
+  <div class="tbl-wrap"><table>
+    <tr><th>Quadrant</th><th>Communication style</th></tr>
+    <tr><td>Manage closely</td><td>Rich two-way: working sessions, steering</td></tr>
+    <tr><td>Keep satisfied</td><td>Concise assurance: summary reports</td></tr>
+    <tr><td>Keep informed</td><td>Regular push: updates and demos</td></tr>
+    <tr><td>Monitor</td><td>Minimal: newsletter or on request</td></tr>
+  </table></div>
+  <p>The plan is a contract: it sets expectations for what people will receive, and when.</p>
+</div>
+<div class="box ex"><span class="tag">Example · communication plan</span>
+  <div class="tbl-wrap"><table>
+    <tr><th>Audience</th><th>Message</th><th>Channel</th><th>Frequency</th></tr>
+    <tr><td>Executive Sponsor</td><td>Milestones, risks, decisions needed</td><td>Steering committee + 1-page report</td><td>Monthly</td></tr>
+    <tr><td>FO desk head</td><td>Readiness, testing, go-live dates</td><td>Working session</td><td>Weekly</td></tr>
+    <tr><td>Compliance &amp; Risk</td><td>Control sign-offs, regulatory posture</td><td>Formal review / validation</td><td>When necessary</td></tr>
+    <tr><td>FO, Risk, Finance BA + IT</td><td>Task status, blockers, priorities</td><td>Workshops / stand-up</td><td>Twice weekly</td></tr>
+    <tr><td>Regulator / CCP</td><td>Onboarding confirmation, attestations</td><td>Formal communication</td><td>At milestones</td></tr>
+    <tr><td>Operations</td><td>Cutover plan, training, run state</td><td>Email + briefing</td><td>Before go-live</td></tr>
+  </table></div>
+  <p>Prevents the two classic failures: <strong>the silent sponsor</strong> and <strong>the over-mailed team</strong>.</p>
+</div>
+
+<h2 id="governance">Governance: who decides what</h2>
+<div class="box key"><span class="tag">★ Must know</span>
+  <p><mark>Governance</mark> is the decision structure around the project: the bodies, their members, and what each may approve.</p>
+</div>
+<figure class="fig">
+<svg viewBox="0 0 640 280" role="img" aria-label="Governance pyramid">
+  <polygon points="320,10 420,90 220,90" fill="#14213D"/>
+  <text x="320" y="62" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="13" fill="#fff">STEERING</text>
+  <text x="320" y="78" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="13" fill="#fff">COMMITTEE</text>
+  <polygon points="215,95 425,95 500,165 140,165" fill="#3D348B"/>
+  <text x="320" y="128" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="13" fill="#fff">PROJECT BOARD / CORE TEAM</text>
+  <text x="320" y="146" text-anchor="middle" font-family="Atkinson Hyperlegible" font-size="11" fill="#C9D1E3">PM, Finance BA, IT lead · weekly</text>
+  <polygon points="135,170 505,170 580,240 60,240" fill="#ECEBF8" stroke="#3D348B"/>
+  <text x="320" y="203" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="13" fill="#3D348B">WORKING GROUPS</text>
+  <text x="320" y="221" text-anchor="middle" font-family="Atkinson Hyperlegible" font-size="11" fill="#3B4663">BA, IT, Operations · twice weekly · task execution, blockers</text>
+  <g font-family="Atkinson Hyperlegible" font-size="11" fill="#3B4663">
+    <text x="430" y="40">Sponsor, FO head, Compliance</text><text x="430" y="55">scope, budget, go-live, reserve</text><text x="430" y="70">monthly</text>
+  </g>
+  <g stroke="#D7263D" stroke-width="2" fill="none"><path d="M40 230 V30 H210" marker-end="url(#ae)"/></g>
+  <defs><marker id="ae" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#D7263D"/></marker></defs>
+  <text x="48" y="25" font-family="JetBrains Mono" font-size="11" fill="#D7263D">escalation: PM → Sponsor</text>
+  <text x="320" y="268" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#6B7280">the higher the body, the shorter the deck</text>
+</svg>
+</figure>
+<div class="tbl-wrap"><table>
+  <tr><th>Body</th><th>Members</th><th>Decides / contains</th><th>Cadence</th></tr>
+  <tr><td><strong>Steering committee</strong></td><td>Sponsor, FO head, Compliance</td><td>Scope, budget, go-live, reserve</td><td>Monthly</td></tr>
+  <tr><td><strong>Project board</strong></td><td>PM, Finance BA, IT lead</td><td>RAG, delivery, priorities, risks</td><td>Weekly</td></tr>
+  <tr><td><strong>Working groups</strong></td><td>BA, IT, Operations</td><td>RAG, task execution, blockers</td><td>Twice weekly</td></tr>
+  <tr><td><strong>Escalation path</strong></td><td>PM → Sponsor</td><td>Decisions and reserve draws</td><td>As needed</td></tr>
+  <tr><td><strong>Status report</strong></td><td>Issued by PM</td><td>RAG + EV + milestones + top risks</td><td>Weekly</td></tr>
+</table></div>
+<p><strong>What good governance gives:</strong> clear decision rights (everyone knows who can say yes) · fast escalation (blockers reach the sponsor in days) · a paper trail · one version of truth. <strong>Set decision rights before the first crisis, not during it.</strong></p>
+
+<h2 id="reporting">Reporting</h2>
+<div class="box key"><span class="tag">★ Must know</span>
+  <div class="vs" style="margin:0">
+    <div><h4>What to report</h4><ul><li><strong>RAG status</strong> against scope, time, cost</li><li><strong>Earned Value</strong>: SPI and CPI (S4)</li><li><strong>Milestones</strong>: due, done, slipped</li><li><strong>Top risks</strong>: the few that could move date or budget</li></ul></div>
+    <div><h4>How to report it</h4><ul><li><strong>One page</strong>: a second page won't be read</li><li><strong>Same format</strong> every period, so trends jump out</li><li><strong>Exceptions first</strong>: lead with what needs a decision</li><li><strong>No surprises</strong>: bad news early beats good news late</li></ul></div>
+  </div>
+  <p>A report is a decision tool, not a diary.</p>
+</div>
+<div class="box ex"><span class="tag">Example · three packs, three levels of detail</span>
+  <div class="tbl-wrap"><table>
+    <tr><th>Body</th><th>What goes in the pack</th><th>Pages</th><th>Cadence</th></tr>
+    <tr><td>Working groups</td><td>Executive summary + RAG summary + risks &amp; blockers per workstream + task tracking + Gantt / critical path</td><td>Depends on WBS</td><td>Twice weekly</td></tr>
+    <tr><td>Project board</td><td>Executive summary + Gantt only, no task detail</td><td>2</td><td>Weekly</td></tr>
+    <tr><td>Steering committee</td><td>Half slide key indicators, half slide decisions asked of the sponsor and FO head</td><td>1</td><td>Monthly</td></tr>
+  </table></div>
+  <p><strong>Half status, half decisions: if you ask the sponsor for nothing, you did not need the meeting.</strong></p>
+</div>
+<div class="box ex"><span class="tag">Example · the steering committee slide</span>
+  <ul>
+    <li><strong>RAG status</strong>: one colour each for scope, time, cost + the arrow since last time. <strong>Rule: amber = recoverable inside float or reserve; red = go-live or budget moves.</strong></li>
+    <li><strong>Key indicators</strong>: go-live date vs baseline, % of critical path complete · spend vs budget, SPI / CPI, contingency drawn · milestones done / due / slipped.</li>
+    <li><strong>Management attention</strong>: decisions asked of the sponsor (options, cost, deadline), at the top when open · escalated risks only, by trigger when P or impact moves.</li>
+  </ul>
+  <p><em>A red only means something if amber meant something first.</em></p>
+</div>
+
+<h2 id="expectations">Managing expectations</h2>
+<p>Most stakeholder trouble is an <strong>expectation gap</strong>: what they assumed vs what the plan can deliver.</p>
+<div class="vs">
+  <div><h4>Set expectations early</h4><ul><li><strong>Be explicit</strong>: scope, dates, out-of-scope in writing</li><li><strong>Use the data</strong>: anchor promises to the baseline and critical path</li><li><strong>Agree the cadence</strong>: when they'll next hear from you</li><li><strong>Under-promise</strong>: leave room the reserve can absorb</li></ul></div>
+  <div><h4>Protect them throughout</h4><ul><li><strong>No surprises</strong>: raise slips the moment you see them</li><li><strong>Offer options</strong>: choices, not just problems</li><li><strong>Re-baseline openly</strong>: say why and by how much</li><li><strong>Confirm in writing</strong>: close every change with a short note</li></ul></div>
+</div>
+<div class="box key"><span class="tag">★ Must know · 5 moves to deliver bad news</span>
+  <div class="flow" style="margin-bottom:0">
+    <div class="step"><b>Acknowledge</b>Name the gap</div>
+    <div class="step"><b>Show the data</b>Critical path, EV slip</div>
+    <div class="step"><b>Offer options</b>Phase, trim scope, add resource</div>
+    <div class="step"><b>Align up first</b>Sponsor before the desk</div>
+    <div class="step"><b>Confirm in writing</b>New date, reason, option, next update</div>
+  </div>
+</div>
+<div class="box ex"><span class="tag">Example · 6 weeks expected, 9 realistic</span>
+  <p>The FO desk expects go-live in 6 weeks; the Finance BA slip makes 9 realistic. Acknowledge the gap → walk the critical path and EV slip → offer a phased go-live for core flows or trim non-critical scope → get the sponsor behind the new date <em>before</em> briefing the desk → send a short note. <strong>Honest and early beats optimistic and late.</strong></p>
+</div>
+
+<div class="box mi"><span class="tag">Good to know · do's and don'ts</span>
+  <div class="dodont">
+    <div class="do"><ul><li>Map power and interest first</li><li>Tailor message, channel, cadence to the quadrant</li><li>Report exceptions on one page</li><li>Escalate early</li><li>Confirm changes in writing</li></ul></div>
+    <div class="dont"><ul><li>Treat everyone the same</li><li>Go silent under pressure (silence reads as bad news)</li><li>Bury the red in green</li><li>Over-mail the doers</li><li>Promise dates you can't hold</li></ul></div>
+  </div>
+</div>
+
+<h2 id="quiz">Self-test</h2>
+<div class="quiz">
+  <details><summary>The regulator: which quadrant, and how do you engage them?</summary><div>High power, low interest → Keep satisfied: concise assurance, formal communication at milestones.</div></details>
+  <details><summary>The 5 questions of a communication plan?</summary><div>Audience, message, channel, frequency, owner.</div></details>
+  <details><summary>Name the governance bodies and their cadence in the class case.</summary><div>Steering committee (monthly), project board (weekly), working groups (twice weekly), escalation path PM → sponsor (as needed).</div></details>
+  <details><summary>What 4 things go on a status report?</summary><div>RAG status, Earned Value (SPI/CPI), milestones, top risks.</div></details>
+  <details><summary>When is the status amber vs red (class rule)?</summary><div>Amber = recoverable inside float or reserve. Red = go-live date or budget moves.</div></details>
+  <details><summary>The 5 moves to manage an expectation gap?</summary><div>Acknowledge, show the data, offer options, align up first (sponsor), confirm in writing.</div></details>
+</div>
+
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S5 · Risk management — PM Revision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-chap="5">
+<div class="layout">
+<aside class="toc" aria-label="Sections"></aside>
+<main>
+
+<header class="chap-head">
+  <div class="eyebrow">Session 5</div>
+  <h1>Risk management</h1>
+  <p class="lede">Identify, assess, respond, monitor. Then size the contingency with Expected Monetary Value (EMV).</p>
+  <div class="legend"><span class="chip key">★ Must know</span><span class="chip ex">Example</span><span class="chip fr">🇫🇷 Français</span><span class="chip trap">⚠ Trap</span><span class="chip mi">Good to know</span></div>
+</header>
+
+<h2 id="risk">What a risk is</h2>
+<div class="box key"><span class="tag">★ Must know</span>
+  <p>A <mark>risk</mark> is an <strong>uncertain</strong> event that, if it happens, moves your scope, schedule or cost. Managing risk means acting <strong>before</strong> it happens, not after.</p>
+  <div class="vs" style="margin:0">
+    <div><h4>Risk</h4><p>An uncertain <strong>future</strong> event. It has a probability and may never happen.</p></div>
+    <div><h4>Issue</h4><p>A risk that <strong>has already happened</strong>. Certain, needs a fix now.</p></div>
+  </div>
+</div>
+<div class="box ex"><span class="tag">Example</span>
+  <p>The Finance BA delay (Session 4) was a <strong>risk on Day 1</strong> (they might not be available); by <strong>Day 12 it was an issue</strong> (they were not, and the memo was late).</p>
+</div>
+<div class="box trap"><span class="tag">⚠ Exam trap</span>
+  <p>Don't confuse a risk with an issue. Ask: "has it already happened?" Yes → issue. No, it might → risk.</p>
+</div>
+<p><strong>Why it pays off:</strong> act early (far cheaper to prevent than to recover a slip late) · protects the scope–time–cost balance · no surprises: "what if" becomes a planned, owned response. <em>You cannot remove uncertainty, but you can decide in advance how you will meet it.</em></p>
+
+<h2 id="loop">The risk management loop</h2>
+<div class="box key"><span class="tag">★ Must know</span>
+  <div class="flow loop" style="margin-bottom:0">
+    <div class="step"><b>Identify</b>Surface what could go wrong, from every angle</div>
+    <div class="step"><b>Assess</b>Rate probability and impact to size the exposure</div>
+    <div class="step"><b>Respond</b>Plan an action and name an owner, sized to the exposure</div>
+    <div class="step"><b>Monitor</b>Track, review, re-open as the project moves</div>
+  </div>
+  <p>A cycle repeated every reporting period, not a one-off register you file and forget.</p>
+</div>
+
+<h2 id="identify">Identifying risks</h2>
+<div class="vs">
+  <div><h4>Techniques</h4><ul><li><strong>Brainstorm</strong>: structured session with the delivery team</li><li><strong>Checklists</strong>: reuse lessons learned from past projects</li><li><strong>Assumptions</strong>: challenge every assumption and constraint</li><li><strong>Interviews</strong>: ask FO, Risk and Ops what keeps them up at night</li></ul></div>
+  <div><h4>Where risks hide</h4><ul><li><strong>Scope</strong>: unclear or changing requirements</li><li><strong>People</strong>: availability, seniority, single points of failure</li><li><strong>Technology</strong>: build complexity, data, interfaces</li><li><strong>External</strong>: CCP, vendors, regulator</li></ul></div>
+</div>
+<div class="box key"><span class="tag">★ Must know · how to write a risk</span>
+  <p><span class="formula"><span class="hl">cause</span> → uncertain <span class="hl">event</span> → <span class="hl">effect</span></span></p>
+  <p>So that it is testable, not vague. E.g. "Finance unavailable (cause) → memo slips (event) → capital sign-off delayed (effect)".</p>
+</div>
+<div class="box mi"><span class="tag">Good to know · Risk Breakdown Structure (RBS)</span>
+  <p>Grouping risks by source shows where exposure clusters, and who is best placed to own each type.</p>
+  <ul><li><strong>Technical</strong>: build complexity, data migration, testing gaps</li><li><strong>Resource</strong>: availability, seniority, key-person dependency</li><li><strong>External</strong>: CCP connectivity, vendor delays, regulation</li><li><strong>Governance</strong>: scope creep, sign-off delays, funding</li></ul>
+</div>
+
+<div class="box ex"><span class="tag">Example · the risk register</span>
+  <div class="tbl-wrap"><table>
+    <tr><th>#</th><th>Risk (cause → event → effect)</th><th>Category</th><th>Owner</th></tr>
+    <tr><td>R1</td><td>Finance unavailable for the memo → memo slips</td><td>Resource</td><td>PM</td></tr>
+    <tr><td>R2</td><td>Memo shows the deal is uneconomic → business case fails</td><td>Governance</td><td>Sponsor</td></tr>
+    <tr><td>R3</td><td>Legal addendum has zero float → several streams slip</td><td>External</td><td>Legal / PM</td></tr>
+    <tr><td>R4</td><td>Capital treatment triggers regulatory approval → go-live delayed</td><td>External</td><td>Compliance / PM</td></tr>
+    <tr><td>R5</td><td>Client asks to change scope mid-flight → rework and re-planning</td><td>Governance</td><td>FO BA / PM</td></tr>
+    <tr><td>R6</td><td>CCP interface not ready for go-live → pilot cannot launch</td><td>External</td><td>IT / PM</td></tr>
+  </table></div>
+  <p>R2 and R3 are <strong>existential</strong>, not operational: they decide whether go-live happens at all.</p>
+</div>
+
+<h2 id="assess">Assessing: probability × impact</h2>
+<div class="box key"><span class="tag">★ Must know</span>
+  <p>Score each risk on two axes; <strong>probability × impact = exposure</strong>, which lets you rank and compare risks.</p>
+  <div class="tbl-wrap"><table>
+    <tr><th>Level</th><th>Probability</th><th>Impact</th></tr>
+    <tr><td>Low</td><td>~10–30%: unlikely this cycle</td><td>A few days or a small euro cost</td></tr>
+    <tr><td>Medium</td><td>~40–60%: could easily happen</td><td>A whole workstream disrupted</td></tr>
+    <tr><td>High</td><td>~70–90%: expect it unless you act</td><td>Go-live date or budget at risk</td></tr>
+  </table></div>
+  <p>Rate on evidence, not optimism. <strong>Impact = how much the plan moves</strong>, not how loud the risk feels: <strong>float absorbs a slip; zero float does not.</strong></p>
+</div>
+<figure class="fig">
+  <div class="matrix" style="grid-template-columns:34px 1fr 1fr 1fr; grid-template-rows:repeat(3,1fr) 30px">
+    <div class="ylab" style="grid-row:1/4">IMPACT →</div>
+    <div class="cell c-amb"><b>High · Low P</b><span class="dot">R2</span> memo kills business case</div>
+    <div class="cell c-red"><b>High · Med P</b><span class="dot">R3</span> legal addendum, zero float</div>
+    <div class="cell c-red"><b>High · High P</b></div>
+    <div class="cell c-grn"><b>Med · Low P</b><span class="dot">R4</span> capital approval</div>
+    <div class="cell c-amb"><b>Med · Med P</b><span class="dot">R6</span> CCP interface</div>
+    <div class="cell c-red"><b>Med · High P</b><span class="dot">R5</span> client scope change</div>
+    <div class="cell c-grn"><b>Low · Low P</b></div>
+    <div class="cell c-grn"><b>Low · Med P</b></div>
+    <div class="cell c-amb"><b>Low · High P</b><span class="dot">R1</span> Finance unavailable</div>
+    <div class="xlab" style="grid-column:2/5">PROBABILITY →</div>
+  </div>
+  <figcaption>Class model answer. The red corner gets your attention (and reserve) first.</figcaption>
+</figure>
+<div class="box ex"><span class="tag">Example · reading the matrix</span>
+  <p><strong>R3 (legal addendum) is the top exposure</strong>: it moves many tasks and the go-live date (on the critical path), with medium-to-high probability. <strong>R1 (Finance) is likely but low impact</strong>: the memo has float.</p>
+</div>
+
+<h2 id="respond">Four responses to a threat</h2>
+<div class="box key"><span class="tag">★ Must know</span>
+  <div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">
+    <div class="card" style="border-top:4px solid var(--crit)"><h4>AVOID</h4><p>Change the plan so the risk <strong>cannot occur</strong>: drop risky scope, pick a proven interface.</p></div>
+    <div class="card" style="border-top:4px solid var(--plan)"><h4>TRANSFER</h4><p>Give it to a <strong>third party</strong>: SLA, penalty clause, insurance with the vendor.</p></div>
+    <div class="card" style="border-top:4px solid var(--trap)"><h4>MITIGATE</h4><p><strong>Reduce probability or impact</strong>: book the Finance BA early, prototype the build.</p></div>
+    <div class="card" style="border-top:4px solid var(--ex)"><h4>ACCEPT</h4><p><strong>Take it on</strong>, with a contingency plan and reserve for the top risks.</p></div>
+  </div>
+  <p>Match the response to the score: you cannot afford to gold-plate every risk. After acting, some <strong>residual risk</strong> always remains.</p>
+</div>
+<div class="box fr"><span class="tag">🇫🇷 En français</span>
+  <p><strong>Avoid</strong> = éviter (on supprime la cause) · <strong>Transfer</strong> = transférer (assurance, pénalités contractuelles : quelqu'un d'autre paie si ça arrive) · <strong>Mitigate</strong> = atténuer (on réduit la probabilité ou l'impact) · <strong>Accept</strong> = accepter (on vit avec, mais on met de l'argent de côté). Le <strong>risque résiduel</strong>, c'est ce qui reste après la réponse.</p>
+</div>
+<div class="box ex"><span class="tag">Example · the response plan</span>
+  <div class="tbl-wrap"><table>
+    <tr><th>Risk</th><th>Response</th><th>Action &amp; owner</th></tr>
+    <tr><td>Finance unavailable for memo</td><td><strong>Mitigate</strong></td><td>Book &amp; confirm Finance's calendar early (PM)</td></tr>
+    <tr><td>CCP interface not ready</td><td><strong>Transfer</strong></td><td>SLA + penalty on vendor date (IT / PM)</td></tr>
+    <tr><td>Legal addendum zero float</td><td><strong>Mitigate</strong></td><td>Start drafting now; escalate weekly (Legal / PM)</td></tr>
+    <tr><td>Capital treatment approval</td><td><strong>Accept</strong></td><td>Pre-clear treatment with Compliance and Risk</td></tr>
+    <tr><td>Client-driven scope change</td><td><strong>Avoid</strong></td><td>Freeze the MVP scope; change control with the client (FO BA)</td></tr>
+    <tr><td>Memo shows deal uneconomic</td><td><strong>Avoid</strong></td><td>Run the memo early as a go / no-go gate (Sponsor)</td></tr>
+  </table></div>
+  <p>The two existential risks are handled by <strong>gating and escalation</strong>, not by a reserve.</p>
+</div>
+
+<h2 id="reserves">Contingency vs management reserve</h2>
+<div class="box key"><span class="tag">★ Must know</span>
+  <div class="tbl-wrap"><table>
+    <tr><th></th><th>Contingency reserve</th><th>Management reserve</th></tr>
+    <tr><td><strong>For</strong></td><td><strong>Known-unknowns</strong>: identified risks you chose to accept</td><td><strong>Unknown-unknowns</strong>: risks you did not foresee</td></tr>
+    <tr><td><strong>Where</strong></td><td>Inside the cost baseline</td><td>Above the baseline, in the total budget</td></tr>
+    <tr><td><strong>Who</strong></td><td>Controlled by the <strong>project manager</strong></td><td>Released by the <strong>sponsor</strong>, not the PM</td></tr>
+    <tr><td><strong>Sized</strong></td><td>From the risk register, via <strong>EMV</strong></td><td>A <strong>percentage</strong> of project value (~10%)</td></tr>
+  </table></div>
+  <p><em>Contingency is the PM's umbrella for known rain; the management reserve is the sponsor's roof.</em></p>
+</div>
+
+<h2 id="emv">Expected Monetary Value (EMV)</h2>
+<div class="box key"><span class="tag">★ Must know</span>
+  <p><span class="formula">EMV = <span class="hl">P</span> × <span class="hl">Impact (€)</span></span> <span class="formula">Contingency = Σ EMV</span></p>
+  <ul>
+    <li><strong>P</strong>: the PM's own analysis (evidence, history, expert input).</li>
+    <li><strong>Impact</strong>: first the timeline, then the cost. <strong>Impact = days lost × day-rates of everyone dragged in.</strong></li>
+    <li>If <strong>float absorbs the slip</strong>, the cost impact is <strong>0</strong>, even though the risk is real.</li>
+  </ul>
+  <p>A buffer built risk by risk survives challenge; a flat percentage guess does not.</p>
+</div>
+<div class="box fr"><span class="tag">🇫🇷 En français</span>
+  <p>L'EMV, c'est le <strong>coût moyen attendu</strong> d'un risque : si un risque a 30 % de chances de coûter 4 000 €, on met 0,3 × 4 000 = 1 200 € de côté. On fait la somme pour tous les risques acceptés → c'est la provision pour risques (contingency). Sur plein de projets, en moyenne, ça couvre les coûts.</p>
+</div>
+<div class="box ex"><span class="tag">Example · the contingency calculation</span>
+  <p>Day-rates: Finance BA 600 · FO BA 600 · IT 700 · PM 700 · Risk 800 → one role tied up for a week ≈ 3,000.</p>
+  <div class="tbl-wrap"><table>
+    <tr><th>Accepted risk</th><th class="num">P</th><th class="num">Impact</th><th class="num">EMV</th><th>How we got there</th></tr>
+    <tr><td>Finance memo slip</td><td class="num">60%</td><td class="num">0</td><td class="num">0</td><td>Memo has float: slip absorbed, no extra cost</td></tr>
+    <tr><td>CCP interface late</td><td class="num">30%</td><td class="num">4,000</td><td class="num">1,200</td><td>Unproven interface; ~2 wks across IT, FO BA, PM</td></tr>
+    <tr><td>Capital approval delay</td><td class="num">40%</td><td class="num">3,500</td><td class="num">1,400</td><td>Novel treatment, regulator queue; critical path, ~1.5 wks Risk + PM</td></tr>
+    <tr><td>Client scope change</td><td class="num">25%</td><td class="num">2,400</td><td class="num">600</td><td>Scope frozen under change control; ~2 wks FO BA re-spec</td></tr>
+    <tr class="total"><td colspan="3">Contingency = Σ EMV</td><td class="num">3,200</td><td></td></tr>
+  </table></div>
+  <p>Baseline + 3,200 contingency = what the PM manages. Add the sponsor's management reserve (~10%) for the full authorised budget (same logic as the 320k → 350k step in Session 4).</p>
+</div>
+
+<div class="box mi"><span class="tag">Good to know · do's and don'ts</span>
+  <div class="dodont">
+    <div class="do"><ul><li>Write risks as cause → event → effect</li><li>Score on evidence, then rank</li><li>Give every risk an owner and a date</li><li>Size contingency from EMV</li><li>Re-open the loop every period</li></ul></div>
+    <div class="dont"><ul><li>Confuse a risk with an issue</li><li>Treat every risk as equal</li><li>Bury the register in a drawer</li><li>Raid the reserve silently</li><li>Set contingency by round-number guesswork</li></ul></div>
+  </div>
+</div>
+
+<h2 id="quiz">Self-test</h2>
+<div class="quiz">
+  <details><summary>Risk or issue: "the vendor has just told us the interface will be 3 weeks late"?</summary><div>Issue: it has happened. (Before the vendor said so, it was a risk.)</div></details>
+  <details><summary>Give the 4 steps of the risk loop.</summary><div>Identify → Assess → Respond → Monitor (then repeat).</div></details>
+  <details><summary>Buying insurance against a supplier failure: which response?</summary><div>Transfer.</div></details>
+  <details><summary>Two risks: A (P 20%, impact 10,000) and B (P 50%, impact 2,000). EMV and contingency?</summary><div>A = 2,000; B = 1,000; contingency = 3,000.</div></details>
+  <details><summary>A risk would delay a task that has 2 weeks of float by 1 week, with no extra effort. Cost impact?</summary><div>0: float absorbs the slip. It is managed, not funded.</div></details>
+  <details><summary>Who controls the contingency reserve, and who releases the management reserve?</summary><div>The PM controls contingency (inside the baseline). The sponsor releases the management reserve (above the baseline).</div></details>
+  <details><summary>How do you write a risk properly?</summary><div>Cause → uncertain event → effect.</div></details>
+</div>
+
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

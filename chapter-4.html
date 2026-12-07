@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S4 · Cost & performance — PM Revision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-chap="4">
+<div class="layout">
+<aside class="toc" aria-label="Sections"></aside>
+<main>
+
+<header class="chap-head">
+  <div class="eyebrow">Session 4</div>
+  <h1>Cost &amp; performance</h1>
+  <p class="lede">Who does the work, what it costs, how the budget is built, and how Earned Value tells you honestly whether you are late or over budget.</p>
+  <div class="legend"><span class="chip key">★ Must know</span><span class="chip ex">Example</span><span class="chip fr">🇫🇷 Français</span><span class="chip trap">⚠ Trap</span><span class="chip mi">Good to know</span></div>
+</header>
+
+<h2 id="resources">Human resources &amp; seniority</h2>
+<div class="box key"><span class="tag">★ Must know · from work to roles</span>
+  <ul>
+    <li><strong>Start from the WBS</strong>: every work package needs an accountable owner.</li>
+    <li><strong>Match each task to the skill it needs</strong>: specs, build, testing and sign-off are different jobs.</li>
+    <li><strong>Name roles, not people</strong>: Finance BA, FO BA, IT, PM, Risk, Accountant.</li>
+    <li><strong>Separate project work from business-as-usual (BAU)</strong>.</li>
+  </ul>
+  <p>Get the roles right before you size them: the wrong skill mix reworks the whole plan.</p>
+</div>
+<div class="box ex"><span class="tag">Example · seniority changes cost AND time</span>
+  <div class="tbl-wrap"><table>
+    <tr><th>Level</th><th class="num">Day-rate</th><th class="num">Days for the same task</th><th class="num">Cost</th></tr>
+    <tr><td>Junior</td><td class="num">€450</td><td class="num">40</td><td class="num">€18,000</td></tr>
+    <tr><td>Mid</td><td class="num">€600</td><td class="num">30</td><td class="num">€18,000</td></tr>
+    <tr><td>Senior</td><td class="num">€800</td><td class="num">22</td><td class="num">€17,600</td></tr>
+  </table></div>
+  <p>Cost ≈ €18k whatever the level, but time ranges from 22 to 40 days. <strong>Higher day-rates often buy fewer days.</strong> Match the level to the task: over-qualified people waste budget, under-qualified ones overrun; reserve senior hands for complex or critical tasks.</p>
+</div>
+
+<h2 id="estimating">Estimating costs</h2>
+<div class="box key"><span class="tag">★ Must know · 3 estimation methods</span>
+  <div class="tbl-wrap"><table>
+    <tr><th>Method</th><th>How</th><th>Strength / weakness</th></tr>
+    <tr><td><strong>Analogous</strong></td><td>Compare with similar past projects</td><td>Fast but rough</td></tr>
+    <tr><td><strong>Parametric</strong></td><td>Rate × quantity (e.g. day-rate × effort)</td><td>Simple if the parameters are reliable</td></tr>
+    <tr><td><strong>Bottom-up</strong></td><td>Price every task, then roll costs up the WBS</td><td>Most accurate, but slower</td></tr>
+  </table></div>
+  <p>Add <strong>contingency</strong> for reviews, sign-offs and rework. A cost estimate fixes the <strong>COST</strong> corner of the triple constraint.</p>
+</div>
+<div class="box trap"><span class="tag">⚠ Exam trap · BAU work is not charged</span>
+  <p>Sign-offs and reviews done by people <strong>as part of their daily job</strong> (FO, Risk, Accountant, committees) are <strong>Opex, not charged to the project</strong>. Only project roles (BA, IT, PM…) are priced. Cost = day-rate × days; 5 days = 1 week.</p>
+</div>
+<div class="box fr"><span class="tag">🇫🇷 En français</span>
+  <p><strong>Opex</strong> = dépenses de fonctionnement courant (les salaires du quotidien). Quand le responsable Risk signe un document, il le fait dans le cadre de son poste habituel : ce temps est déjà payé par son département, donc on ne le facture pas au budget du projet.</p>
+</div>
+
+<div class="box ex"><span class="tag">Example · bottom-up costs</span>
+  <p>Day-rates: Finance BA 600 · FO BA 600 · IT 700 · Risk mgr 800 · PM 700 · Accountant 750.</p>
+  <div class="vs" style="margin:0">
+    <div><h4>Trade capture</h4><table>
+      <tr><th>Task</th><th class="num">Cost</th></tr>
+      <tr><td>Specs: FO BA 10 d × 600</td><td class="num">6,000</td></tr>
+      <tr><td>Sign off specs: FO + Risk (Opex)</td><td class="num">0</td></tr>
+      <tr><td>Build: IT 30 d × 700</td><td class="num">21,000</td></tr>
+      <tr><td>Test: (FO BA 600 + IT 700) × 5 d; FO &amp; Risk not charged</td><td class="num">6,500</td></tr>
+      <tr><td>Sign off completion (Opex)</td><td class="num">0</td></tr>
+      <tr class="total"><td>Total</td><td class="num">33,500</td></tr></table></div>
+    <div><h4>Accounting memo</h4><table>
+      <tr><th>Task</th><th class="num">Cost</th></tr>
+      <tr><td>Draft: Finance BA 5 d × 600</td><td class="num">3,000</td></tr>
+      <tr><td>Review: PM 2 d × 700</td><td class="num">1,400</td></tr>
+      <tr><td>Review &amp; sign off: Accountant (daily role)</td><td class="num">0</td></tr>
+      <tr><td>Committee validation (Opex)</td><td class="num">0</td></tr>
+      <tr class="total"><td>Total</td><td class="num">4,400</td></tr></table></div>
+  </div>
+</div>
+
+<h2 id="budget">Building the budget</h2>
+<div class="box key"><span class="tag">★ Must know · 2 steps</span>
+  <p><strong>Step 1 · Cost baseline</strong> = task estimates (aggregated up the WBS) + <strong>contingency reserve</strong>. It's the figure you control performance against.</p>
+  <p><strong>Step 2 · Total budget</strong> = cost baseline + <strong>management reserve</strong>. It's the full authorised funding.</p>
+  <p>Contingency covers <strong>known</strong> risks; the management reserve sits above the baseline for <strong>unknowns</strong>.</p>
+</div>
+<figure class="fig">
+<svg viewBox="0 0 560 280" role="img" aria-label="Budget layers">
+  <g font-family="Archivo" font-weight="700" font-size="13">
+    <rect x="40" y="110" width="180" height="150" fill="#3D348B"/><text x="130" y="190" text-anchor="middle" fill="#fff">Workstream estimates</text><text x="130" y="208" text-anchor="middle" fill="#C9D1E3" font-family="JetBrains Mono" font-size="12">300k</text>
+    <rect x="40" y="80" width="180" height="30" fill="#D7263D"/><text x="130" y="100" text-anchor="middle" fill="#fff" font-size="12">Contingency 20k</text>
+    <rect x="40" y="40" width="180" height="40" fill="#9CA3AF"/><text x="130" y="64" text-anchor="middle" fill="#fff" font-size="12">Management reserve 30k</text>
+  </g>
+  <g stroke="#14213D" stroke-width="1.5" fill="none"><path d="M230 80 H245 V260 H230"/><path d="M290 40 H305 V260 H290"/></g>
+  <g font-family="Atkinson Hyperlegible" font-size="13" fill="#14213D">
+    <text x="252" y="170" font-weight="700">Cost baseline</text><text x="252" y="187">= 320k</text><text x="252" y="204" font-size="11" fill="#6B7280">PM controls</text>
+    <text x="312" y="140" font-weight="700">Total budget</text><text x="312" y="157">= 350k</text><text x="312" y="174" font-size="11" fill="#6B7280">sponsor releases MR</text>
+  </g>
+</svg>
+<figcaption>300k estimates + 20k contingency = 320k baseline → + 30k management reserve = 350k total budget.</figcaption>
+</figure>
+
+<h3>Top-down vs bottom-up budgeting</h3>
+<div class="box key"><span class="tag">★ Must know</span>
+<div class="vs" style="margin:0">
+  <div><h4>Top-down</h4><ul><li>Management sets an overall envelope up front</li><li>Split across phases and workstreams</li><li>Fast; anchored to what the business will fund</li><li>Based on analogous or parametric estimates</li><li><strong>Risk:</strong> the number can be political, not evidence-based</li><li>Best <strong>early</strong>, when detail is thin</li></ul></div>
+  <div><h4>Bottom-up</h4><ul><li>Price every task, then roll up the WBS</li><li>The total emerges from the detail</li><li>More accurate and easier to defend</li><li>Needs a WBS and owner input; slower</li><li>Best once scope and tasks are known</li></ul></div>
+</div>
+<p><strong>Start top-down to frame the envelope, refine bottom-up as scope firms up, then reconcile the two.</strong></p>
+</div>
+<div class="box ex"><span class="tag">Example · a 30k top-down envelope</span>
+  <p>Bottom-up total = 33,500 + 4,400 = 37,900. Management gives <strong>30,000</strong> → gap of <strong>7,900</strong>.</p>
+  <ul>
+    <li><strong>Memo stays at 4,400</strong>: you cannot go live without it.</li>
+    <li>Client-facing front-office scope is untouchable (it's the product the client sees).</li>
+    <li>The 7,900 comes out of <strong>risk monitoring</strong>, delivered partly manually: build drops from 21,000 to 13,100 → trade capture = 25,600.</li>
+  </ul>
+  <p>4,400 + 25,600 = 30,000. <strong>Trade-off:</strong> manual risk monitoring means higher Opex and higher operational risk.</p>
+</div>
+
+<h2 id="earned-value">Earned Value (EV)</h2>
+<p>Earned Value compares what you planned to spend, what you have actually achieved, and what it has cost, <strong>all read at the same status date</strong>.</p>
+<div class="box key"><span class="tag">★ Must know · the 3 numbers</span>
+  <div class="tbl-wrap"><table>
+    <tr><th></th><th>Definition</th><th>Answers</th><th>Computed as</th></tr>
+    <tr><td><strong>PV</strong> Planned Value</td><td>Budgeted cost of the work <strong>scheduled</strong> to be done by now</td><td>What should be done?</td><td>Baseline × planned % complete</td></tr>
+    <tr><td><strong>EV</strong> Earned Value</td><td>Budgeted cost of the work <strong>actually completed</strong> by now</td><td>What is really done?</td><td>Baseline × actual % complete</td></tr>
+    <tr><td><strong>AC</strong> Actual Cost</td><td><strong>Real money spent</strong> to complete that work</td><td>What did it cost?</td><td>Actual hours × day-rates</td></tr>
+  </table></div>
+  <h4>Variances (in €) and indices (ratios)</h4>
+  <p>
+    <span class="formula">SV = EV − PV</span>
+    <span class="formula">SPI = EV ÷ PV</span><br>
+    <span class="formula">CV = EV − AC</span>
+    <span class="formula">CPI = EV ÷ AC</span>
+  </p>
+  <div class="tbl-wrap"><table>
+    <tr><th>Reading</th><th>Schedule (SV / SPI)</th><th>Cost (CV / CPI)</th></tr>
+    <tr><td>&gt; 0 or &gt; 1</td><td>Ahead of schedule</td><td>Under budget</td></tr>
+    <tr><td>= 0 or = 1</td><td>Exactly on plan</td><td>Exactly on budget</td></tr>
+    <tr><td style="color:var(--crit);font-weight:700">&lt; 0 or &lt; 1</td><td style="color:var(--crit);font-weight:700">Behind schedule</td><td style="color:var(--crit);font-weight:700">Over budget</td></tr>
+  </table></div>
+  <p class="big-rule">EV is the pivot: EV − PV is schedule, EV − AC is cost. A minus sign (or index below 1) = early-warning flag.</p>
+</div>
+
+<figure class="fig">
+<svg viewBox="0 0 620 320" role="img" aria-label="Earned value chart">
+  <line x1="60" y1="280" x2="590" y2="280" stroke="#14213D" stroke-width="1.5"/><line x1="60" y1="280" x2="60" y2="20" stroke="#14213D" stroke-width="1.5"/>
+  <text x="590" y="300" text-anchor="end" font-family="JetBrains Mono" font-size="11" fill="#3B4663">time →</text>
+  <text x="20" y="30" font-family="JetBrains Mono" font-size="11" fill="#3B4663">€</text>
+  <path d="M60 280 C180 270 260 200 340 140 S500 50 580 40" fill="none" stroke="#3D348B" stroke-width="3" stroke-dasharray="7 5"/>
+  <path d="M60 280 C160 274 240 225 340 178" fill="none" stroke="#1B8A5A" stroke-width="3.5"/>
+  <path d="M60 280 C160 270 240 208 340 160" fill="none" stroke="#D7263D" stroke-width="3.5"/>
+  <line x1="340" y1="30" x2="340" y2="280" stroke="#9CA3AF" stroke-dasharray="3 3"/>
+  <text x="340" y="22" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#3B4663">status date</text>
+  <circle cx="340" cy="140" r="5" fill="#3D348B"/><circle cx="340" cy="178" r="5" fill="#1B8A5A"/><circle cx="340" cy="160" r="5" fill="#D7263D"/>
+  <g font-family="Archivo" font-weight="800" font-size="13">
+    <text x="470" y="70" fill="#3D348B">PV (plan)</text>
+    <text x="352" y="196" fill="#1B8A5A">EV (done)</text>
+    <text x="352" y="165" fill="#D7263D">AC (spent)</text>
+  </g>
+  <g stroke-width="2" fill="none">
+    <path d="M318 140 V178" stroke="#3D348B"/><path d="M312 140 H324 M312 178 H324" stroke="#3D348B"/>
+    <path d="M298 160 V178" stroke="#D7263D"/><path d="M292 160 H304 M292 178 H304" stroke="#D7263D"/>
+  </g>
+  <g font-family="JetBrains Mono" font-size="11">
+    <text x="360" y="212" fill="#3D348B">SV = EV − PV &lt; 0 → behind schedule</text>
+    <text x="360" y="232" fill="#D7263D">CV = EV − AC &lt; 0 → over budget</text>
+  </g>
+</svg>
+<figcaption>Here EV is below PV (less done than planned) and below AC (paid more than the work is worth).</figcaption>
+</figure>
+
+<div class="box fr"><span class="tag">🇫🇷 En français · l'astuce pour ne jamais se tromper</span>
+  <p>Commence <strong>toujours par EV</strong> (la valeur de ce qui est vraiment fait) :</p>
+  <ul>
+    <li><strong>EV − PV</strong> : « j'ai fait plus ou moins que prévu ? » → <strong>délai</strong> (S = schedule).</li>
+    <li><strong>EV − AC</strong> : « ce que j'ai fait vaut plus ou moins que ce que j'ai payé ? » → <strong>coût</strong> (C = cost).</li>
+  </ul>
+  <p>Négatif = mauvais, positif = bon. Pour les indices (SPI, CPI) : en dessous de 1 = mauvais. Ex. CPI = 0,8 → chaque euro dépensé ne produit que 0,80 € de travail.</p>
+  <p>PV et EV sont calculés avec le même budget de référence : leur écart est donc <em>purement</em> un problème de délai. AC est de l'argent réel : le comparer à EV révèle le problème de coût.</p>
+</div>
+<div class="box trap"><span class="tag">⚠ Exam trap</span>
+  <p><strong>Never compare spend to budget without checking % complete.</strong> "We've spent 50% of the budget at mid-project" means nothing if only 30% of the work is done. That's exactly why EV exists.</p>
+  <p>Also: SV and CV are in <strong>euros</strong> (subtract); SPI and CPI are <strong>ratios</strong> (divide).</p>
+</div>
+
+<div class="box ex"><span class="tag">Example · the Day 15 snapshot</span>
+  <p><strong>Facts:</strong> both deliverables start Day 1. Trade capture keeps its schedule, but the specs took 11 days of effort instead of 10. The Finance BA only arrived on Day 12, so the memo started on Day 12 instead of Day 1. Costs accrue evenly.</p>
+  <div class="tbl-wrap"><table>
+    <tr><th>Task</th><th class="num">PV</th><th class="num">EV</th><th class="num">AC</th><th>Why</th></tr>
+    <tr><td>Specs · FO BA</td><td class="num">6,000</td><td class="num">6,000</td><td class="num">6,600</td><td>Done; 11 days × 600 actually paid</td></tr>
+    <tr><td>Build · IT (5 of 30 d)</td><td class="num">3,500</td><td class="num">3,500</td><td class="num">3,500</td><td>On plan: 5 × 700</td></tr>
+    <tr><td>Memo draft · Finance BA</td><td class="num">3,000</td><td class="num">2,400</td><td class="num">2,400</td><td>Planned done; only 4 days done (D12–15)</td></tr>
+    <tr><td>Memo review · PM</td><td class="num">1,400</td><td class="num">0</td><td class="num">0</td><td>Planned D6–7; not started</td></tr>
+    <tr class="total"><td>Total</td><td class="num">13,900</td><td class="num">11,900</td><td class="num">12,500</td><td></td></tr>
+  </table></div>
+  <p><span class="formula">SV = 11,900 − 13,900 = <span class="hl">−2,000</span></span> behind schedule
+  <span class="formula">CV = 11,900 − 12,500 = <span class="hl">−600</span></span> over budget</p>
+  <p>Indices (computed here, not on the slide): SPI = 11,900 / 13,900 ≈ <strong>0.86</strong> · CPI = 11,900 / 12,500 ≈ <strong>0.95</strong>.</p>
+</div>
+
+<h2 id="cost-control">Cost control</h2>
+<div class="box key"><span class="tag">★ Must know · a repeating loop each period</span>
+  <div class="flow loop" style="margin-bottom:0">
+    <div class="step"><b>Set the baseline</b>Time-phased budget</div>
+    <div class="step"><b>Measure actuals</b>Cost and % complete each period</div>
+    <div class="step"><b>Compare</b>EV vs PV, EV vs AC</div>
+    <div class="step"><b>Analyse</b>One-off or trend? Scope, rate or productivity?</div>
+    <div class="step"><b>Act &amp; re-forecast</b>Corrective action, update forecast</div>
+  </div>
+  <p>Catch drift early, while there's still budget and time to act. Not a year-end reckoning.</p>
+</div>
+<div class="box ex"><span class="tag">Example · diagnosing the Day 15 variance</span>
+  <p>Combined variance (behind schedule <em>and</em> over budget), but two different causes:</p>
+  <div class="vs" style="margin:0">
+    <div><h4>Specs: one day slower</h4><p><strong>Cause:</strong> slower productivity or optimistic plan. <strong>Nature:</strong> one-off, task already finished, no knock-on effect. <strong>Action:</strong> none; log the estimating lesson, watch the trend.</p></div>
+    <div><h4>Memo: 11-day late start</h4><p><strong>Cause:</strong> resource availability (the PM never confirmed the booking). <strong>Nature:</strong> systemic, hits dependencies. <strong>Action:</strong> re-baseline the schedule, re-plan dependent tasks, <strong>draw on the contingency reserve</strong> to keep booked people longer.</p></div>
+  </div>
+</div>
+<div class="box mi"><span class="tag">Good to know · do's and don'ts</span>
+  <div class="dodont">
+    <div class="do"><ul><li>Set a baseline before work starts</li><li>Track Earned Value, not just money spent</li><li>Update actuals and % complete every period</li><li>Act on trends early</li><li>Re-forecast honestly</li></ul></div>
+    <div class="dont"><ul><li>Compare spend to budget without % complete</li><li>Wait for year-end to find the overrun</li><li>Bury or smooth over variances</li><li>Raid the contingency silently</li><li>Keep the baseline fixed when scope formally changes</li></ul></div>
+  </div>
+</div>
+
+<h2 id="quiz">Self-test</h2>
+<div class="quiz">
+  <details><summary>PV = 50k, EV = 40k, AC = 45k. Give SV, CV, SPI, CPI and interpret.</summary><div>SV = −10k, SPI = 0.8 → behind schedule. CV = −5k, CPI ≈ 0.89 → over budget.</div></details>
+  <details><summary>PV = 20k, EV = 24k, AC = 22k?</summary><div>SV = +4k, SPI = 1.2 → ahead of schedule. CV = +2k, CPI ≈ 1.09 → under budget.</div></details>
+  <details><summary>Estimates 500k, contingency 40k, management reserve 60k. Cost baseline? Total budget?</summary><div>Baseline = 540k. Total budget = 600k.</div></details>
+  <details><summary>Contingency vs management reserve: who controls each?</summary><div>Contingency: inside the baseline, PM-controlled, for known risks. Management reserve: above the baseline, released by the sponsor, for unknowns.</div></details>
+  <details><summary>Name the three cost estimation methods. Which is most accurate?</summary><div>Analogous (fast, rough), parametric (rate × quantity), bottom-up (most accurate).</div></details>
+  <details><summary>Why is the Risk manager's sign-off priced at 0?</summary><div>It's part of their daily job (BAU / Opex), not charged to the project.</div></details>
+  <details><summary>When do you use top-down vs bottom-up budgeting?</summary><div>Top-down early to frame the envelope; bottom-up once scope and tasks are known; then reconcile.</div></details>
+</div>
+
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

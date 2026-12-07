@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S3 · Planning — PM Revision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-chap="3">
+<div class="layout">
+<aside class="toc" aria-label="Sections"></aside>
+<main>
+
+<header class="chap-head">
+  <div class="eyebrow">Session 3</div>
+  <h1>Planning: Gantt &amp; critical path</h1>
+  <p class="lede">Estimate durations, build a Gantt chart, link tasks with dependencies, place milestones and find the critical path.</p>
+  <div class="legend"><span class="chip key">★ Must know</span><span class="chip ex">Example</span><span class="chip fr">🇫🇷 Français</span><span class="chip trap">⚠ Trap</span><span class="chip mi">Good to know</span></div>
+</header>
+
+<h2 id="durations">Estimating durations</h2>
+<p>Estimating duration turns a task list into a schedule: you size each task <strong>before</strong> you can sequence it on the Gantt.</p>
+<div class="box key"><span class="tag">★ Must know · how to size a task</span>
+  <ul>
+    <li>Base it on the <strong>work itself</strong> and the <strong>owner's capacity</strong>.</li>
+    <li>Compare with <strong>similar tasks</strong> done before.</li>
+    <li><strong>Break big tasks down</strong> until each one is estimable.</li>
+    <li>Add <strong>contingency</strong> for reviews and sign-offs.</li>
+  </ul>
+  <p>A duration estimate fixes the <strong>TIME</strong> corner of the triple constraint: push it and either scope or cost has to give.</p>
+</div>
+<div class="box ex"><span class="tag">Example · task estimates</span>
+  <div class="vs" style="margin:0">
+    <div><h4>Trade capture = 12 weeks</h4>
+      <table><tr><th>Task</th><th>Owner</th><th class="num">Est.</th></tr>
+      <tr><td>Create the specs</td><td>FO BA</td><td class="num">2 wks</td></tr>
+      <tr><td>Sign off the specs</td><td>FO + Risk</td><td class="num">1 wk</td></tr>
+      <tr><td>Develop the build</td><td>IT</td><td class="num">6 wks</td></tr>
+      <tr><td>Test the build</td><td>IT / QA</td><td class="num">2 wks</td></tr>
+      <tr><td>Sign off completion</td><td>FO + Risk</td><td class="num">1 wk</td></tr>
+      <tr class="total"><td colspan="2">2+1+6+2+1</td><td class="num">12 wks</td></tr></table></div>
+    <div><h4>Accounting memo = 2 weeks</h4>
+      <table><tr><th>Task</th><th>Owner</th><th class="num">Est.</th></tr>
+      <tr><td>Draft the memo</td><td>Business Analyst</td><td class="num">5 d</td></tr>
+      <tr><td>Review the draft</td><td>PM</td><td class="num">2 d</td></tr>
+      <tr><td>Review &amp; sign off</td><td>Accountant</td><td class="num">2 d</td></tr>
+      <tr><td>Committee validation</td><td>Committee</td><td class="num">1 d</td></tr>
+      <tr class="total"><td colspan="2">5+2+2+1 working days</td><td class="num">2 wks</td></tr></table></div>
+  </div>
+  <p>Other deliverables: legal contract 8w · client eligibility 4w · account pack 2w · post-trade monitoring 4w · risk-limit test 2w · CCP runbook 2w · capital sign-off 3w · compliance sign-off 2w · settlement recon pack 8w · client reporting pack 8w.</p>
+</div>
+
+<h2 id="gantt">The Gantt chart</h2>
+<div class="box key"><span class="tag">★ Must know</span>
+  <p>A <mark>Gantt chart</mark> is a horizontal bar chart that lays every task out against time, so you see <strong>what happens when, and in what order</strong>.</p>
+  <div class="tbl-wrap"><table>
+    <tr><th>Element</th><th>What it shows</th></tr>
+    <tr><td><strong>Rows</strong> (tasks / deliverables)</td><td>What has to be done, taken from the WBS</td></tr>
+    <tr><td><strong>Timeline</strong> (columns)</td><td>Calendar time in days, weeks or months</td></tr>
+    <tr><td><strong>Bars</strong></td><td>Start, duration and end; the colour can show RAG status</td></tr>
+    <tr><td><strong>Dependencies</strong> (links)</td><td>What must finish before the next task can start</td></tr>
+    <tr><td><strong>Milestones</strong> (diamonds ◆)</td><td>Key dates, sign-offs, go-live</td></tr>
+  </table></div>
+</div>
+<h3>How to build it: 5 steps</h3>
+<div class="flow">
+  <div class="step"><b>List deliverables</b>From the WBS, not random tasks</div>
+  <div class="step"><b>Estimate durations</b>With the owner</div>
+  <div class="step"><b>Map dependencies</b>What must finish first</div>
+  <div class="step"><b>Sequence on time</b>Run work in parallel where possible</div>
+  <div class="step"><b>Add milestones</b>And update as reality shifts</div>
+</div>
+<p>The plan is only as good as your duration estimates and your dependencies.</p>
+<div class="vs">
+  <div><h4>Why use it</h4><ul><li>See the whole timeline in one picture</li><li>Make order and dependencies explicit</li><li>Reveal the critical path and bottlenecks</li><li>Coordinate owners and workstreams</li><li>Track progress; report to committees</li></ul></div>
+  <div><h4>When to use it</h4><ul><li>Clear start, end and deadline</li><li>Many tasks depend on each other</li><li>Several teams must stay in sync</li><li>Work spread over weeks or months</li><li>Stakeholders need one shared view of timing</li></ul><p><em>Skip it for tiny, open-ended work.</em></p></div>
+</div>
+<div class="box fr"><span class="tag">🇫🇷 En français</span>
+  <p><strong>RAG</strong> = Red / Amber / Green : rouge (en retard / hors trajectoire), orange (à risque), vert (dans les temps). Tu le reverras dans le reporting (S6).</p>
+</div>
+
+<h2 id="dependencies">Task dependencies</h2>
+<div class="box key"><span class="tag">★ Must know · the 4 link types</span>
+  <p>A <mark>dependency</mark> is a logical link saying one task can't start or finish until another does. It turns a task list into a sequence.</p>
+  <figure class="fig" style="margin:10px 0">
+  <svg viewBox="0 0 700 230" role="img" aria-label="Four dependency types">
+    <defs><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#D7263D"/></marker></defs>
+    <g font-family="Archivo" font-size="13" font-weight="800" fill="#14213D">
+      <text x="10" y="20">Finish → Start (FS) <tspan fill="#D7263D">most common</tspan></text>
+      <text x="360" y="20">Start → Start (SS) <tspan fill="#6B7280" font-weight="400">parallel work</tspan></text>
+      <text x="10" y="130">Finish → Finish (FF) <tspan fill="#6B7280" font-weight="400">aligned ends</tspan></text>
+      <text x="360" y="130">Start → Finish (SF) <tspan fill="#6B7280" font-weight="400">rare</tspan></text>
+    </g>
+    <g font-family="JetBrains Mono" font-size="11" fill="#fff">
+      <rect x="10" y="32" width="120" height="22" rx="4" fill="#3D348B"/><text x="20" y="47">A</text>
+      <rect x="150" y="66" width="120" height="22" rx="4" fill="#9CA3AF"/><text x="160" y="81">B</text>
+      <rect x="360" y="32" width="120" height="22" rx="4" fill="#3D348B"/><text x="370" y="47">A</text>
+      <rect x="380" y="66" width="140" height="22" rx="4" fill="#9CA3AF"/><text x="390" y="81">B</text>
+      <rect x="10" y="142" width="160" height="22" rx="4" fill="#3D348B"/><text x="20" y="157">A</text>
+      <rect x="80" y="176" width="90" height="22" rx="4" fill="#9CA3AF"/><text x="90" y="191">B</text>
+      <rect x="430" y="142" width="120" height="22" rx="4" fill="#3D348B"/><text x="440" y="157">A</text>
+      <rect x="360" y="176" width="70" height="22" rx="4" fill="#9CA3AF"/><text x="370" y="191">B</text>
+    </g>
+    <g stroke="#D7263D" stroke-width="2" fill="none">
+      <path d="M130 43 H140 V77 H148" marker-end="url(#a3)"/>
+      <path d="M360 43 H352 V77 H378" marker-end="url(#a3)"/>
+      <path d="M170 153 H180 V187 H172" marker-end="url(#a3)"/>
+      <path d="M430 153 H422 V187 H432" marker-end="url(#a3)"/>
+    </g>
+    <g font-family="Atkinson Hyperlegible" font-size="12" fill="#3B4663">
+      <text x="10" y="112">B starts only after A finishes</text>
+      <text x="360" y="112">B starts once A has started</text>
+      <text x="10" y="220">B can't finish until A finishes</text>
+      <text x="360" y="220">B finishes only after A starts</text>
+    </g>
+  </svg>
+  </figure>
+  <p><strong>Lag</strong> adds waiting time ("start 2 days after"); <strong>lead</strong> lets the next task start early.</p>
+  <p>Most links are Finish-to-Start, and the chain of dependencies is what sets the critical path.</p>
+</div>
+<div class="box fr"><span class="tag">🇫🇷 En français</span>
+  <p><strong>Prédécesseur</strong> = la tâche qui doit se passer avant ; <strong>successeur</strong> = celle qui attend. Pour trouver les dépendances, pose-toi pour chaque tâche la question : « qu'est-ce qui doit être <em>fini</em> avant que je puisse commencer ? ». <strong>Lag</strong> = délai d'attente imposé (ex. le béton doit sécher 2 jours) ; <strong>lead</strong> = on démarre un peu en avance (chevauchement).</p>
+</div>
+
+<div class="box ex"><span class="tag">Example · the dependency map (5 FS links)</span>
+  <ol>
+    <li>Client eligibility approval → Legal contract / clearing addendum</li>
+    <li>Legal contract / clearing addendum → CCP clearing &amp; margin runbook</li>
+    <li>Legal contract / clearing addendum → Post-trade monitoring &amp; escalation</li>
+    <li>CCP clearing &amp; margin runbook → Capital treatment sign-off</li>
+    <li>Accounting treatment memo → Capital treatment sign-off</li>
+  </ol>
+  <p>Plus: each workstream stays sequential within itself. Result: <strong>go-live moves to week 19</strong>.</p>
+</div>
+
+<h2 id="critical-path">The critical path &amp; float</h2>
+<div class="box key"><span class="tag">★ Must know</span>
+  <p>The <mark>critical path</mark> is the <strong>longest chain of dependent tasks</strong>. It sets the <strong>shortest possible project duration</strong>. Slip any task on it and the end date slips.</p>
+  <ul>
+    <li>Tasks on the critical path have <strong>zero float</strong> (no slack).</li>
+    <li><mark>Float</mark> = the room a task has to slip without moving the finish date.</li>
+    <li>Two parallel chains, one deadline: the longer one is critical; the shorter one can slip by its float.</li>
+  </ul>
+  <p class="big-rule">Manage the critical path first: it's where time is won or lost.</p>
+</div>
+<div class="box fr"><span class="tag">🇫🇷 En français</span>
+  <p>Le <strong>chemin critique</strong>, c'est la plus longue chaîne de tâches liées entre elles. Comme elles s'enchaînent sans pause, un seul jour de retard sur l'une d'elles décale la fin du projet. La <strong>marge (float / slack)</strong>, c'est le retard qu'une tâche <em>hors</em> chemin critique peut prendre sans rien décaler.</p>
+  <p><strong>Méthode à l'examen :</strong> 1) liste toutes les chaînes du début à la fin ; 2) additionne les durées de chaque chaîne ; 3) la plus longue = chemin critique = durée du projet ; 4) marge d'une autre chaîne = durée du chemin critique − durée de cette chaîne.</p>
+</div>
+
+<figure class="fig">
+  <div class="gantt-scroll"><div class="gantt">
+    <div></div><div class="g-axis"><span>W0</span><span>W2</span><span>W4</span><span>W6</span><span>W8</span><span>W10</span><span>W12</span><span>W14</span><span>W16</span><span>W18</span><span>W20</span></div>
+    <div class="g-group" style="color:#7A2048">Legal + onboarding</div>
+    <div class="g-label">Client eligibility approval</div><div class="g-track"><div class="g-bar cp" style="left:0;width:20%">4w</div></div>
+    <div class="g-label">Legal contract / clearing addendum</div><div class="g-track"><div class="g-bar cp" style="left:20%;width:40%">8w</div></div>
+    <div class="g-label">Client + account structure pack</div><div class="g-track"><div class="g-bar" style="left:60%;width:10%">2w</div></div>
+    <div class="g-group" style="color:#1B8A5A">Execution + controls</div>
+    <div class="g-label">Trade capture &amp; risk control</div><div class="g-track"><div class="g-bar" style="left:0;width:60%">12w</div></div>
+    <div class="g-label">Post-trade monitoring &amp; escalation</div><div class="g-track"><div class="g-bar" style="left:60%;width:20%">4w</div></div>
+    <div class="g-label">Risk-limit breach test evidence</div><div class="g-track"><div class="g-bar" style="left:80%;width:10%">2w</div></div>
+    <div class="g-group" style="color:#C27803">Clearing + capital</div>
+    <div class="g-label">CCP clearing &amp; margin runbook</div><div class="g-track"><div class="g-bar cp" style="left:60%;width:10%">2w</div></div>
+    <div class="g-label">Capital treatment sign-off</div><div class="g-track"><div class="g-bar cp" style="left:70%;width:15%">3w</div></div>
+    <div class="g-label">Compliance sign-off on capital</div><div class="g-track"><div class="g-bar cp" style="left:85%;width:10%">2w</div><div class="g-ms" style="left:95%" title="Go-live W19"></div></div>
+    <div class="g-group" style="color:#2F5DD3">Settlement, finance + reports</div>
+    <div class="g-label">Settlement &amp; accounting recon pack</div><div class="g-track"><div class="g-bar" style="left:0;width:40%">8w</div></div>
+    <div class="g-label">Accounting treatment memo</div><div class="g-track"><div class="g-bar" style="left:40%;width:10%">2w</div></div>
+    <div class="g-label">Buy-side client reporting pack</div><div class="g-track"><div class="g-bar" style="left:50%;width:40%">8w</div></div>
+  </div></div>
+  <figcaption><span style="color:#D7263D">■</span> Critical path (zero float) &nbsp; <span style="color:#9CA3AF">■</span> Other tasks (with float) &nbsp; ◆ Go-live W19</figcaption>
+</figure>
+
+<div class="box ex"><span class="tag">Example · reading the critical path</span>
+  <p><strong>Critical path</strong> = Client eligibility (4) → Legal addendum (8) → CCP clearing runbook (2) → Capital treatment (3) → Compliance sign-off (2)</p>
+  <p><span class="formula">4 + 8 + 2 + 3 + 2 = <span class="hl">19 weeks</span></span> → go-live at week 19, zero float.</p>
+  <p>Compare the settlement chain: recon pack (8) + memo (2) + reporting pack (8) = 18 weeks → it carries <strong>1 week of float</strong>. Execution chain: 12 + 4 + 2 = 18 weeks → also 1 week of float.</p>
+  <p>Note: before dependencies were added (first pass), each workstream started as early as it could; adding the links is what pushed go-live to week 19.</p>
+</div>
+
+<h2 id="milestones">Milestones</h2>
+<div class="box key"><span class="tag">★ Must know</span>
+  <p>A <mark>milestone</mark> is a <strong>zero-duration</strong> marker (◆) for a key event or decision. It tracks progress and gates, not work.</p>
+  <ul>
+    <li>A point in time, not a bar</li>
+    <li>Marks a significant event: sign-off, gate, go-live</li>
+    <li>Usually a decision or approval checkpoint</li>
+    <li>What you <strong>report against</strong> to sponsors: it answers "are we on track?"</li>
+  </ul>
+</div>
+<div class="box ex"><span class="tag">Example · the project milestones</span>
+  <div class="tbl-wrap"><table>
+    <tr><th>Milestone</th><th class="num">Week</th><th>What it signals</th></tr>
+    <tr><td>◆ Client eligibility approved</td><td class="num">4</td><td>Onboarding can begin</td></tr>
+    <tr><td>◆ Legal contract signed</td><td class="num">12</td><td>Clearing &amp; monitoring unlocked</td></tr>
+    <tr><td>◆ Trade capture process signed off</td><td class="num">14</td><td>Trades can be cleared</td></tr>
+    <tr><td>◆ Capital treatment signed off</td><td class="num">17</td><td>Regulatory gate cleared</td></tr>
+    <tr><td>◆ Client go-live</td><td class="num">19</td><td>Onboarding complete</td></tr>
+  </table></div>
+  <p>How to spot them: where one phase unlocks the next · which sign-offs or gates must clear · which moments a sponsor would ask about · where the project actually finishes.</p>
+</div>
+
+<h2 id="dos">Gantt do's and don'ts</h2>
+<div class="box mi"><span class="tag">Good to know</span>
+  <div class="dodont">
+    <div class="do"><h4>Do</h4><ul><li>Start from deliverables and workstreams</li><li>Estimate durations with the accountable owner</li><li>Make dependencies explicit; run work in parallel</li><li>Mark milestones; highlight the critical path</li><li>Keep the plan updated</li></ul></div>
+    <div class="dont"><h4>Don't</h4><ul><li>List tasks with no owner or deliverable</li><li>Assume everything must run sequentially</li><li>Hide or ignore the critical path</li><li>Set durations with no evidence</li><li>Treat the first version as fixed and final</li></ul></div>
+  </div>
+  <p><strong>A Gantt is a living communication tool, not a fixed contract.</strong></p>
+</div>
+
+<h2 id="quiz">Self-test</h2>
+<div class="quiz">
+  <details><summary>Define the critical path.</summary><div>The longest chain of dependent tasks; it sets the shortest possible project duration. Its tasks have zero float: delay one and the project end date slips.</div></details>
+  <details><summary>Chain A = 3+5+2 weeks, chain B = 4+4 weeks, both end at go-live. What is the duration and the float of B?</summary><div>A = 10 weeks (critical path), B = 8 weeks → B has 2 weeks of float. Project duration = 10 weeks.</div></details>
+  <details><summary>What is the most common dependency type and what does it mean?</summary><div>Finish-to-Start (FS): B starts only after A finishes.</div></details>
+  <details><summary>What is the difference between lead and lag?</summary><div>Lag adds waiting time between linked tasks; lead lets the successor start early (overlap).</div></details>
+  <details><summary>What is a milestone's duration?</summary><div>Zero. It is a point in time (sign-off, gate, go-live), not work.</div></details>
+  <details><summary>Give the 5 steps to build a Gantt.</summary><div>List deliverables → estimate durations → map dependencies → sequence on time → add milestones.</div></details>
+  <details><summary>In the class case, why is go-live at week 19?</summary><div>Critical path: eligibility 4 + legal addendum 8 + CCP runbook 2 + capital treatment 3 + compliance 2 = 19 weeks.</div></details>
+</div>
+
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

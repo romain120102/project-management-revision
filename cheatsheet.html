@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat sheet — PM Revision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="cheat">
+<div class="layout">
+<aside class="toc" aria-label="Sections"></aside>
+<main>
+
+<header class="chap-head">
+  <div class="eyebrow">Final revision</div>
+  <h1>The one-page cheat sheet</h1>
+  <p class="lede">Every formula, list and framework you must be able to recite. Read it the night before and the morning of the exam.</p>
+</header>
+
+<h2 id="formulas">Formulas</h2>
+<div class="box key"><span class="tag">★ Numbers</span>
+  <div class="tbl-wrap"><table>
+    <tr><th>Formula</th><th>Meaning</th><th>Session</th></tr>
+    <tr><td class="mono">Project = Goal + Plan + Timeframe</td><td>Definition of a project</td><td>S1</td></tr>
+    <tr><td class="mono">Critical path = longest dependent chain</td><td>= project duration; zero float</td><td>S3</td></tr>
+    <tr><td class="mono">Float = CP length − chain length</td><td>How much a non-critical chain can slip</td><td>S3</td></tr>
+    <tr><td class="mono">Cost = day-rate × days</td><td>Parametric; BAU sign-offs = 0 (Opex)</td><td>S4</td></tr>
+    <tr><td class="mono">Baseline = estimates + contingency</td><td>PM controls against it</td><td>S4</td></tr>
+    <tr><td class="mono">Budget = baseline + management reserve</td><td>Full authorised funding (sponsor)</td><td>S4</td></tr>
+    <tr><td class="mono">SV = EV − PV &nbsp;·&nbsp; SPI = EV / PV</td><td>&lt; 0 / &lt; 1 → behind schedule</td><td>S4</td></tr>
+    <tr><td class="mono">CV = EV − AC &nbsp;·&nbsp; CPI = EV / AC</td><td>&lt; 0 / &lt; 1 → over budget</td><td>S4</td></tr>
+    <tr><td class="mono">EMV = P × Impact</td><td>Contingency = Σ EMV of accepted risks</td><td>S5</td></tr>
+    <tr><td class="mono">Impact = days lost × day-rates</td><td>0 if float absorbs the slip</td><td>S5</td></tr>
+    <tr><td class="mono">Deliverable = output + owner + evidence</td><td>Can be accepted (≠ task)</td><td>S2</td></tr>
+  </table></div>
+  <p><strong>PV</strong> = budgeted cost of work scheduled · <strong>EV</strong> = budgeted cost of work done · <strong>AC</strong> = real cost of work done. EV is always the pivot.</p>
+</div>
+
+<h2 id="lists">Lists to recite</h2>
+<div class="cols">
+  <div class="card accent"><h4>SMART (S1)</h4><p>Specific · Measurable · Achievable · Relevant · Time-bound</p></div>
+  <div class="card accent"><h4>Triple constraint (S1)</h4><p>Scope · Time · Cost → Quality / value in the middle</p></div>
+  <div class="card accent"><h4>Typology axes (S1)</h4><p>Complexity (size, stakeholders, content) × Uncertainty (innovation, experience, clarity)</p></div>
+  <div class="card accent"><h4>Project canvas (S1)</h4><p>Objective, Investment · Sponsor, Stakeholders, HR · Deliveries, Planification, Change · Profits</p></div>
+  <div class="card accent"><h4>Scope statement (S2)</h4><p>Objective, deliverables, requirements, exclusions, assumptions, constraints, acceptance criteria, change-control rule</p></div>
+  <div class="card accent"><h4>Change control (S2)</h4><p>Capture → assess impact → decide → update</p></div>
+  <div class="card accent"><h4>TOM 6 dimensions (S2)</h4><p>Capabilities &amp; services · Organisation &amp; governance · Tools &amp; technology · Sourcing · People &amp; skills · Performance management</p></div>
+  <div class="card accent"><h4>Deliverable tests (S2)</h4><p>Named output · clear owner · acceptance criteria · evidence of readiness</p></div>
+  <div class="card accent"><h4>WBS steps (S2)</h4><p>Confirm deliverable → group by workstream → break into tasks → dependencies → owner + evidence</p></div>
+  <div class="card accent"><h4>Gantt steps (S3)</h4><p>List deliverables → estimate durations → map dependencies → sequence → add milestones</p></div>
+  <div class="card accent"><h4>Dependencies (S3)</h4><p>FS (most common) · SS · FF · SF (rare) · lead / lag</p></div>
+  <div class="card accent"><h4>Cost estimation (S4)</h4><p>Analogous (fast, rough) · Parametric (rate × qty) · Bottom-up (most accurate)</p></div>
+  <div class="card accent"><h4>Cost control loop (S4)</h4><p>Baseline → measure → compare → analyse → act &amp; re-forecast</p></div>
+  <div class="card accent"><h4>Risk loop (S5)</h4><p>Identify → Assess → Respond → Monitor. Write: cause → event → effect</p></div>
+  <div class="card accent"><h4>Risk responses (S5)</h4><p>Avoid · Transfer · Mitigate · Accept (+ residual risk)</p></div>
+  <div class="card accent"><h4>Reserves (S5)</h4><p>Contingency: known-unknowns, in baseline, PM, EMV · Management reserve: unknown-unknowns, above baseline, sponsor, %</p></div>
+  <div class="card accent"><h4>Power / interest (S6)</h4><p>Manage closely (H/H) · Keep satisfied (HP/LI) · Keep informed (LP/HI) · Monitor (L/L)</p></div>
+  <div class="card accent"><h4>Comms plan (S6)</h4><p>Audience · Message · Channel · Frequency · Owner</p></div>
+  <div class="card accent"><h4>Governance (S6)</h4><p>Steering committee (monthly) · Project board (weekly) · Working groups (2×/week) · Escalation PM → sponsor</p></div>
+  <div class="card accent"><h4>Status report (S6)</h4><p>RAG · EV (SPI/CPI) · milestones · top risks. One page, exceptions first</p></div>
+  <div class="card accent"><h4>Bad news, 5 moves (S6)</h4><p>Acknowledge · show data · offer options · align up first · confirm in writing</p></div>
+  <div class="card accent"><h4>Situational leadership (S7)</h4><p>Directing · Coaching · Supporting · Delegating</p></div>
+  <div class="card accent"><h4>Tuckman (S7)</h4><p>Forming · Storming · Norming · Performing</p></div>
+  <div class="card accent"><h4>Thomas-Kilmann (S7)</h4><p>Competing · Collaborating · Compromising · Avoiding · Accommodating</p></div>
+  <div class="card accent"><h4>DISC (S7)</h4><p>Dominance · Influence · Steadiness · Compliance (pace × focus)</p></div>
+  <div class="card accent"><h4>Good KPI (S7)</h4><p>Specific · Measurable · Actionable · Owned (+ target + red threshold)</p></div>
+  <div class="card accent"><h4>ADKAR (S7)</h4><p>Awareness · Desire · Knowledge · Ability · Reinforcement</p></div>
+  <div class="card accent"><h4>Agile values (S8)</h4><p>Individuals &gt; processes · Working software &gt; docs · Collaboration &gt; contracts · Responding to change &gt; plan</p></div>
+  <div class="card accent"><h4>Scrum (S8)</h4><p>Roles: PO, SM, Developers · Events: planning, daily (15 min), review, retro · Artifacts: product backlog, sprint backlog, task board, burn charts</p></div>
+  <div class="card accent"><h4>MoSCoW (S8)</h4><p>Must · Should · Could · Won't (this time)</p></div>
+  <div class="card accent"><h4>User story (S8)</h4><p>As [who] · I want [goal] · so that [value]</p></div>
+  <div class="card accent"><h4>B2B buyers (S8)</h4><p>Technical ("will it work?") · User ("easier life?") · Economic ("ROI?")</p></div>
+  <div class="card accent"><h4>Maturity (S8)</h4><p>Initial · Repeatable · Defined · Managed · Optimising</p></div>
+</div>
+
+<h2 id="traps">Top traps</h2>
+<div class="box trap"><span class="tag">⚠ Don't lose these points</span>
+  <ol>
+    <li><strong>Project vs operations</strong>: a volume spike or a stressful period does not make work a project.</li>
+    <li><strong>Complexity ≠ Agile</strong>: uncertainty + feedback drive the choice.</li>
+    <li><strong>Task ≠ deliverable</strong>: if it can't be accepted, it's a task.</li>
+    <li><strong>Scope creep</strong>: never an informal "yes"; formal change request, impact, sponsor decision.</li>
+    <li><strong>EV formulas</strong>: start from EV; SV/CV subtract (€), SPI/CPI divide (ratio). Negative or &lt; 1 = bad.</li>
+    <li><strong>Spend vs budget</strong> without % complete means nothing.</li>
+    <li><strong>BAU sign-offs</strong> are not charged to the project.</li>
+    <li><strong>Risk vs issue</strong>: issue = already happened.</li>
+    <li><strong>Contingency (PM, known) vs management reserve (sponsor, unknown).</strong></li>
+    <li><strong>Float absorbs a slip</strong> → cost impact 0; zero float → go-live moves.</li>
+    <li><strong>Regulator</strong>: high power, low interest → keep satisfied.</li>
+    <li><strong>Daily Scrum</strong> is not a status report; <strong>review</strong> (product) ≠ <strong>retro</strong> (process).</li>
+    <li><strong>Scrum Master</strong> is a servant-leader, not a manager; <strong>no proxy PO</strong>.</li>
+    <li><strong>Maturity</strong>: climb one level at a time.</li>
+  </ol>
+</div>
+
+<h2 id="case">The running case in 10 lines</h2>
+<div class="box ex"><span class="tag">Case summary</span>
+  <ul>
+    <li>Bank launches a sponsored cleared repo MVP for selected buy-side clients through one CCP.</li>
+    <li>Out of scope: all clients/CCPs, bespoke builds, house repo, global rollout, real-time margin analytics (scope creep).</li>
+    <li>4 workstreams: Legal + onboarding · Execution + controls · Clearing + capital · Settlement, finance + reports.</li>
+    <li>Critical path: eligibility 4 + legal 8 + CCP runbook 2 + capital 3 + compliance 2 = <strong>19 weeks</strong>.</li>
+    <li>Milestones: W4 eligibility · W12 contract · W14 trade capture · W17 capital · W19 go-live.</li>
+    <li>Trade capture costs 33,500; memo 4,400; top-down envelope 30k → cut 7,900 from risk monitoring.</li>
+    <li>Budget: 300k + 20k contingency = 320k baseline + 30k MR = 350k.</li>
+    <li>Day 15: PV 13,900 · EV 11,900 · AC 12,500 → SV −2,000 · CV −600.</li>
+    <li>Top risk: legal addendum (zero float). Contingency via EMV = 3,200.</li>
+    <li>Only execution + controls runs Agile (hybrid); PO = FO desk lead, SM = PM.</li>
+  </ul>
+</div>
+
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

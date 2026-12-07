@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S8 · Agile, Scrum & maturity — PM Revision</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-chap="8">
+<div class="layout">
+<aside class="toc" aria-label="Sections"></aside>
+<main>
+
+<header class="chap-head">
+  <div class="eyebrow">Session 8</div>
+  <h1>Agile, Scrum &amp; maturity</h1>
+  <p class="lede">When Agile fits, the Manifesto, Scrum (roles, events, artifacts), value and MoSCoW, user stories, and the PM maturity ladder.</p>
+  <div class="legend"><span class="chip key">★ Must know</span><span class="chip ex">Example</span><span class="chip fr">🇫🇷 Français</span><span class="chip trap">⚠ Trap</span><span class="chip mi">Good to know</span></div>
+</header>
+
+<h2 id="why-agile">Why Agile</h2>
+<p>Plans assume you know everything up front. Agile assumes you'll learn as you go, and builds that learning into how you work.</p>
+<div class="vs">
+  <div><h4>Why Agile, why now</h4><ul><li>Requirements shift mid-build</li><li>Feedback is gold: early working software beats a perfect paper spec</li><li>Risk lives in delay: the longer to first value, the more can go wrong</li><li>Waterfall bets late: one big release hides problems until the end</li></ul></div>
+  <div><h4>What Agile changes</h4><ul><li>Work in <strong>slices</strong>: small, usable increments</li><li><strong>Inspect and adapt</strong>: change course on evidence</li><li><strong>People over process</strong>: collaboration beats hand-offs</li><li><strong>Value early</strong>: something useful in front of users fast</li></ul></div>
+</div>
+<div class="box key"><span class="tag">★ Must know · when to use Agile</span>
+  <ul>
+    <li><strong>Go Agile</strong> when requirements are unclear or will change, and the client wants to shape the product as it is built.</li>
+    <li><strong>Go predictive</strong> when scope, rules and end date are fixed and well understood (a regulatory memo, a contractual deadline).</li>
+    <li><strong>Go hybrid</strong> when one axis is high and the other low: plan the stable stream, iterate the uncertain one.</li>
+    <li><strong>Never chaos</strong>: if both complexity and uncertainty are extreme, stop and reduce uncertainty first (a proof of concept, not a sprint plan).</li>
+  </ul>
+  <p>Agile is not a default: it earns its place when uncertainty is high <strong>and</strong> the end user can stay involved. (See the complexity × uncertainty matrix in <a href="chapter-1.html#typology">Session 1</a>.)</p>
+</div>
+<div class="box ex"><span class="tag">Example · method by workstream</span>
+  <div class="tbl-wrap"><table>
+    <tr><th>Workstream</th><th>Method</th><th>Why</th></tr>
+    <tr><td>Legal + onboarding</td><td><strong>Predictive</strong></td><td>Contract and addendum legally fixed, signed once, zero float: nothing to iterate</td></tr>
+    <tr><td>Execution + controls</td><td><strong>Hybrid</strong></td><td>Trader workflow and limits are uncertain: usable slices tested with the desk each sprint. Controls are driven by risk policies</td></tr>
+    <tr><td>Clearing + capital</td><td><strong>Predictive</strong></td><td>CCP interface non-negotiable; capital treatment follows a regulatory gate</td></tr>
+    <tr><td>Settlement, finance + reports</td><td><strong>Predictive</strong></td><td>Accounting memo and recon are rule-driven and gate go-live</td></tr>
+  </table></div>
+  <p>Uncertainty and the value of feedback decide the method, not the size of the workstream. A single project can run both.</p>
+</div>
+
+<h2 id="manifesto">The Agile Manifesto</h2>
+<div class="box key"><span class="tag">★ Must know · the 4 values</span>
+  <div class="tbl-wrap"><table>
+    <tr><th>We value…</th><th></th><th>…over</th></tr>
+    <tr><td><strong>Individuals &amp; interactions</strong></td><td>over</td><td>processes and tools</td></tr>
+    <tr><td><strong>Working software</strong></td><td>over</td><td>comprehensive documentation</td></tr>
+    <tr><td><strong>Customer collaboration</strong></td><td>over</td><td>contract negotiation</td></tr>
+    <tr><td><strong>Responding to change</strong></td><td>over</td><td>rigidly following a plan</td></tr>
+  </table></div>
+  <p>The left side wins <strong>when they conflict</strong>; it does not mean documentation is useless.</p>
+</div>
+<div class="box trap"><span class="tag">⚠ Exam trap</span><p>"Agile means no documentation / no plan" is <strong>false</strong>. The Manifesto states preferences, not prohibitions.</p></div>
+<div class="box mi"><span class="tag">Good to know · the 12 principles in 4 themes</span>
+  <div class="cols">
+    <div class="card"><h4>Customer value</h4><p>1. Early and continuous delivery · 2. Welcome changing requirements, even late · 3. Deliver frequently (weeks to months)</p></div>
+    <div class="card"><h4>People together</h4><p>4. Business and team work together daily · 5. Motivated individuals, trusted · 6. Face-to-face conversation</p></div>
+    <div class="card"><h4>Sustainable flow</h4><p>7. Working product = primary measure of progress · 8. Constant, sustainable pace · 11. Self-organising teams</p></div>
+    <div class="card"><h4>Reflect &amp; refine</h4><p>9. Technical excellence · 10. Simplicity: maximise the work not done · 12. Regularly reflect and tune</p></div>
+  </div>
+  <p>One message: deliver value early, work closely with people, keep tuning how you work.</p>
+</div>
+
+<h2 id="scrum">Scrum: the framework</h2>
+<div class="box key"><span class="tag">★ Must know · Scrum in one line</span>
+  <p class="big-rule">3 roles · 4 events · 4 artifacts, held together by the sprint.</p>
+  <p><strong>Roles:</strong> Product Owner, Scrum Master, Developers · <strong>Events:</strong> Sprint Planning, Daily Scrum, Sprint Review, Retrospective · <strong>Artifacts (as taught):</strong> Product Backlog, Sprint Backlog, Task Board, Burn Charts.</p>
+  <p>Principles: <strong>pull, don't push</strong> · <strong>inspect &amp; adapt</strong> · <strong>transparency</strong> · <strong>empirical</strong> decisions (from evidence, not a fixed plan).</p>
+</div>
+<figure class="fig">
+<svg viewBox="0 0 720 260" role="img" aria-label="Scrum cycle">
+  <defs><marker id="a8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3D348B"/></marker></defs>
+  <g font-family="Archivo" font-weight="700" font-size="12" text-anchor="middle">
+    <rect x="10" y="95" width="120" height="70" rx="8" fill="#ECEBF8" stroke="#3D348B"/><text x="70" y="125" fill="#3D348B">Product</text><text x="70" y="141" fill="#3D348B">Backlog</text><text x="70" y="157" font-weight="400" font-size="10" fill="#3B4663">owned by PO</text>
+    <rect x="165" y="95" width="120" height="70" rx="8" fill="#ECEBF8" stroke="#3D348B"/><text x="225" y="120" fill="#3D348B">Sprint</text><text x="225" y="136" fill="#3D348B">Planning</text><text x="225" y="152" font-weight="400" font-size="10" fill="#3B4663">goal + Sprint Backlog</text>
+  </g>
+  <circle cx="420" cy="130" r="78" fill="none" stroke="#D7263D" stroke-width="3"/>
+  <circle cx="420" cy="62" r="22" fill="#fff" stroke="#D7263D" stroke-width="2"/><text x="420" y="58" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#D7263D">Daily</text><text x="420" y="70" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#D7263D">15 min</text>
+  <text x="420" y="125" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="16" fill="#D7263D">SPRINT</text>
+  <text x="420" y="143" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#3B4663">1–4 weeks</text>
+  <text x="420" y="158" text-anchor="middle" font-family="JetBrains Mono" font-size="11" fill="#3B4663">(2 = default)</text>
+  <g font-family="Archivo" font-weight="700" font-size="12" text-anchor="middle">
+    <rect x="560" y="40" width="150" height="62" rx="8" fill="#E7F6EE" stroke="#1B8A5A"/><text x="635" y="65" fill="#1B8A5A">Increment</text><text x="635" y="82" font-weight="400" font-size="10" fill="#3B4663">usable, meets Definition of Done</text>
+    <rect x="560" y="118" width="150" height="50" rx="8" fill="#FFF4DE" stroke="#C27803"/><text x="635" y="140" fill="#C27803">Sprint Review</text><text x="635" y="156" font-weight="400" font-size="10" fill="#3B4663">demo, adapt backlog</text>
+    <rect x="560" y="184" width="150" height="50" rx="8" fill="#EAF0FD" stroke="#2F5DD3"/><text x="635" y="206" fill="#2F5DD3">Retrospective</text><text x="635" y="222" font-weight="400" font-size="10" fill="#3B4663">how we worked</text>
+  </g>
+  <g stroke="#3D348B" stroke-width="2" fill="none">
+    <path d="M130 130 H163" marker-end="url(#a8)"/><path d="M285 130 H340" marker-end="url(#a8)"/>
+    <path d="M490 95 L558 75" marker-end="url(#a8)"/><path d="M498 135 H558" marker-end="url(#a8)"/><path d="M490 170 L558 205" marker-end="url(#a8)"/>
+    <path d="M635 236 V252 H70 V167" stroke-dasharray="5 4" marker-end="url(#a8)"/>
+  </g>
+  <text x="350" y="248" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#3D348B">feedback re-orders the Product Backlog → next sprint</text>
+</svg>
+</figure>
+<div class="box trap"><span class="tag">⚠ Exam trap</span>
+  <p>The official Scrum Guide lists 3 artifacts (product backlog, sprint backlog, increment). <strong>This course teaches 4: product backlog, sprint backlog, task board, burn charts.</strong> Answer with the course's version, and mention the increment if useful.</p>
+</div>
+
+<h2 id="roles">Scrum roles</h2>
+<div class="box key"><span class="tag">★ Must know</span>
+  <div class="vs" style="margin:0">
+    <div><h4>Product Owner: the WHAT &amp; WHY</h4><ul><li>Sets and <strong>orders the product backlog</strong></li><li>Maximises value: <strong>says no</strong></li><li><strong>Single voice</strong> for priority calls</li><li>Available enough to answer fast</li></ul></div>
+    <div><h4>Scrum Master: HOW WELL it runs</h4><ul><li>Protects the process and the team</li><li><strong>Removes blockers</strong> (impediments)</li><li>Coaches the team's Agile maturity</li><li><strong>Servant-leader, not a boss</strong></li></ul></div>
+  </div>
+  <h4 style="margin-top:12px">Developers</h4>
+  <p><strong>Cross-functional</strong> (every skill needed to reach "done") · <strong>self-organising</strong> (decide how) · <strong>collectively accountable</strong> for the sprint goal · <strong>right-sized</strong>.</p>
+  <p>Keep PO and SM separate: one owns what gets built, the other how well it runs.</p>
+</div>
+<div class="box trap"><span class="tag">⚠ Role anti-patterns</span>
+  <ul><li><strong>Proxy Product Owner</strong>: a stand-in with no real authority to decide.</li><li><strong>Scrum Master as manager</strong>: assigns tasks instead of coaching.</li><li><strong>Component silos</strong>: specialists who can't finish work alone.</li><li><strong>Part-time everyone</strong>: people split across too many projects.</li></ul>
+  <p>Most Scrum failures are role failures: fix who owns what before you touch the ceremonies.</p>
+</div>
+<div class="box ex"><span class="tag">Example · the Scrum team for the Agile scope</span>
+  <div class="tbl-wrap"><table>
+    <tr><th>Role</th><th>Who and why</th><th>Watch-out</th></tr>
+    <tr><td>Product Owner</td><td>FO desk lead: owns trade-capture priorities</td><td>Don't let them send a proxy</td></tr>
+    <tr><td>Scrum Master</td><td>Project Manager: clears blockers with Ops, Risk, CCP</td><td>Coach, don't revert to assigning</td></tr>
+    <tr><td>Developers</td><td>BA, IT lead, dev, tester, Ops and Risk: capture to tested control</td><td>Avoid part-time split focus</td></tr>
+    <tr><td>Interfaces</td><td>Legal and finance stay predictive, plugged in at sprint review</td><td>Respect their fixed gates</td></tr>
+  </table></div>
+</div>
+
+<h2 id="sprint">The sprint &amp; its events</h2>
+<div class="box key"><span class="tag">★ Must know · 4 timeboxed events</span>
+  <div class="tbl-wrap"><table>
+    <tr><th>Event</th><th>Purpose</th><th>Timebox</th></tr>
+    <tr><td><strong>Sprint Planning</strong></td><td>Agree the sprint goal; pull the backlog items the team can commit to</td><td>e.g. 2h for a 2-week sprint</td></tr>
+    <tr><td><strong>Daily Scrum</strong></td><td>Developers re-plan the day and surface blockers. <strong>Not a status report.</strong></td><td>15 min, same time daily</td></tr>
+    <tr><td><strong>Sprint Review</strong></td><td>Show the working increment to users; adapt the backlog on their feedback</td><td>Up to 1h per week of sprint</td></tr>
+    <tr><td><strong>Retrospective</strong></td><td>The team inspects <strong>how it worked</strong>; commits to one concrete improvement</td><td>End of each sprint</td></tr>
+  </table></div>
+  <h4>Sprint rules</h4>
+  <ul>
+    <li><strong>Sprint goal</strong>: one clear objective in one sentence; it stays fixed when scope must flex. The goal is the why; backlog items are the how.</li>
+    <li><strong>Length</strong>: 1 to 4 weeks, <strong>2 is the common default</strong>, same length every sprint.</li>
+    <li><strong>No extensions</strong>: unfinished work returns to the backlog. No mid-sprint changes to the goal.</li>
+    <li>Ends with a <strong>usable increment</strong>.</li>
+  </ul>
+</div>
+<div class="box fr"><span class="tag">🇫🇷 En français</span>
+  <p><strong>Review</strong> ≠ <strong>Retro</strong> : la <em>review</em> regarde le <strong>produit</strong> (« voici ce qu'on a construit, qu'en pensez-vous ? », avec les utilisateurs) ; la <em>rétrospective</em> regarde l'<strong>équipe</strong> (« comment on a travaillé, qu'est-ce qu'on améliore ? »). <strong>Timebox</strong> = durée maximale fixée à l'avance pour une réunion.</p>
+</div>
+<div class="box ex"><span class="tag">Example · the first sprint plan</span>
+  <div class="tbl-wrap"><table>
+    <tr><th>Element</th><th>Choice for sprint 1</th></tr>
+    <tr><td>Sprint goal</td><td>Capture and validate a single trade end-to-end</td></tr>
+    <tr><td>Backlog items</td><td>Trade-capture screen, validation rules, basic audit log</td></tr>
+    <tr><td>Planning / Daily</td><td>2h to commit; 15-min daily sync between desk and build</td></tr>
+    <tr><td>Review / Retro</td><td>Demo the trade flow to the desk; one improvement agreed</td></tr>
+    <tr><td>Definition of done</td><td>One test trade flows capture-to-validation, signed by the desk</td></tr>
+  </table></div>
+</div>
+
+<h2 id="artifacts">Artifacts, Definition of Done, refinement</h2>
+<div class="box key"><span class="tag">★ Must know · 4 artifacts and their owners</span>
+  <div class="tbl-wrap"><table>
+    <tr><th>Artifact</th><th>What it is</th><th>Owner / when it moves</th></tr>
+    <tr><td><strong>Product Backlog</strong></td><td>Ordered, evolving list of everything the product may need</td><td>Product Owner: reordered by value before every planning</td></tr>
+    <tr><td><strong>Sprint Backlog</strong></td><td>The sprint goal + items committed to this sprint</td><td>Developers: theirs to commit to and adjust</td></tr>
+    <tr><td><strong>Task Board</strong></td><td>Every item as to do / in progress / done</td><td>Whole team: moved at the daily</td></tr>
+    <tr><td><strong>Burn Charts</strong></td><td>Work remaining vs time left: burn-<strong>down</strong> in the sprint, burn-<strong>up</strong> across releases</td><td>Scrum Master: read at the daily, shown at review</td></tr>
+  </table></div>
+  <p>The backlogs say what the work is; the board and the charts say how it is actually going. <strong>A flat burndown line = nothing is finishing.</strong></p>
+</div>
+<figure class="fig">
+  <div class="vs" style="margin:0">
+    <div>
+      <h4>A · Task board (day 5)</h4>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:.8rem">
+        <div><b>To do</b><div class="card" style="padding:5px;margin-top:4px">Test rejects</div><div class="card" style="padding:5px;margin-top:4px">Test limits</div><div class="card" style="padding:5px;margin-top:4px">Control sign-off</div></div>
+        <div><b>In progress</b><div class="card" style="padding:5px;margin-top:4px;border-color:var(--trap)">Risk check</div><div class="card" style="padding:5px;margin-top:4px;border-color:var(--trap)">Live status</div></div>
+        <div><b>Done</b><div class="card" style="padding:5px;margin-top:4px;border-color:var(--ex)">Field mapping</div><div class="card" style="padding:5px;margin-top:4px;border-color:var(--ex)">Portal entry</div><div class="card" style="padding:5px;margin-top:4px;border-color:var(--ex)">Capture / persist</div></div>
+      </div>
+      <p style="font-size:.85rem">Shows task <strong>status now</strong>: 3 to do, 2 in progress, 3 done. Helps decide what to work on next.</p>
+    </div>
+    <div>
+      <h4>B · Sprint burndown</h4>
+      <svg viewBox="0 0 300 190" role="img" aria-label="Burndown chart">
+        <line x1="30" y1="160" x2="290" y2="160" stroke="#14213D"/><line x1="30" y1="160" x2="30" y2="10" stroke="#14213D"/>
+        <g font-family="JetBrains Mono" font-size="9" fill="#6B7280"><text x="22" y="164" text-anchor="end">0</text><text x="22" y="89" text-anchor="end">4</text><text x="22" y="14" text-anchor="end">8</text><text x="30" y="174">0</text><text x="155" y="174">5</text><text x="282" y="174">10</text><text x="160" y="186" text-anchor="middle">sprint day</text></g>
+        <line x1="30" y1="10" x2="282" y2="160" stroke="#9CA3AF" stroke-dasharray="5 4" stroke-width="2"/>
+        <polyline points="30,10 55,10 80,29 105,48 130,48 156,66" fill="none" stroke="#D7263D" stroke-width="3"/>
+        <circle cx="156" cy="66" r="4" fill="#D7263D"/>
+        <text x="164" y="62" font-family="Atkinson Hyperlegible" font-size="10" fill="#D7263D">5 left (ref: 4)</text>
+        <text x="200" y="120" font-family="Atkinson Hyperlegible" font-size="10" fill="#6B7280">reference</text>
+      </svg>
+      <p style="font-size:.85rem">Shows work remaining <strong>over time</strong>: 5 tasks left on day 5 vs 4 on the reference line → slightly behind: discuss blockers and re-plan.</p>
+    </div>
+  </div>
+</figure>
+<div class="vs">
+  <div><h4>Definition of Done</h4><ul><li>A shared quality bar: what "finished" means for every item</li><li>Includes the unglamorous: tested, reviewed, documented, signed off</li><li>Stops fake progress: "done" can't mean "nearly done"</li><li>Ours adds controls: control sign-off before anything is done</li></ul></div>
+  <div><h4>Backlog refinement</h4><ul><li>Ongoing, a little each sprint</li><li>Split and clarify big items into deliverable slices</li><li>Estimate and order; keep the top of the list ready</li><li>"Ready" is the mirror of "done": clear enough to start</li></ul></div>
+</div>
+
+<h2 id="value">Value: outputs vs outcomes, MoSCoW</h2>
+<div class="box key"><span class="tag">★ Must know · outputs are not outcomes</span>
+  <div class="vs" style="margin:0">
+    <div><h4>Output thinking</h4><p>Counts <strong>activity</strong>: features shipped, tickets closed, hours logged. Feels productive; a shipped feature nobody uses is pure waste.</p></div>
+    <div><h4>Outcome thinking</h4><p>Counts <strong>change</strong>: faster settlement, fewer errors. Asks "so what?"; builds what moves the outcome most.</p></div>
+  </div>
+  <p>Ship less, achieve more.</p>
+</div>
+<div class="box key"><span class="tag">★ Must know · MoSCoW prioritisation</span>
+  <div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">
+    <div class="card" style="border-top:4px solid var(--crit)"><h4>Must have</h4><p>Non-negotiable: the release fails without it</p></div>
+    <div class="card" style="border-top:4px solid var(--trap)"><h4>Should have</h4><p>Important, painful to omit, still survivable</p></div>
+    <div class="card" style="border-top:4px solid var(--fr)"><h4>Could have</h4><p>Nice to have, only if time genuinely allows</p></div>
+    <div class="card" style="border-top:4px solid var(--mi)"><h4>Won't have (this time)</h4><p>Explicitly out of scope: parked, not forgotten</p></div>
+  </div>
+  <p>Agreeing the <strong>Won'ts</strong> is as valuable as the Musts: it stops scope quietly swallowing the sprint.</p>
+</div>
+<div class="box ex"><span class="tag">Example · backlog from the Product Owner meeting</span>
+  <p>Priorities stated by the PO: <strong>predictability first, then speed</strong>. Constraints: real-time margin analytics is out (already ruled scope creep); nothing ships without the risk-limit control; the desk is available for a review every two weeks.</p>
+  <div class="tbl-wrap"><table>
+    <tr><th>#</th><th>User story</th><th>MoSCoW</th><th>Why</th></tr>
+    <tr><td>1</td><td>As a client I see one window across all cleared products, integrated with existing interfaces</td><td>Must</td><td>Predictability: one place, one truth</td></tr>
+    <tr><td>2</td><td>As a client my instruction is captured straight through, with no Ops re-keying</td><td>Must</td><td>Speed at the core of the value</td></tr>
+    <tr><td>3</td><td>As a client I see captured / cleared / rejected in real time, with a reason on rejects</td><td>Must</td><td>Predictability without a phone call</td></tr>
+    <tr><td>4</td><td>As Risk, every capture is checked against the limit before acceptance</td><td>Must</td><td>Nothing ships without the control</td></tr>
+    <tr><td>5</td><td>As a large client I connect through a standard API</td><td>Should</td><td>Speed for big flows; screen covers the rest</td></tr>
+    <tr><td>6</td><td>As a client I see positions and margin consolidated</td><td>Should</td><td>Usable after go-live with a daily view</td></tr>
+    <tr><td>7</td><td>As Ops I get same-day confirmation and a break report</td><td>Should</td><td>Protects settlement without blocking capture</td></tr>
+    <tr><td>8</td><td>As a client I get real-time margin analytics</td><td>Won't</td><td>Ruled scope creep; revisit after pilot</td></tr>
+  </table></div>
+  <p><strong>Sprint 1 slice:</strong> #1 one trade entry in the portal · #2 capture one instruction without re-keying · #4 risk-limit check (pass, breach, service unavailable) · #3 captured / rejected status ("cleared" waits for the CCP interface). Defer #5–7; #8 out of release. Done = integrated, tested, reviewed + control sign-off. <strong>PO + Developers agree the sprint goal; Developers select what fits capacity; the SM facilitates; Risk, Ops, CCP owners are consulted.</strong></p>
+</div>
+
+<h2 id="stories">Personas &amp; user stories</h2>
+<div class="box key"><span class="tag">★ Must know</span>
+  <p><strong>User story</strong>: a problem statement written from the perspective of the person who has the problem. <strong>Persona</strong>: the archetypal person with the problem (role, goals, pains, context). <strong>Persona suite</strong>: the set of personas for the key actors.</p>
+  <p><span class="formula"><span class="hl">AS</span> [who] <span class="hl">I WANT</span> [goal] <span class="hl">SO THAT</span> [value]</span></p>
+  <ul><li><strong>As</strong>: the persona, in their context</li><li><strong>I want</strong>: what they want to achieve, <em>not the technical solution</em></li><li><strong>So that</strong>: the value it creates. <strong>The "so that" is what you are judged on.</strong></li></ul>
+</div>
+<div class="box mi"><span class="tag">Good to know · empathy map</span>
+  <p>Four boxes to understand a persona: <strong>wants &amp; needs</strong> · <strong>thinks &amp; feels</strong> · <strong>does</strong> · <strong>pains &amp; gains</strong>. Example (repo trader): wants certainty each trade is cleared before cut-off; thinks "is my trade stuck? I'll have to call Ops again"; books trades, chases status; pain = re-keying and late rejects, gain = live status with a reason.</p>
+  <p>Why projects drift: every role translates the need into its own language and nobody checks back with the person who has the problem. Fix: one shared definition of who, what and why.</p>
+</div>
+<div class="box key"><span class="tag">★ Must know · the 3 B2B buyers</span>
+  <div class="tbl-wrap"><table>
+    <tr><th>Buyer</th><th>Who</th><th>Their question</th><th>Cares about</th></tr>
+    <tr><td><strong>Technical</strong></td><td>IT, engineering, security</td><td>"Will it work in our environment?"</td><td>Integration &amp; APIs, security, scalability, SLAs</td></tr>
+    <tr><td><strong>User</strong></td><td>Day-to-day users</td><td>"Will this make my life easier?"</td><td>Ease of use, workflow fit, reliability, training</td></tr>
+    <tr><td><strong>Economic</strong></td><td>CFO, COO: budget holder</td><td>"What is the return on this investment?"</td><td>Business case &amp; ROI, total cost of ownership, strategic fit</td></tr>
+  </table></div>
+</div>
+<div class="box ex"><span class="tag">Example · one product, three stories</span>
+  <ul>
+    <li><strong>Economic (COO):</strong> As the COO accountable for the clearing budget, I want straight-through capture on our existing platform, with no manual re-keying, <em>so that we cut operating cost and errors and recover the investment from the pilot onward.</em></li>
+    <li><strong>Technical (IT lead):</strong> As the IT lead responsible for architecture and security, I want the client interface to plug into the existing portal and risk-limit service through a standard API, <em>so that it integrates securely, scales to our largest clients and stays within our SLAs.</em></li>
+    <li><strong>User (Sponsor for the desk):</strong> As the sponsor representing the repo desk and its clients, I want clients to see captured, cleared or rejected status in real time with a reason on every reject, <em>so that the desk stops chasing trades by phone and clients trust the service from day one.</em></li>
+  </ul>
+</div>
+
+<h2 id="maturity">PM maturity: 5 levels</h2>
+<div class="box key"><span class="tag">★ Must know</span>
+<figure style="margin:6px 0">
+<svg viewBox="0 0 700 220" role="img" aria-label="Maturity ladder">
+  <g font-family="Archivo" font-weight="800" font-size="14" fill="#fff">
+    <rect x="10" y="160" width="130" height="50" fill="#9CA3AF"/><text x="22" y="182">1 · Initial</text>
+    <rect x="145" y="125" width="130" height="85" fill="#C27803"/><text x="157" y="147">2 · Repeatable</text>
+    <rect x="280" y="90" width="130" height="120" fill="#2F5DD3"/><text x="292" y="112">3 · Defined</text>
+    <rect x="415" y="55" width="130" height="155" fill="#3D348B"/><text x="427" y="77">4 · Managed</text>
+    <rect x="550" y="20" width="140" height="190" fill="#1B8A5A"/><text x="562" y="42">5 · Optimising</text>
+  </g>
+  <g font-family="Atkinson Hyperlegible" font-size="11" fill="#fff">
+    <text x="22" y="199">ad-hoc, heroics</text>
+    <text x="157" y="165">basic processes</text><text x="157" y="180">reused on similar</text><text x="157" y="195">projects</text>
+    <text x="292" y="130">standard methods</text><text x="292" y="145">documented, used</text><text x="292" y="160">across the org</text>
+    <text x="427" y="95">measured and</text><text x="427" y="110">controlled with</text><text x="427" y="125">hard data</text>
+    <text x="562" y="60">continuously</text><text x="562" y="75">improved from</text><text x="562" y="90">evidence</text>
+  </g>
+</svg>
+</figure>
+  <p><strong>What moves you up:</strong> write it down (standard) → measure it (data) → review and adjust (lessons fed back) → invest in people. <strong>Climb one rung at a time</strong>: you can't manage by data before you've defined the process.</p>
+  <p>Benefits: predictability, less firefighting, faster onboarding of new PMs, continuous gains. <em>A solid, repeatable level beats a fragile, aspirational one.</em></p>
+</div>
+<div class="box ex"><span class="tag">Example · maturity assessment</span>
+  <ul>
+    <li><strong>Current level:</strong> 2 · Repeatable</li>
+    <li><strong>Evidence:</strong> similar builds reuse an informal playbook, but nothing is an org-wide standard</li>
+    <li><strong>Biggest gap:</strong> no documented, shared method: each PM works their own way</li>
+    <li><strong>Step to level 3:</strong> write and adopt a standard project lifecycle and templates</li>
+    <li><strong>Then:</strong> measure delivery with the Session 7 KPIs to reach level 4</li>
+  </ul>
+</div>
+
+<h2 id="wrap-up">Course wrap-up</h2>
+<div class="box key"><span class="tag">★ The whole course in 4 verbs</span>
+  <div class="cols">
+    <div class="card accent"><h4>Plan</h4><p>Charter, scope, WBS, schedule, budget (S1–S4)</p></div>
+    <div class="card accent"><h4>Control</h4><p>Risk, earned value, KPIs: see problems early, act on evidence (S4, S5, S7)</p></div>
+    <div class="card accent"><h4>Lead</h4><p>Stakeholders, leadership, conflict, change: move people, not just tasks (S6, S7)</p></div>
+    <div class="card accent"><h4>Adapt</h4><p>Agile, value mindset, maturity: deliver in slices, keep improving (S8)</p></div>
+  </div>
+</div>
+<div class="box mi"><span class="tag">Good to know · do's and don'ts</span>
+  <div class="dodont">
+    <div class="do"><ul><li>Deliver a usable increment every sprint</li><li>Inspect and adapt for real</li><li>Measure outcomes, not output</li><li>Agree the Musts and the Won'ts</li><li>Make good practice repeatable, then better</li></ul></div>
+    <div class="dont"><ul><li>Agile in name only (stand-ups without change = theatre)</li><li>Confuse busy with valuable</li><li>Skip the retrospective</li><li>Gold-plate the backlog with could-haves</li><li>Chase a fragile level 5</li></ul></div>
+  </div>
+</div>
+
+<h2 id="quiz">Self-test</h2>
+<div class="quiz">
+  <details><summary>Name the 3 Scrum roles and what each owns.</summary><div>Product Owner (what &amp; why, orders the backlog), Scrum Master (how well it runs, removes blockers, servant-leader), Developers (how; build the increment).</div></details>
+  <details><summary>Name the 4 Scrum events. Which one is 15 minutes?</summary><div>Sprint Planning, Daily Scrum (15 min), Sprint Review, Retrospective.</div></details>
+  <details><summary>Sprint review vs retrospective?</summary><div>Review: inspect the product with users, adapt the backlog. Retro: inspect how the team worked, commit to one improvement.</div></details>
+  <details><summary>Give the 4 values of the Agile Manifesto.</summary><div>Individuals &amp; interactions over processes &amp; tools; working software over documentation; customer collaboration over contract negotiation; responding to change over following a plan.</div></details>
+  <details><summary>What does MoSCoW stand for?</summary><div>Must have, Should have, Could have, Won't have (this time).</div></details>
+  <details><summary>Write the user story template.</summary><div>As [persona], I want [goal], so that [value].</div></details>
+  <details><summary>Give the 5 maturity levels.</summary><div>Initial, Repeatable, Defined, Managed, Optimising.</div></details>
+  <details><summary>Task board vs burndown chart?</summary><div>Task board = status of each task now (to do / in progress / done). Burndown = work remaining over time vs a reference line.</div></details>
+  <details><summary>Both complexity and uncertainty are extreme. Agile?</summary><div>No: "never chaos". Reduce uncertainty first with a proof of concept, or split into a portfolio of projects.</div></details>
+</div>
+
+</main>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>
