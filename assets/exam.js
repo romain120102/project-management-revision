@@ -26,7 +26,7 @@
       `<div><b>🎯 Exam focus</b><span>The exam is built on the in-class case exercises of the slides. Learn the course, then train on them.</span></div>` +
       `<div class="exam-links">` +
       (exo ? `<a href="#exercises">✎ ${nExo} case exercises<small>statement · answer · method${nCalc ? ` · 🧮 ${nCalc} with calculations` : ""}</small></a>` : "") +
-      (qcmH ? `<a href="#qcm">☑ QCM · ${nQ} questions<small>one right answer · explained</small></a>` : "") +
+      (qcmH ? `<a href="qcm.html?s=${document.body.dataset.chap || 1}">☑ QCM · 15 questions<small>full screen · explained</small></a>` : "") +
       `</div>`;
     head.after(b);
   }

@@ -319,3 +319,72 @@ td.up{color:var(--crit); font-weight:700} td.same{color:var(--mi)}
 /* fix: the legend chip "chip exo" must not inherit the exercise-card styles */
 .legend{align-items:center}
 .chip.exo{margin:0; overflow:visible; border-width:1.5px; border-radius:99px; background:var(--plan-bg)}
+
+/* ============================================================
+   v4 — full-screen QCM page (qcm.html)
+   ============================================================ */
+.qz-body{background:linear-gradient(180deg,#ECEBF8 0,#F4F6FA 320px)}
+.qz{max-width:920px; margin:0 auto; padding:18px 18px 60px; min-height:calc(100vh - 60px); display:flex; flex-direction:column}
+.qz-tabs{display:grid; grid-template-columns:repeat(8,1fr); gap:6px; margin-bottom:18px}
+.qz-tabs a{display:flex; flex-direction:column; align-items:center; text-decoration:none; background:#fff; border:1.5px solid var(--line); border-radius:10px; padding:7px 4px; color:var(--ink-2); line-height:1.2; position:relative}
+.qz-tabs a b{font-family:var(--mono); font-size:.9rem; color:var(--ink)}
+.qz-tabs a span{font-size:.7rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%}
+.qz-tabs a i{font-style:normal; font-family:var(--mono); font-size:.66rem; font-weight:700; color:var(--crit); margin-top:2px}
+.qz-tabs a i.ok{color:var(--ex)}
+.qz-tabs a:hover{border-color:var(--plan)}
+.qz-tabs a.on{background:var(--plan); border-color:var(--plan)}
+.qz-tabs a.on b,.qz-tabs a.on span,.qz-tabs a.on i{color:#fff}
+@media (max-width:700px){.qz-tabs{grid-template-columns:repeat(4,1fr)}}
+.qz-stage{flex:1; display:flex}
+.qz-card{flex:1; background:#fff; border-radius:18px; box-shadow:0 10px 30px -12px rgba(20,33,61,.25); padding:28px 32px 30px; display:flex; flex-direction:column}
+@media (max-width:600px){.qz-card{padding:20px 16px}}
+.qz-eyebrow{font-family:var(--mono); font-size:.78rem; letter-spacing:.1em; text-transform:uppercase; color:var(--plan); font-weight:700}
+.qz-intro h1{margin:.3em 0 .2em}
+.qz-intro,.qz-end{justify-content:center; text-align:center; align-items:center}
+.qz-lede{font-size:1.1rem; color:var(--ink-2); max-width:56ch; margin:.4em auto}
+.qz-best{font-family:var(--mono)}
+.qz-keys{font-size:.82rem; color:var(--mi); margin-top:18px}
+kbd{font-family:var(--mono); font-size:.8em; background:#F0F1F3; border:1px solid #D4D7DD; border-bottom-width:2px; border-radius:4px; padding:0 5px}
+.qz-actions{display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:18px}
+.qz-btn{font:inherit; font-family:var(--display); font-weight:800; font-size:1.02rem; padding:12px 22px; border-radius:10px; cursor:pointer; text-decoration:none; border:2px solid var(--plan)}
+.qz-btn.primary{background:var(--plan); color:#fff}
+.qz-btn.primary:hover{background:#2E2670}
+.qz-btn.ghost{background:#fff; color:var(--plan)}
+.qz-btn.ghost:hover{background:var(--plan-bg)}
+.qz-top{display:flex; align-items:center; gap:14px; font-size:.95rem; color:var(--ink-2)}
+.qz-score{font-family:var(--mono); font-weight:700; color:var(--ex)}
+.qz-quit{margin-left:auto; font:inherit; font-size:.82rem; background:none; border:0; color:var(--mi); cursor:pointer}
+.qz-quit:hover{color:var(--crit)}
+.qz-bar{height:8px; background:#ECEEF3; border-radius:99px; margin:10px 0 22px; overflow:hidden}
+.qz-bar i{display:block; height:100%; background:var(--plan); border-radius:99px; transition:width .3s}
+.qz-q{font-family:var(--display); font-size:clamp(1.25rem,2.6vw,1.6rem); line-height:1.3; margin:0 0 22px; font-weight:800}
+.qz-opts{display:grid; gap:10px}
+.qz-opts button{display:flex; gap:14px; align-items:center; text-align:left; font:inherit; font-size:1.05rem; color:var(--ink); background:#F7F8FB; border:2px solid var(--line); border-radius:12px; padding:14px 16px; cursor:pointer; transition:border-color .15s, background .15s, transform .1s}
+.qz-opts button:hover:not(:disabled){border-color:var(--plan); background:var(--plan-bg); transform:translateX(3px)}
+.qz-opts button:disabled{cursor:default; opacity:.55}
+.qz-opts .l{flex:none; display:grid; place-items:center; width:32px; height:32px; border-radius:50%; background:#fff; border:2px solid var(--line); font-family:var(--mono); font-weight:700}
+.qz-opts button.right{opacity:1; border-color:var(--ex); background:var(--ex-bg)}
+.qz-opts button.right .l{background:var(--ex); border-color:var(--ex); color:#fff}
+.qz-opts button.wrong{opacity:1; border-color:var(--crit); background:var(--crit-bg)}
+.qz-opts button.wrong .l{background:var(--crit); border-color:var(--crit); color:#fff}
+.qz-exp{margin-top:18px; padding:14px 16px; border-radius:12px; font-size:1.02rem; line-height:1.55}
+.qz-exp.good{background:var(--ex-bg); border-left:5px solid var(--ex)}
+.qz-exp.bad{background:#FFF4F5; border-left:5px solid var(--crit)}
+.qz-next{margin-top:18px; display:flex; justify-content:flex-end}
+.qz-big{font-family:var(--display); font-weight:800; font-size:clamp(3rem,9vw,5rem); line-height:1; margin:14px 0 6px}
+.qz-big small{display:block; font-size:.32em; font-family:var(--mono); margin-top:6px}
+.qz-big.ok{color:var(--ex)} .qz-big.mid{color:var(--trap)} .qz-big.ko{color:var(--crit)}
+.qz-end h3{align-self:stretch; text-align:left; margin-top:30px}
+.qz-review{align-self:stretch; text-align:left; padding-left:1.3em}
+.qz-review li{margin:0 0 14px; padding:10px 12px; background:#F7F8FB; border-radius:10px}
+.qz-review .q{font-weight:700; margin:0 0 4px}
+.qz-review .a{color:var(--ex); font-weight:700; margin:0 0 4px}
+.qz-review .e{margin:0; color:var(--ink-2); font-size:.95rem}
+
+/* call-to-action that replaces the inline QCM in chapter pages */
+.qcm-cta{display:flex; align-items:center; gap:16px; text-decoration:none; background:var(--plan); color:#fff; border-radius:14px; padding:20px 22px; margin:16px 0; box-shadow:0 8px 24px -12px rgba(61,52,139,.6); transition:transform .15s}
+.qcm-cta:hover{transform:translateY(-2px)}
+.qcm-cta .ic{font-size:2rem}
+.qcm-cta b{display:block; font-family:var(--display); font-size:1.2rem}
+.qcm-cta span{font-size:.9rem; opacity:.9}
+.qcm-cta .go{margin-left:auto; font-family:var(--display); font-weight:800; background:#fff; color:var(--plan); border-radius:8px; padding:8px 14px; white-space:nowrap}

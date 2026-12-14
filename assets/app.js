@@ -25,6 +25,7 @@ bar.innerHTML = `
     <a class="brand" href="index.html">PM<span>/</span>Revision</a>
     <nav class="chap-pills" aria-label="Chapters">
       ${CHAPTERS.map(c => `<a href="${c.file}" class="${c.n===current?'on':''} ${done.includes(c.n)?'done':''}" title="${c.title}">S${c.n} · ${c.short}</a>`).join("")}
+      <a href="qcm.html${current ? '?s='+current : ''}" class="${page==='qcm'?'on':''}">☑ QCM</a>
       <a href="cheatsheet.html" class="${page==='cheat'?'on':''}">★ Cheat sheet</a>
     </nav>
   </div>
