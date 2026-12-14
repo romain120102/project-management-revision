@@ -17,7 +17,7 @@
   <div class="eyebrow">Session 2</div>
   <h1>Scoping &amp; structuring</h1>
   <p class="lede">From an objective to a scope baseline, then to a target operating model, then to deliverables, and finally to a Work Breakdown Structure (WBS).</p>
-  <div class="legend"><span class="chip key">★ Must know</span><span class="chip ex">Example</span><span class="chip fr">🇫🇷 Français</span><span class="chip trap">⚠ Trap</span><span class="chip mi">Good to know</span></div>
+  <div class="legend"><span class="chip key">★ Must know</span><span class="chip ex">Example</span><span class="chip fr">🇫🇷 Français</span><span class="chip trap">⚠ Trap</span><span class="chip mi">Good to know</span><span class="chip exo">✎ Exercise</span></div>
 </header>
 
 <div class="box fr"><span class="tag">🇫🇷 Le fil du chapitre</span>
@@ -284,6 +284,267 @@
   <details><summary>What is a TOM and what is it NOT?</summary><div>The blueprint for how the business will run (decisions, processes, roles, technology, controls). Not only an org chart, not a tech design, not every exception, not a substitute for decisions.</div></details>
   <details><summary>Where should a WBS start?</summary><div>From deliverables grouped into workstreams, never from a random task list.</div></details>
 </div>
+
+<h2 id="exercises">Exercises from the slides</h2>
+<p class="exo-intro">The seven in-class exercises of Session 2, all on the same case (a sponsored cleared repo service). They build on each other: scope → scope creep → TOM → deliverables → WBS → task breakdown. Try each one, then open the answer.</p>
+
+<div class="exo">
+  <div class="exo-head"><span class="n">EX 1</span><h3>In-class case: define the project scope</h3><small>slide 6</small></div>
+  <div class="exo-body">
+    <p>New cleared repo service for institutional and buy-side clients. Build the scope boundary of the project.</p>
+    <div class="exo-given"><strong>Case brief.</strong> Objective: client growth + central clearing · Sponsor: Head of Prime Brokerage · Teams: Product, Risk, Legal, Ops, IT, Finance, Coverage · Gate: plan, governance, controls, launch.</div>
+    <p class="exo-lbl">Questions to ask</p>
+    <ul class="exo-qs"><li>What outcome must be achieved in MVP?</li><li>Which clients, products and markets are in scope?</li><li>What must each workstream deliver before launch?</li><li>What is explicitly out of scope for the release?</li><li>What evidence allows ExCo approval?</li></ul>
+    <p class="exo-lbl">Your task</p>
+    <ol class="exo-task"><li>Write the MVP objective.</li><li>List what is IN scope.</li><li>List what is OUT of scope.</li><li>Define the acceptance criteria.</li></ol>
+    <p><em>Deliverable: IN / OUT scope + acceptance criteria.</em></p>
+  </div>
+  <details><summary>Show the answer <span class="hint">+ how to find it</span></summary><div>
+    <div class="box ex"><span class="tag">✓ Answer · model scope</span>
+      <p><strong>Objective:</strong> launch a controlled first release of cleared repo for selected buy-side clients, with approved controls and pilot readiness.</p>
+      <div class="tbl-wrap"><table>
+        <tr><th>In scope: MVP</th><th>Out of scope: later</th><th>Acceptance criteria</th></tr>
+        <tr><td>Pilot buy-side segment</td><td>All clients and CCP</td><td>Sponsor approves baseline</td></tr>
+        <tr><td>Repo product + pricing</td><td>Bespoke client builds</td><td>Risk / Legal sign-off</td></tr>
+        <tr><td>CCP of choice and operating model</td><td>House repo activity</td><td>Ops + IT tests passed</td></tr>
+        <tr><td>Controls + readiness</td><td>Global rollout</td><td>Pilot clients confirmed</td></tr>
+      </table></div>
+      <p><strong>Core deliverables:</strong> scope statement · operating model · workstream plan · risk controls · pilot launch plan.</p>
+      <p>A strong scope is credible enough to launch, and narrow enough to deliver. (See <a href="#scope">Project scope</a>.)</p>
+    </div>
+    <div class="box fr"><span class="tag">🇫🇷 Comment trouver la réponse</span>
+      <ol>
+        <li>Pars de l'objectif large (« croissance clients + compensation centrale ») et <strong>réduis-le à une première version</strong> (MVP) : quelques clients pilotes, un produit, une CCP. C'est l'objectif du corrigé.</li>
+        <li><strong>IN</strong> : ce qu'il faut absolument pour lancer le pilote (un segment de clients buy-side, le produit repo et son prix, la CCP choisie et l'organisation pour la faire marcher, les contrôles).</li>
+        <li><strong>OUT</strong> : tout ce qui est « en plus » ou « plus tard » : tous les clients et toutes les CCP, les développements sur mesure pour un client, l'activité repo pour compte propre de la banque (house), le déploiement mondial. Les écrire noir sur blanc évite les malentendus.</li>
+        <li><strong>Critères d'acceptation</strong> : comment prouver que c'est fini ? Une signature par groupe d'acteurs du case brief : le sponsor approuve, Risk/Legal signent, Ops/IT ont testé, les clients pilotes ont confirmé.</li>
+        <li>⚠ Piège : vouloir tout mettre dans le périmètre. Un bon scope est <strong>étroit</strong>.</li>
+      </ol>
+    </div>
+  </div></details>
+</div>
+
+<div class="exo">
+  <div class="exo-head"><span class="n">EX 2</span><h3>Case question: is this scope creep?</h3><small>slide 8</small></div>
+  <div class="exo-body">
+    <p>Use the repo clearing baseline to decide whether the client request should be accepted, deferred or rejected.</p>
+    <div class="exo-given"><strong>Client request.</strong> A major hedge fund asks the bank to add <strong>real-time margin analytics</strong> and <strong>direct API connectivity</strong> before the first cleared repo launch. The client could strengthen the pilot and business case, but the MVP scope did not include these capabilities.</div>
+    <p class="exo-lbl">Questions to ask</p>
+    <ul class="exo-qs"><li>Is the request inside the approved MVP scope?</li><li>Which workstreams are impacted?</li><li>What evidence is needed before deciding?</li><li>What trade-off would Sponsor / SteerCo approve?</li></ul>
+    <p class="exo-lbl">Your task</p>
+    <ol class="exo-task"><li>Decide: scope creep or not?</li><li>Give a one-minute recommendation: accept, defer or reject, with one clear reason.</li></ol>
+  </div>
+  <details><summary>Show the answer <span class="hint">+ how to find it</span></summary><div>
+    <div class="box ex"><span class="tag">✓ Answer</span>
+      <p><strong>Yes: treat the request as scope creep unless Sponsor / SteerCo approve a formal trade-off.</strong> It is outside the approved MVP baseline: new API build, analytics capability, controls, legal review and operating procedures.</p>
+      <div class="tbl-wrap"><table>
+        <tr><th colspan="2">Impact check before deciding</th><th>PM response</th></tr>
+        <tr><td><strong>Time</strong></td><td>pilot launch delay</td><td>1. Capture a formal change request</td></tr>
+        <tr><td><strong>Cost</strong></td><td>extra IT / vendor effort</td><td>2. Assess value, cost, timing and risk</td></tr>
+        <tr><td><strong>Risk</strong></td><td>legal + ops review</td><td>3. Escalate options to Sponsor / SteerCo</td></tr>
+        <tr><td><strong>Quality</strong></td><td>less MVP testing</td><td>4. Approve a trade-off or defer to backlog</td></tr>
+      </table></div>
+      <p>Key PM question: <strong>what trade-off?</strong> Rule: <strong>no informal promises.</strong></p>
+      <p><strong>Recommended decision: protect the MVP launch; backlog API and analytics unless the sponsor approves extra budget and timeline</strong> (i.e. defer). (See <a href="#scope-creep">Scope creep &amp; change control</a>.)</p>
+    </div>
+    <div class="box fr"><span class="tag">🇫🇷 Comment trouver la réponse</span>
+      <ol>
+        <li>Compare la demande avec la liste <strong>IN scope</strong> de l'exercice 1. L'API directe et l'analytique de marge en temps réel n'y sont pas → c'est <strong>hors périmètre</strong>. Si on l'ajoute sans décision formelle, c'est du scope creep.</li>
+        <li>Mesure l'impact sur les 4 dimensions : <strong>délai</strong> (le pilote serait retardé), <strong>coût</strong> (travail IT / fournisseur en plus), <strong>risque</strong> (revue juridique et ops à refaire), <strong>qualité</strong> (moins de temps pour tester le MVP).</li>
+        <li>Le chef de projet ne dit ni oui ni non tout seul : il <strong>enregistre</strong> une demande de changement, <strong>évalue</strong>, puis <strong>remonte</strong> les options au sponsor / SteerCo qui décide.</li>
+        <li>Recommandation : <strong>reporter</strong> (backlog) pour protéger le lancement, sauf si le sponsor donne plus de budget et de délai. ⚠ Piège : « le client est important » ne suffit pas, et on ne fait jamais de promesse informelle.</li>
+      </ol>
+    </div>
+  </div></details>
+</div>
+
+<div class="exo">
+  <div class="exo-head"><span class="n">EX 3</span><h3>Case exercise: define the TOM for repo sponsored clearing</h3><small>slide 12</small></div>
+  <div class="exo-body">
+    <p>Use the same project scope baseline: now define how the pilot needs to operate on day one.</p>
+    <div class="exo-given"><strong>Case context.</strong> The bank will launch a sponsored cleared repo pilot for selected buy-side clients through one CCP. Define the <strong>minimum TOM for the MVP</strong>, not the full future-state platform. Question: what must be true on day one?</div>
+    <p class="exo-lbl">Questions to ask</p>
+    <ul class="exo-qs"><li>What client journey and service promises are in scope?</li><li>Who owns decisions across Sponsor, Ops, Risk, Legal, IT and CCP?</li><li>Which hand-offs must work from trade capture to settlement?</li><li>What evidence proves the day-one TOM can go live?</li></ul>
+    <p class="exo-lbl">Your task</p>
+    <ol class="exo-task"><li>Write a 1-page TOM definition for the pilot.</li><li>Include assumptions, open decisions and day-one trade-offs.</li></ol>
+  </div>
+  <details><summary>Show the answer <span class="hint">+ how to find it</span></summary><div>
+    <div class="box ex"><span class="tag">✓ Answer · day-one TOM</span>
+      <p><strong>Day-one TOM: selected clients, one CCP, agreed service model, named owners, tested hand-offs and go/no-go evidence.</strong></p>
+      <div class="tbl-wrap"><table>
+        <tr><th>TOM dimension to define</th><th>Content</th><th>Suggested MVP answer</th></tr>
+        <tr><td><strong>Service</strong></td><td>clients, products, cut-offs</td><td>1. Freeze client + product eligibility</td></tr>
+        <tr><td><strong>Governance</strong></td><td>Sponsor / SteerCo decisions</td><td>2. Name RACI across FO, Ops, Risk, Legal, IT + CCP</td></tr>
+        <tr><td><strong>Process</strong></td><td>trade capture to settlement</td><td>3. Test trade-to-settlement hand-offs</td></tr>
+        <tr><td><strong>Controls</strong></td><td>limits, recs + escalation</td><td>4. Approve controls, KPIs + escalation</td></tr>
+      </table></div>
+      <p>Key PM question: <strong>ownership?</strong> Rule: <strong>if not tested, not in the TOM.</strong></p>
+      <p><strong>Recommended decision: freeze a minimum, testable TOM for the pilot; backlog future-state automation and non-MVP features.</strong> A credible TOM is narrow, explicit and testable: enough to run the MVP safely without overbuilding. (See <a href="#tom">Target Operating Model</a>.)</p>
+    </div>
+    <div class="box fr"><span class="tag">🇫🇷 Comment trouver la réponse</span>
+      <ol>
+        <li>Le TOM répond à : <strong>« comment ça va tourner le jour 1 ? »</strong>. Chacune des 4 questions du slide correspond à une dimension : service (quels clients, produits, heures limites), gouvernance (qui décide), processus (de la saisie du trade au règlement), contrôles (limites, rapprochements, escalade).</li>
+        <li>Pour chaque dimension, donne la réponse <strong>minimale</strong> du pilote : figer la liste des clients et produits éligibles ; nommer un responsable pour chaque décision (RACI) ; tester chaque passage de relais ; faire approuver les contrôles et les KPI.</li>
+        <li>La question clé est <strong>« qui est propriétaire ? »</strong> : un TOM sans noms ne marche pas.</li>
+        <li>⚠ Piège : dessiner la plateforme idéale du futur. Tout ce qui n'est pas indispensable au pilote (automatisation future, options hors MVP) va dans le backlog. Et ce qui n'est pas testé n'entre pas dans le TOM.</li>
+      </ol>
+    </div>
+  </div></details>
+</div>
+
+<div class="exo">
+  <div class="exo-head"><span class="n">EX 4</span><h3>Guided exercise: turn our operating model into deliverables</h3><small>slide 19</small></div>
+  <div class="exo-body">
+    <p>Use the operating-flow rows; convert each target state into an accepted output.</p>
+    <div class="exo-given">
+      <div class="tbl-wrap"><table>
+        <tr><th>Operating-model row</th><th>Target state</th><th>Current gap</th><th>Deliverable</th><th>Owner + evidence</th></tr>
+        <tr><td><strong>Trade execution</strong></td><td>Client instruction · Account structure · Venue match</td><td>What is not yet approved?</td><td>What artefact will be accepted?</td><td>Who owns it? What proves done?</td></tr>
+        <tr><td><strong>CCP processing</strong></td><td>Submit to CCP · Clear + margin · Limits + monitoring</td><td>What is missing for safe clearing?</td><td>What runbook or control output?</td><td>Who signs off? What test evidence?</td></tr>
+        <tr><td><strong>Settlement</strong></td><td>Cash + securities · Accounting records · Buy-side reports</td><td>What is missing for day-one service?</td><td>What pack, report or procedure?</td><td>Who owns client reporting evidence?</td></tr>
+      </table></div>
+    </div>
+    <p class="exo-lbl">Your task</p>
+    <ol class="exo-task"><li>Name the output.</li><li>Assign the owner.</li><li>Define the evidence.</li></ol>
+    <p><em>Facilitator cue: keep it concrete: pack, runbook, control, report, sign-off, test evidence.</em></p>
+  </div>
+  <details><summary>Show the answer <span class="hint">+ how to find it</span></summary><div>
+    <div class="box ex"><span class="tag">✓ Answer · part 1 (slide 20): before and during trade execution</span>
+      <div class="tbl-wrap"><table>
+        <tr><th>Operating row</th><th>Deliverable</th><th>Action owner</th><th>Acceptance evidence</th></tr>
+        <tr><td>Trade execution</td><td><strong>Legal client contract / clearing addendum</strong></td><td>Legal + PB front office</td><td>Signed contract · Legal approval recorded</td></tr>
+        <tr><td>Trade execution</td><td><strong>Client + account structure design pack</strong></td><td>PB operations + client service</td><td>Client eligibility approved · Account mapping signed off</td></tr>
+        <tr><td>Trade execution</td><td><strong>Trade capture and risk-limit control procedure</strong></td><td>PB operations + risk</td><td>Sample trade captured · Risk-limit breach path tested</td></tr>
+        <tr><td>Supporting operations</td><td><strong>Pre-trade monitoring and escalation path</strong></td><td>Risk + operations</td><td>Limit monitoring live · Breach actions agreed</td></tr>
+      </table></div>
+      <p>Definition of done: <strong>contract signed + account structure approved + execution controls tested.</strong></p>
+    </div>
+    <div class="box ex"><span class="tag">✓ Answer · part 2 (slide 21): clearing, settlement, finance and cross-row controls</span>
+      <div class="tbl-wrap"><table>
+        <tr><th>Operating row</th><th>Deliverable</th><th>Action owner</th><th>Acceptance evidence</th></tr>
+        <tr><td>CCP processing</td><td><strong>CCP clearing and margin runbook</strong></td><td>Clearing ops + risk</td><td>CCP acceptance confirmed · Margin call process tested</td></tr>
+        <tr><td>Supporting operations</td><td><strong>Capital treatment sign-off</strong></td><td>Risk + compliance</td><td>Compliance sign-off on capital treatment</td></tr>
+        <tr><td>Settlement</td><td><strong>Settlement and accounting reconciliation pack</strong></td><td>Settlement + finance</td><td>Cash / securities test settled · Booking and recs evidenced</td></tr>
+        <tr><td>Supporting operations</td><td><strong>Accounting treatment memo and approval</strong></td><td>Finance team</td><td>Finance sign-off on accounting treatment</td></tr>
+        <tr><td>Client reporting</td><td><strong>Buy-side client reporting pack</strong></td><td>Reporting + client service</td><td>Sample client report approved · Distribution timing agreed</td></tr>
+      </table></div>
+      <p>Definition of done: <strong>control sign-offs + finance approval + client reporting evidence.</strong> In total: 9 deliverables. (See <a href="#deliverables">Deliverables</a>.)</p>
+    </div>
+    <div class="box fr"><span class="tag">🇫🇷 Comment trouver la réponse</span>
+      <ol>
+        <li>Prends chaque ligne du flux (exécution, CCP, règlement) et compare <strong>ce qui doit exister le jour 1</strong> (target state) avec <strong>ce qui existe aujourd'hui</strong>. Chaque manque (gap) devient un livrable.</li>
+        <li>Nomme un <strong>objet concret</strong>, pas une activité : un contrat signé, un « pack », un « runbook » (mode d'emploi opérationnel), une procédure de contrôle, une validation (sign-off). Test : peut-on le relire et l'approuver ? Si non, c'est une tâche.</li>
+        <li>Donne <strong>un propriétaire</strong> : l'équipe qui fait le métier concerné (Legal pour le contrat, Clearing ops pour la CCP, Finance pour la compta, Reporting pour les rapports clients).</li>
+        <li>Écris la <strong>preuve</strong> que c'est fini : souvent « signé », « testé », « approuvé » (ex. un trade test capturé, un règlement test effectué, un rapport client exemple approuvé).</li>
+        <li>N'oublie pas les <strong>lignes de support</strong> qui traversent tout le flux : contrôles de limites, traitement en capital, traitement comptable.</li>
+      </ol>
+    </div>
+  </div></details>
+</div>
+
+<div class="exo">
+  <div class="exo-head"><span class="n">EX 5</span><h3>Build the WBS from our deliverables</h3><small>slide 24</small></div>
+  <div class="exo-body">
+    <p>For each deliverable below, define 2–3 work packages, the main owner and the acceptance evidence.</p>
+    <div class="exo-given">
+      <div class="tbl-wrap"><table>
+        <tr><th>Trade execution + controls</th><th>Clearing, settlement + reporting</th></tr>
+        <tr><td>Legal client contract / clearing addendum</td><td>CCP clearing and margin runbook</td></tr>
+        <tr><td>Client + account structure design pack</td><td>Capital treatment sign-off</td></tr>
+        <tr><td>Trade capture and risk-limit control procedure</td><td>Accounting treatment memo and approval</td></tr>
+        <tr><td>Pre-trade monitoring and escalation path</td><td>Settlement, reconciliation and client reporting packs</td></tr>
+      </table></div>
+    </div>
+    <p class="exo-lbl">Your task</p>
+    <ol class="exo-task"><li>Break each deliverable into 2–3 work packages.</li><li>Name the main owner.</li><li>State the acceptance evidence.</li></ol>
+    <p><em>Facilitator cue: keep it operational: contract, account setup, runbook, control, sign-off, test evidence.</em></p>
+  </div>
+  <details><summary>Show the answer <span class="hint">+ how to find it</span></summary><div>
+    <div class="box ex"><span class="tag">✓ Answer · map deliverables into workstreams</span>
+      <p>First, group every deliverable into a workstream. This creates the WBS backbone before listing individual tasks.</p>
+      <div class="tbl-wrap"><table>
+        <tr><th>Legal + onboarding</th><th>Execution + controls</th><th>Clearing + capital</th><th>Settlement, finance + reports</th></tr>
+        <tr><td><em>Legal, PB front office, Ops</em></td><td><em>Operations + Risk</em></td><td><em>Clearing Ops, Risk, Compliance</em></td><td><em>Settlement, Finance, Reporting</em></td></tr>
+        <tr><td>Legal client contract / clearing addendum</td><td>Trade capture and risk control procedure</td><td>CCP clearing and margin runbook</td><td>Settlement and accounting reconciliation pack</td></tr>
+        <tr><td>Client eligibility approval</td><td>Post-trade monitoring and escalation path</td><td>Capital treatment sign-off</td><td>Accounting treatment memo and approval</td></tr>
+        <tr><td>Client + account structure design pack</td><td>Risk-limit breach test evidence</td><td>Compliance sign-off on capital treatment</td><td>Buy-side client reporting pack</td></tr>
+      </table></div>
+      <p><strong>WBS principle: do not start with tasks; start by mapping deliverables to accountable workstreams.</strong></p>
+      <p>Worked example of the work packages for one deliverable (slide 23): <strong>Legal client contract / clearing addendum</strong> → draft contract pack · review and comments · client signature · evidence archive. Owner: Legal; support: PB front office; proof: signed agreement; dependency: account setup. (See <a href="#wbs">WBS</a>.)</p>
+    </div>
+    <div class="box fr"><span class="tag">🇫🇷 Comment trouver la réponse</span>
+      <ol>
+        <li>Ne commence <strong>pas</strong> par une liste de tâches. Commence par ranger chaque livrable de l'exercice 4 dans un <strong>workstream</strong> (un « chantier » tenu par une équipe) : juridique + onboarding, exécution + contrôles, compensation + capital, règlement / finance / reporting.</li>
+        <li>Le bon chantier = celui de l'<strong>équipe responsable</strong> : le contrat va chez Legal, le runbook CCP chez Clearing Ops, le memo comptable chez Finance.</li>
+        <li>Ensuite seulement, découpe chaque livrable en 2–3 <strong>work packages</strong> jusqu'à ce que chacun ait <strong>un seul responsable</strong> (ex. contrat : rédiger → faire relire → faire signer → archiver la preuve).</li>
+        <li>Chaque branche doit toujours renvoyer à sa <strong>preuve d'acceptation</strong> (signature, test, approbation).</li>
+        <li>Remarque : le corrigé du slide 25 montre surtout le rangement par workstream ; le découpage en work packages n'y est détaillé que pour le contrat (slide 23). Les deux exercices suivants font ce découpage pour deux autres livrables.</li>
+      </ol>
+    </div>
+  </div></details>
+</div>
+
+<div class="exo">
+  <div class="exo-head"><span class="n">EX 6</span><h3>Break down Trade capture</h3><small>slide 26</small></div>
+  <div class="exo-body">
+    <p>You mapped deliverables into workstreams: now take one deliverable and turn it into the tasks that deliver it.</p>
+    <div class="exo-given"><strong>Focus deliverable:</strong> Trade capture + limit checks. How do you get from this deliverable to a working, signed-off capability?</div>
+    <p class="exo-lbl">Your task</p>
+    <ol class="exo-task"><li>List the tasks needed to build it.</li><li>Put them in the right sequence.</li><li>Name the accountable owner for each.</li><li>Flag the sign-off gates.</li></ol>
+  </div>
+  <details><summary>Show the answer <span class="hint">+ how to find it</span></summary><div>
+    <div class="box ex"><span class="tag">✓ Answer</span>
+      <div class="tbl-wrap"><table>
+        <tr><th class="num">#</th><th>Task</th><th>Owner</th></tr>
+        <tr><td class="num">1</td><td>Create the specs</td><td>FO Business Analyst</td></tr>
+        <tr><td class="num">2</td><td><strong>Sign off the specs</strong> <span class="pill crit">gate</span></td><td>FO + Risk</td></tr>
+        <tr><td class="num">3</td><td>Develop the build</td><td>IT</td></tr>
+        <tr><td class="num">4</td><td>Test the build</td><td>IT / QA</td></tr>
+        <tr><td class="num">5</td><td><strong>Sign off completion</strong> <span class="pill crit">gate</span></td><td>FO + Risk</td></tr>
+      </table></div>
+      <p>Result: one deliverable becomes an ordered, owned task list, each step ready to estimate, sequence and track.</p>
+    </div>
+    <div class="box fr"><span class="tag">🇫🇷 Comment trouver la réponse</span>
+      <ol>
+        <li>Suis le cycle classique d'un développement : <strong>décrire</strong> ce qu'on veut (spécifications) → <strong>valider</strong> la description → <strong>construire</strong> → <strong>tester</strong> → <strong>valider</strong> le résultat.</li>
+        <li>Le <strong>propriétaire</strong> de chaque tâche est celui qui sait la faire : le Business Analyst front office écrit les specs, l'IT développe, l'IT / QA (contrôle qualité) teste.</li>
+        <li>Les <strong>portes de validation</strong> (gates) sont tenues par ceux qui utiliseront et contrôleront l'outil : le front office (qui saisit les trades) et Risk (qui surveille les limites). Il y en a deux : avant de développer (étape 2) et à la fin (étape 5).</li>
+        <li>⚠ Piège : oublier la validation des specs avant le développement. Sans elle, l'IT risque de construire la mauvaise chose.</li>
+      </ol>
+    </div>
+  </div></details>
+</div>
+
+<div class="exo">
+  <div class="exo-head"><span class="n">EX 7</span><h3>Break down the Accounting memo</h3><small>slide 28</small></div>
+  <div class="exo-body">
+    <p>You mapped deliverables into workstreams: now take another deliverable and turn it into the tasks that deliver it.</p>
+    <div class="exo-given"><strong>Focus deliverable:</strong> Accounting treatment memo. How do you get from a blank page to a signed-off accounting memo?</div>
+    <p class="exo-lbl">Your task</p>
+    <ol class="exo-task"><li>List the tasks needed to produce it.</li><li>Put them in the right sequence.</li><li>Name the accountable owner for each.</li><li>Flag the sign-off gates.</li></ol>
+  </div>
+  <details><summary>Show the answer <span class="hint">+ how to find it</span></summary><div>
+    <div class="box ex"><span class="tag">✓ Answer</span>
+      <div class="tbl-wrap"><table>
+        <tr><th class="num">#</th><th>Task</th><th>Owner</th></tr>
+        <tr><td class="num">1</td><td>Draft the memo</td><td>Business Analyst</td></tr>
+        <tr><td class="num">2</td><td>Review the draft</td><td>Project Manager</td></tr>
+        <tr><td class="num">3</td><td><strong>Review &amp; sign off</strong> <span class="pill crit">gate</span></td><td>Accountant / Financial Controller</td></tr>
+        <tr><td class="num">4</td><td><strong>Committee validation</strong> <span class="pill crit">gate</span></td><td>Relevant committee, if required</td></tr>
+      </table></div>
+      <p>Result: one deliverable becomes an ordered, owned task list, each step ready to estimate, sequence and track.</p>
+    </div>
+    <div class="box fr"><span class="tag">🇫🇷 Comment trouver la réponse</span>
+      <ol>
+        <li>Un memo est un <strong>document</strong>, pas un logiciel : pas de développement ni de test, mais <strong>rédiger → relire → valider</strong>.</li>
+        <li>Rédaction : le <strong>Business Analyst</strong> (il connaît le produit et le processus). Première relecture : le <strong>chef de projet</strong> (cohérence avec le projet).</li>
+        <li>Validation experte : le <strong>comptable / contrôleur financier</strong>, car c'est lui qui est responsable du traitement comptable. C'est la vraie porte de validation.</li>
+        <li>Dernière étape seulement <strong>si nécessaire</strong> : validation par le comité compétent. ⚠ Piège : la relecture par le PM n'est pas une validation comptable ; c'est l'expert qui signe.</li>
+      </ol>
+    </div>
+  </div></details>
+</div>
+
 
 </main>
 </div>

@@ -17,7 +17,7 @@
   <div class="eyebrow">Session 3</div>
   <h1>Planning: Gantt &amp; critical path</h1>
   <p class="lede">Estimate durations, build a Gantt chart, link tasks with dependencies, place milestones and find the critical path.</p>
-  <div class="legend"><span class="chip key">★ Must know</span><span class="chip ex">Example</span><span class="chip fr">🇫🇷 Français</span><span class="chip trap">⚠ Trap</span><span class="chip mi">Good to know</span></div>
+  <div class="legend"><span class="chip key">★ Must know</span><span class="chip ex">Example</span><span class="chip fr">🇫🇷 Français</span><span class="chip trap">⚠ Trap</span><span class="chip mi">Good to know</span><span class="chip exo">✎ Exercise</span></div>
 </header>
 
 <h2 id="durations">Estimating durations</h2>
@@ -64,6 +64,32 @@
     <tr><td><strong>Milestones</strong> (diamonds ◆)</td><td>Key dates, sign-offs, go-live</td></tr>
   </table></div>
 </div>
+
+<figure class="fig" id="fig-anatomy">
+  <p class="fig-title">Anatomy of a Gantt</p>
+  <p class="fig-sub">Read it like a calendar lying on its side: time runs left → right, one task per row. The longer the bar, the longer the task.</p>
+  <script type="application/json" class="gantt-data">{
+    "title":"Anatomy of a Gantt","units":8,"step":2,"labelWidth":170,"chartWidth":560,
+    "groups":[{"rows":[
+      {"id":"a","label":"Task A","s":0,"d":2,"color":"green","text":"2w"},
+      {"id":"b","label":"Task B","s":2,"d":2,"color":"amber","text":"2w"},
+      {"id":"c","label":"Task C","s":4,"d":3,"color":"green","text":"3w"},
+      {"id":"d","label":"Task D","s":1,"d":2,"color":"red","text":"2w"},
+      {"id":"m","label":"Milestones"}
+    ]}],
+    "links":[["a","b"]],
+    "milestones":[{"row":"m","w":0,"label":"Kick-off"},{"row":"m","w":4,"label":"Phase-1 sign-off"},{"row":"m","w":8,"label":""}]
+  }</script>
+  <p class="fig-take">A Gantt turns a task list into a picture of time, order, dependencies and status.</p>
+</figure>
+<div class="box fr"><span class="tag">🇫🇷 Comment lire ce Gantt</span>
+  <ul>
+    <li><strong>Task A</strong> dure 2 semaines (W0 → W2). La <strong>flèche</strong> dit : B ne peut commencer que quand A est fini (dépendance).</li>
+    <li>La <strong>couleur</strong> d'une barre = son statut <strong>RAG</strong> : <span class="pill ok">vert</span> dans les temps, <span class="pill flt">orange</span> à risque, <span class="pill crit">rouge</span> en retard / hors trajectoire.</li>
+    <li>Les <strong>losanges ◆</strong> sont des jalons : un instant (durée 0), pas du travail. Ici : lancement (W0), validation de la phase 1 (W4), go-live (W8).</li>
+  </ul>
+</div>
+
 <h3>How to build it: 5 steps</h3>
 <div class="flow">
   <div class="step"><b>List deliverables</b>From the WBS, not random tasks</div>
@@ -79,6 +105,59 @@
 </div>
 <div class="box fr"><span class="tag">🇫🇷 En français</span>
   <p><strong>RAG</strong> = Red / Amber / Green : rouge (en retard / hors trajectoire), orange (à risque), vert (dans les temps). Tu le reverras dans le reporting (S6).</p>
+</div>
+
+<div class="box mi"><span class="tag">The class case in 4 Gantts</span>
+  <p>In class, the onboarding project's Gantt is built <strong>in 4 stages</strong>. Each stage adds one idea. Follow them in order: it's exactly the reasoning expected at the exam.</p>
+  <ol style="margin:.3em 0">
+    <li><a href="#fig-pass1"><strong>First pass</strong></a>: bars only, each workstream starts as early as it can.</li>
+    <li><a href="#fig-deps"><strong>With dependencies</strong></a>: arrows force the order → some bars move → go-live W19.</li>
+    <li><a href="#fig-cp"><strong>Critical path</strong></a>: highlight the longest chain and the float of the others.</li>
+    <li><a href="#fig-ms"><strong>Milestones</strong></a>: add the ◆ checkpoints the sponsor will track.</li>
+  </ol>
+  <p><strong>Colour code (same as the slides):</strong> one colour per workstream →
+    <span class="pill" style="background:#5E1A3A">Legal</span>
+    <span class="pill" style="background:#12A983">Execution</span>
+    <span class="pill" style="background:#F2B705;color:#3A2A00">Clearing</span>
+    <span class="pill" style="background:#EC94C0;color:#4A1030">Settlement</span>
+    · <span style="color:#D7263D;font-weight:700">red outline = critical path</span> · grey = has float · red vertical line = go-live.</p>
+</div>
+
+<div class="stage"><span class="num">1</span><h3>First pass: every workstream starts as early as it can</h3></div>
+<figure class="fig" id="fig-pass1">
+  <p class="fig-title">Model answer: the project Gantt chart (first pass)</p>
+  <p class="fig-sub">Every deliverable scheduled in weeks, each workstream running in parallel, <strong>before</strong> we add task dependencies. Inside a workstream, tasks follow each other in the listed order.</p>
+  <script type="application/json" class="gantt-data">{
+    "title":"First-pass Gantt, no dependencies",
+    "groups":[
+      {"name":"Legal + onboarding","ws":"legal","rows":[
+        {"id":"legal","label":"Legal contract / clearing addendum","s":0,"d":8},
+        {"id":"elig","label":"Client eligibility approval","s":8,"d":4},
+        {"id":"acct","label":"Client + account structure pack","s":12,"d":2}]},
+      {"name":"Execution + controls","ws":"exec","rows":[
+        {"id":"trade","label":"Trade capture & risk control","s":0,"d":12},
+        {"id":"post","label":"Post-trade monitoring & escalation","s":12,"d":4},
+        {"id":"rlt","label":"Risk-limit breach test evidence","s":16,"d":2}]},
+      {"name":"Clearing + capital","ws":"clear","rows":[
+        {"id":"ccp","label":"CCP clearing & margin runbook","s":0,"d":2},
+        {"id":"cap","label":"Capital treatment sign-off","s":2,"d":3},
+        {"id":"comp","label":"Compliance sign-off on capital","s":5,"d":2}]},
+      {"name":"Settlement, finance + reports","ws":"settle","rows":[
+        {"id":"recon","label":"Settlement & accounting recon pack","s":0,"d":8},
+        {"id":"memo","label":"Accounting treatment memo","s":8,"d":2},
+        {"id":"rep","label":"Buy-side client reporting pack","s":10,"d":8}]}
+    ]}</script>
+  <p class="fig-take">No task dependencies yet: each workstream simply starts as early as it can. Next we add the links between them.</p>
+</figure>
+<div class="box fr"><span class="tag">🇫🇷 Ce qu'il faut comprendre</span>
+  <ul>
+    <li>Chaque <strong>bloc de couleur</strong> (workstream) démarre en <strong>W0</strong> et ses tâches s'enchaînent dans l'ordre de la liste. Exemple : Settlement = recon pack (8 sem.) → memo (2) → reporting pack (8) = fini en W18.</li>
+    <li>Les 4 blocs tournent <strong>en parallèle</strong> : c'est pour ça que le projet semble fini en <strong>W18</strong> (les blocs Execution et Settlement font 18 semaines).</li>
+    <li><strong>Mais ce planning est faux</strong> : il ignore les liens <em>entre</em> blocs. Regarde le bloc jaune : on signe le traitement du capital en W2–W5… alors que le contrat légal n'existe qu'en W8 et que le memo comptable n'est écrit qu'en W10. Impossible dans la réalité.</li>
+  </ul>
+</div>
+<div class="box trap"><span class="tag">⚠ Exam trap</span>
+  <p>A Gantt <strong>without dependencies</strong> always looks shorter than reality. The end date only becomes credible once the links between workstreams are drawn.</p>
 </div>
 
 <h2 id="dependencies">Task dependencies</h2>
@@ -124,15 +203,75 @@
   <p><strong>Prédécesseur</strong> = la tâche qui doit se passer avant ; <strong>successeur</strong> = celle qui attend. Pour trouver les dépendances, pose-toi pour chaque tâche la question : « qu'est-ce qui doit être <em>fini</em> avant que je puisse commencer ? ». <strong>Lag</strong> = délai d'attente imposé (ex. le béton doit sécher 2 jours) ; <strong>lead</strong> = on démarre un peu en avance (chevauchement).</p>
 </div>
 
-<div class="box ex"><span class="tag">Example · the dependency map (5 FS links)</span>
-  <ol>
-    <li>Client eligibility approval → Legal contract / clearing addendum</li>
-    <li>Legal contract / clearing addendum → CCP clearing &amp; margin runbook</li>
-    <li>Legal contract / clearing addendum → Post-trade monitoring &amp; escalation</li>
-    <li>CCP clearing &amp; margin runbook → Capital treatment sign-off</li>
-    <li>Accounting treatment memo → Capital treatment sign-off</li>
+<div class="stage"><span class="num">2a</span><h3>The dependency map: 5 finish-to-start links</h3></div>
+<div class="box ex"><span class="tag">Example · the dependencies (predecessor → successor)</span>
+  <p>Each task on the left must <strong>finish</strong> before the task on the right can <strong>start</strong>.</p>
+  <ol class="arrowlist">
+    <li><b class="n">1</b><span>Client eligibility approval</span><span class="to">➜</span><span>Legal contract / clearing addendum</span></li>
+    <li><b class="n">2</b><span>Legal contract / clearing addendum</span><span class="to">➜</span><span>CCP clearing &amp; margin runbook</span></li>
+    <li><b class="n">3</b><span>Legal contract / clearing addendum</span><span class="to">➜</span><span>Post-trade monitoring &amp; escalation</span></li>
+    <li><b class="n">4</b><span>CCP clearing &amp; margin runbook</span><span class="to">➜</span><span>Capital treatment sign-off</span></li>
+    <li><b class="n">5</b><span>Accounting treatment memo</span><span class="to">➜</span><span>Capital treatment sign-off</span></li>
   </ol>
-  <p>Plus: each workstream stays sequential within itself. Result: <strong>go-live moves to week 19</strong>.</p>
+  <p>Plus: each workstream stays <strong>sequential within itself</strong>.</p>
+</div>
+<div class="box fr"><span class="tag">🇫🇷 Pourquoi ces liens ? (la logique métier)</span>
+  <ol>
+    <li>On ne signe pas de contrat avec un client tant qu'on n'a pas vérifié qu'il est <strong>éligible</strong>.</li>
+    <li>On ne peut pas écrire le mode d'emploi de la compensation (CCP) tant que le <strong>contrat</strong> n'est pas signé.</li>
+    <li>Idem pour la <strong>surveillance post-trade</strong> : elle surveille des opérations prévues par le contrat.</li>
+    <li>Pour valider le <strong>traitement du capital</strong>, il faut savoir comment l'opération est compensée (runbook CCP)…</li>
+    <li>… <strong>et</strong> comment elle est comptabilisée (memo comptable). Une tâche peut donc avoir <strong>2 prédécesseurs</strong> : elle attend le <em>dernier</em> des deux.</li>
+  </ol>
+</div>
+
+<div class="stage"><span class="num">2b</span><h3>Redo the timeline with the links</h3></div>
+<figure class="fig" id="fig-deps">
+  <p class="fig-title">Model answer: the Gantt with dependencies</p>
+  <p class="fig-sub">Same bars, but now the arrows (finish → start) decide the order. The dashed outlines show where the bars were in the first pass: watch them move right.</p>
+  <script type="application/json" class="gantt-data">{
+    "title":"Gantt with dependencies","golive":{"w":19,"label":"Go-live W19"},
+    "groups":[
+      {"name":"Legal + onboarding","ws":"legal","rows":[
+        {"id":"legal","label":"Legal contract / clearing addendum","s":4,"d":8,"ghost":0},
+        {"id":"elig","label":"Client eligibility approval","s":0,"d":4,"ghost":8},
+        {"id":"acct","label":"Client + account structure pack","s":12,"d":2}]},
+      {"name":"Execution + controls","ws":"exec","rows":[
+        {"id":"trade","label":"Trade capture & risk control","s":0,"d":12},
+        {"id":"post","label":"Post-trade monitoring & escalation","s":12,"d":4},
+        {"id":"rlt","label":"Risk-limit breach test evidence","s":16,"d":2}]},
+      {"name":"Clearing + capital","ws":"clear","rows":[
+        {"id":"ccp","label":"CCP clearing & margin runbook","s":12,"d":2,"ghost":0,"hl":true},
+        {"id":"cap","label":"Capital treatment sign-off","s":14,"d":3,"ghost":2,"hl":true},
+        {"id":"comp","label":"Compliance sign-off on capital","s":17,"d":2,"ghost":5,"hl":true}]},
+      {"name":"Settlement, finance + reports","ws":"settle","rows":[
+        {"id":"recon","label":"Settlement & accounting recon pack","s":0,"d":8},
+        {"id":"memo","label":"Accounting treatment memo","s":8,"d":2},
+        {"id":"rep","label":"Buy-side client reporting pack","s":10,"d":8}]}
+    ],
+    "links":[["elig","legal"],["legal","ccp"],["legal","post"],["ccp","cap"],["memo","cap"]]
+  }</script>
+  <p class="fig-take">Dependencies set the sequence: eligibility unlocks the legal addendum, which gates clearing and monitoring; go-live at week 19.</p>
+</figure>
+<div class="box ex"><span class="tag">Example · what moved, and why</span>
+  <div class="tbl-wrap"><table>
+    <tr><th>Task</th><th>First pass</th><th>With links</th><th>Why</th></tr>
+    <tr><td>Client eligibility approval</td><td>W8–W12</td><td class="up">W0–W4</td><td>It is now the <strong>first</strong> task: the legal contract waits for it (link 1).</td></tr>
+    <tr><td>Legal contract / addendum</td><td>W0–W8</td><td class="up">W4–W12</td><td>Can only start when eligibility finishes (W4). 4 + 8 = ends W12.</td></tr>
+    <tr><td>CCP clearing runbook</td><td>W0–W2</td><td class="up">W12–W14</td><td>Waits for the legal contract (link 2), which ends W12.</td></tr>
+    <tr><td>Capital treatment sign-off</td><td>W2–W5</td><td class="up">W14–W17</td><td>Waits for <strong>both</strong> the CCP runbook (ends W14) and the memo (ends W10): it starts after the later one → W14.</td></tr>
+    <tr><td>Compliance sign-off</td><td>W5–W7</td><td class="up">W17–W19</td><td>Sequential after capital sign-off → ends <strong>W19 = go-live</strong>.</td></tr>
+    <tr><td>Post-trade monitoring</td><td>W12–W16</td><td class="same">W12–W16</td><td>Waits for legal (W12) <em>and</em> trade capture (W12): both end W12 → no change.</td></tr>
+    <tr><td>All the rest</td><td colspan="2" class="same">unchanged</td><td>No link pushes them.</td></tr>
+  </table></div>
+</div>
+<div class="box fr"><span class="tag">🇫🇷 La méthode pour « refaire la timeline »</span>
+  <ol>
+    <li>Pour chaque tâche : <strong>date de début = date de fin du prédécesseur</strong> (s'il y en a plusieurs, on prend la fin la plus <em>tardive</em>).</li>
+    <li>Date de fin = début + durée.</li>
+    <li>On avance tâche par tâche, de gauche à droite, en suivant les flèches.</li>
+    <li>La fin de la dernière tâche = date de go-live. Ici : la chaîne jaune finit en <strong>W19</strong> (au lieu de W18 au premier jet).</li>
+  </ol>
 </div>
 
 <h2 id="critical-path">The critical path &amp; float</h2>
@@ -150,34 +289,56 @@
   <p><strong>Méthode à l'examen :</strong> 1) liste toutes les chaînes du début à la fin ; 2) additionne les durées de chaque chaîne ; 3) la plus longue = chemin critique = durée du projet ; 4) marge d'une autre chaîne = durée du chemin critique − durée de cette chaîne.</p>
 </div>
 
-<figure class="fig">
-  <div class="gantt-scroll"><div class="gantt">
-    <div></div><div class="g-axis"><span>W0</span><span>W2</span><span>W4</span><span>W6</span><span>W8</span><span>W10</span><span>W12</span><span>W14</span><span>W16</span><span>W18</span><span>W20</span></div>
-    <div class="g-group" style="color:#7A2048">Legal + onboarding</div>
-    <div class="g-label">Client eligibility approval</div><div class="g-track"><div class="g-bar cp" style="left:0;width:20%">4w</div></div>
-    <div class="g-label">Legal contract / clearing addendum</div><div class="g-track"><div class="g-bar cp" style="left:20%;width:40%">8w</div></div>
-    <div class="g-label">Client + account structure pack</div><div class="g-track"><div class="g-bar" style="left:60%;width:10%">2w</div></div>
-    <div class="g-group" style="color:#1B8A5A">Execution + controls</div>
-    <div class="g-label">Trade capture &amp; risk control</div><div class="g-track"><div class="g-bar" style="left:0;width:60%">12w</div></div>
-    <div class="g-label">Post-trade monitoring &amp; escalation</div><div class="g-track"><div class="g-bar" style="left:60%;width:20%">4w</div></div>
-    <div class="g-label">Risk-limit breach test evidence</div><div class="g-track"><div class="g-bar" style="left:80%;width:10%">2w</div></div>
-    <div class="g-group" style="color:#C27803">Clearing + capital</div>
-    <div class="g-label">CCP clearing &amp; margin runbook</div><div class="g-track"><div class="g-bar cp" style="left:60%;width:10%">2w</div></div>
-    <div class="g-label">Capital treatment sign-off</div><div class="g-track"><div class="g-bar cp" style="left:70%;width:15%">3w</div></div>
-    <div class="g-label">Compliance sign-off on capital</div><div class="g-track"><div class="g-bar cp" style="left:85%;width:10%">2w</div><div class="g-ms" style="left:95%" title="Go-live W19"></div></div>
-    <div class="g-group" style="color:#2F5DD3">Settlement, finance + reports</div>
-    <div class="g-label">Settlement &amp; accounting recon pack</div><div class="g-track"><div class="g-bar" style="left:0;width:40%">8w</div></div>
-    <div class="g-label">Accounting treatment memo</div><div class="g-track"><div class="g-bar" style="left:40%;width:10%">2w</div></div>
-    <div class="g-label">Buy-side client reporting pack</div><div class="g-track"><div class="g-bar" style="left:50%;width:40%">8w</div></div>
-  </div></div>
-  <figcaption><span style="color:#D7263D">■</span> Critical path (zero float) &nbsp; <span style="color:#9CA3AF">■</span> Other tasks (with float) &nbsp; ◆ Go-live W19</figcaption>
+<div class="stage"><span class="num">3</span><h3>Highlight the critical path and the float</h3></div>
+<figure class="fig" id="fig-cp">
+  <p class="fig-title">Answer: the critical path</p>
+  <p class="fig-sub">Eligibility → legal addendum → CCP clearing → capital → compliance runs 19 weeks with zero float: it sets go-live. Everything else is greyed out; the hatched boxes show how many weeks each other chain can slip.</p>
+  <script type="application/json" class="gantt-data">{
+    "title":"Critical path","mode":"cp","golive":{"w":19,"label":"Go-live W19"},
+    "groups":[
+      {"name":"Legal + onboarding","ws":"legal","rows":[
+        {"id":"legal","label":"Legal contract / clearing addendum","s":4,"d":8,"cp":true},
+        {"id":"elig","label":"Client eligibility approval","s":0,"d":4,"cp":true},
+        {"id":"acct","label":"Client + account structure pack","s":12,"d":2,"float":5}]},
+      {"name":"Execution + controls","ws":"exec","rows":[
+        {"id":"trade","label":"Trade capture & risk control","s":0,"d":12},
+        {"id":"post","label":"Post-trade monitoring & escalation","s":12,"d":4},
+        {"id":"rlt","label":"Risk-limit breach test evidence","s":16,"d":2,"float":1}]},
+      {"name":"Clearing + capital","ws":"clear","rows":[
+        {"id":"ccp","label":"CCP clearing & margin runbook","s":12,"d":2,"cp":true},
+        {"id":"cap","label":"Capital treatment sign-off","s":14,"d":3,"cp":true},
+        {"id":"comp","label":"Compliance sign-off on capital","s":17,"d":2,"cp":true}]},
+      {"name":"Settlement, finance + reports","ws":"settle","rows":[
+        {"id":"recon","label":"Settlement & accounting recon pack","s":0,"d":8},
+        {"id":"memo","label":"Accounting treatment memo","s":8,"d":2},
+        {"id":"rep","label":"Buy-side client reporting pack","s":10,"d":8,"float":1}]}
+    ],
+    "links":[["elig","legal"],["legal","ccp"],["legal","post"],["ccp","cap"],["memo","cap"]]
+  }</script>
+  <p class="fig-take">Critical path = Client eligibility, Legal addendum, CCP clearing, Capital treatment, Compliance sign-off (4+8+2+3+2 = 19 weeks). The settlement chain now carries a week of float.</p>
 </figure>
 
-<div class="box ex"><span class="tag">Example · reading the critical path</span>
-  <p><strong>Critical path</strong> = Client eligibility (4) → Legal addendum (8) → CCP clearing runbook (2) → Capital treatment (3) → Compliance sign-off (2)</p>
+<div class="box ex"><span class="tag">Example · every chain, added up</span>
+  <p>List <strong>every path</strong> from the start to go-live (following the arrows and the order inside each workstream), add the durations, compare.</p>
+  <div class="tbl-wrap"><table>
+    <tr><th>#</th><th>Chain (start → go-live)</th><th class="num">Total</th><th class="num">Float = 19 − total</th></tr>
+    <tr style="background:#FDECEE"><td>A</td><td><strong>Eligibility 4 → Legal 8 → CCP runbook 2 → Capital 3 → Compliance 2</strong></td><td class="num"><strong>19</strong></td><td class="num"><span class="pill crit">0 · critical</span></td></tr>
+    <tr><td>B</td><td>Eligibility 4 → Legal 8 → Post-trade 4 → Risk-limit test 2</td><td class="num">18</td><td class="num">1 week</td></tr>
+    <tr><td>C</td><td>Trade capture 12 → Post-trade 4 → Risk-limit test 2</td><td class="num">18</td><td class="num">1 week</td></tr>
+    <tr><td>D</td><td>Recon pack 8 → Memo 2 → Reporting pack 8</td><td class="num">18</td><td class="num">1 week</td></tr>
+    <tr><td>E</td><td>Recon pack 8 → Memo 2 → Capital 3 → Compliance 2</td><td class="num">15</td><td class="num">4 weeks</td></tr>
+    <tr><td>F</td><td>Eligibility 4 → Legal 8 → Account pack 2</td><td class="num">14</td><td class="num">5 weeks</td></tr>
+  </table></div>
   <p><span class="formula">4 + 8 + 2 + 3 + 2 = <span class="hl">19 weeks</span></span> → go-live at week 19, zero float.</p>
-  <p>Compare the settlement chain: recon pack (8) + memo (2) + reporting pack (8) = 18 weeks → it carries <strong>1 week of float</strong>. Execution chain: 12 + 4 + 2 = 18 weeks → also 1 week of float.</p>
   <p>Note: before dependencies were added (first pass), each workstream started as early as it could; adding the links is what pushed go-live to week 19.</p>
+</div>
+<div class="box fr"><span class="tag">🇫🇷 Comment lire la marge (float)</span>
+  <ul>
+    <li>Les <strong>barres grises</strong> ne sont pas sur le chemin critique : elles ont du « jeu ». La boîte hachurée montre ce jeu.</li>
+    <li>Ex. le <em>reporting pack</em> finit en W18, le go-live est en W19 → il peut prendre <strong>1 semaine</strong> de retard sans rien décaler. Au-delà, il devient lui-même critique et repousse le go-live.</li>
+    <li>La marge appartient à <strong>toute la chaîne</strong> : si le <em>trade capture</em> prend 1 semaine de retard, il consomme la semaine de marge de la chaîne C (post-trade et test glissent d'1 semaine, finissent en W19 : encore OK). 2 semaines de retard → go-live en W20.</li>
+    <li>Une tâche avec <strong>plusieurs chaînes</strong> garde la plus petite marge. Le memo est sur D (1 sem.) et E (4 sem.) → sa vraie marge = 1 semaine.</li>
+  </ul>
 </div>
 
 <h2 id="milestones">Milestones</h2>
@@ -190,16 +351,48 @@
     <li>What you <strong>report against</strong> to sponsors: it answers "are we on track?"</li>
   </ul>
 </div>
+
+<div class="stage"><span class="num">4</span><h3>Add the milestones</h3></div>
+<figure class="fig" id="fig-ms">
+  <p class="fig-title">Answer: the project milestones on the Gantt</p>
+  <p class="fig-sub">Five diamonds, each placed at the end of the bar that unlocks the next phase.</p>
+  <script type="application/json" class="gantt-data">{
+    "title":"Milestones","golive":{"w":19,"label":"Go-live W19"},
+    "groups":[
+      {"name":"Legal + onboarding","ws":"legal","rows":[
+        {"id":"legal","label":"Legal contract / clearing addendum","s":4,"d":8},
+        {"id":"elig","label":"Client eligibility approval","s":0,"d":4},
+        {"id":"acct","label":"Client + account structure pack","s":12,"d":2}]},
+      {"name":"Execution + controls","ws":"exec","rows":[
+        {"id":"trade","label":"Trade capture & risk control","s":0,"d":12},
+        {"id":"post","label":"Post-trade monitoring & escalation","s":12,"d":4},
+        {"id":"rlt","label":"Risk-limit breach test evidence","s":16,"d":2}]},
+      {"name":"Clearing + capital","ws":"clear","rows":[
+        {"id":"ccp","label":"CCP clearing & margin runbook","s":12,"d":2},
+        {"id":"cap","label":"Capital treatment sign-off","s":14,"d":3},
+        {"id":"comp","label":"Compliance sign-off on capital","s":17,"d":2}]},
+      {"name":"Settlement, finance + reports","ws":"settle","rows":[
+        {"id":"recon","label":"Settlement & accounting recon pack","s":0,"d":8},
+        {"id":"memo","label":"Accounting treatment memo","s":8,"d":2},
+        {"id":"rep","label":"Buy-side client reporting pack","s":10,"d":8}]}
+    ],
+    "milestones":[{"row":"elig","w":4,"label":"W4"},{"row":"legal","w":12,"label":"W12"},{"row":"ccp","w":14,"label":"W14"},{"row":"cap","w":17,"label":"W17"},{"row":"comp","w":19,"label":""}]
+  }</script>
+  <p class="fig-take">These diamonds are your reporting line: each one is a gate the project must clear to reach week 19.</p>
+</figure>
 <div class="box ex"><span class="tag">Example · the project milestones</span>
   <div class="tbl-wrap"><table>
     <tr><th>Milestone</th><th class="num">Week</th><th>What it signals</th></tr>
     <tr><td>◆ Client eligibility approved</td><td class="num">4</td><td>Onboarding can begin</td></tr>
     <tr><td>◆ Legal contract signed</td><td class="num">12</td><td>Clearing &amp; monitoring unlocked</td></tr>
-    <tr><td>◆ Trade capture process signed off</td><td class="num">14</td><td>Trades can be cleared</td></tr>
+    <tr><td>◆ Trade capture process signed off</td><td class="num">14</td><td>Trades can be cleared (trade capture done W12 + CCP clearing runbook done W14)</td></tr>
     <tr><td>◆ Capital treatment signed off</td><td class="num">17</td><td>Regulatory gate cleared</td></tr>
     <tr><td>◆ Client go-live</td><td class="num">19</td><td>Onboarding complete</td></tr>
   </table></div>
   <p>How to spot them: where one phase unlocks the next · which sign-offs or gates must clear · which moments a sponsor would ask about · where the project actually finishes.</p>
+</div>
+<div class="box fr"><span class="tag">🇫🇷 Remarque</span>
+  <p>4 des 5 jalons sont sur le <strong>chemin critique</strong> (W4, W12, W17, W19). Logique : ce sont les moments où un retard se verrait directement sur la date de go-live. C'est pour ça que le sponsor les suit.</p>
 </div>
 
 <h2 id="dos">Gantt do's and don'ts</h2>
@@ -222,8 +415,188 @@
   <details><summary>In the class case, why is go-live at week 19?</summary><div>Critical path: eligibility 4 + legal addendum 8 + CCP runbook 2 + capital treatment 3 + compliance 2 = 19 weeks.</div></details>
 </div>
 
+<h2 id="exercises">Exercises from the slides</h2>
+<p class="exo-intro">The in-class exercises, in the order of the course. Try each one first, then open the answer: you get the model answer <strong>and</strong> the method to find it.</p>
+
+<div class="exo">
+  <div class="exo-head"><span class="n">EX 1</span><h3>Estimate the task durations</h3><small>slide 4</small></div>
+  <div class="exo-body">
+    <p>Take the two deliverables you broke down in Session 2 (Trade capture and the Accounting memo) and put a duration on every task.</p>
+    <div class="exo-given"><strong>Trade capture</strong> (12 wks on the Gantt): Create the specs · Sign off the specs · Develop the build · Test the build · Sign off completion<br><strong>Accounting memo</strong> (2 wks on the Gantt): Draft the memo · Review the draft · Review &amp; sign off · Committee validation</div>
+    <p class="exo-lbl">Your task</p>
+    <ol class="exo-task"><li>Size each task.</li><li>Check the column adds up to its Gantt total: 12 weeks for trade capture, 2 weeks for the memo.</li></ol>
+  </div>
+  <details><summary>Show the answer <span class="hint">+ how to find it</span></summary><div>
+    <div class="box ex"><span class="tag">✓ Answer</span>
+      <div class="vs" style="margin:0">
+        <div><h4>Trade capture</h4><table>
+          <tr><td>Create the specs (FO BA)</td><td class="num">2 wks</td></tr>
+          <tr><td>Sign off the specs (FO + Risk)</td><td class="num">1 wk</td></tr>
+          <tr><td>Develop the build (IT)</td><td class="num">6 wks</td></tr>
+          <tr><td>Test the build (IT / QA)</td><td class="num">2 wks</td></tr>
+          <tr><td>Sign off completion (FO + Risk)</td><td class="num">1 wk</td></tr>
+          <tr class="total"><td>2 + 1 + 6 + 2 + 1</td><td class="num">12 wks</td></tr></table></div>
+        <div><h4>Accounting memo</h4><table>
+          <tr><td>Draft the memo (BA)</td><td class="num">5 d</td></tr>
+          <tr><td>Review the draft (PM)</td><td class="num">2 d</td></tr>
+          <tr><td>Review &amp; sign off (Accountant)</td><td class="num">2 d</td></tr>
+          <tr><td>Committee validation</td><td class="num">1 d</td></tr>
+          <tr class="total"><td>5 + 2 + 2 + 1 working days</td><td class="num">10 d = 2 wks</td></tr></table></div>
+      </div>
+    </div>
+    <div class="box fr"><span class="tag">🇫🇷 Comment trouver la réponse</span>
+      <ol>
+        <li>Pars du <strong>total imposé</strong> (12 semaines / 2 semaines) : c'est ton budget de temps à répartir.</li>
+        <li>Donne la plus grosse part à la tâche qui demande le plus de <strong>travail réel</strong> : le développement (6 sem.), la rédaction du memo (5 j).</li>
+        <li>Les <strong>validations / sign-offs</strong> sont courtes (1 semaine, 1–2 jours) : c'est une relecture, pas de la production.</li>
+        <li>Vérifie l'addition. Attention aux unités : 1 semaine = <strong>5 jours ouvrés</strong>, donc 10 jours = 2 semaines.</li>
+      </ol>
+    </div>
+  </div></details>
+</div>
+
+<div class="exo">
+  <div class="exo-head"><span class="n">EX 2</span><h3>Schedule the onboarding project (first Gantt)</h3><small>slide 11</small></div>
+  <div class="exo-body">
+    <p>Using the client-clearing onboarding project and the WBS from last session, turn the deliverables into a Gantt.</p>
+    <div class="exo-given">
+      <strong>Legal + onboarding:</strong> Legal contract / clearing addendum · Client eligibility approval · Client + account structure pack<br>
+      <strong>Execution + controls:</strong> Trade capture &amp; risk control · Post-trade monitoring &amp; escalation · Risk-limit breach test evidence<br>
+      <strong>Clearing + capital:</strong> CCP clearing &amp; margin runbook · Capital treatment sign-off · Compliance sign-off on capital<br>
+      <strong>Settlement, finance + reports:</strong> Settlement &amp; accounting recon pack · Accounting treatment memo · Buy-side client reporting pack
+    </div>
+    <p class="exo-lbl">Your task</p>
+    <ol class="exo-task"><li>Estimate how long each deliverable takes.</li><li>Map dependencies within and across workstreams.</li><li>Place the bars on a weekly timeline.</li><li>Find the critical path and the go-live week.</li></ol>
+  </div>
+  <details><summary>Show the answer <span class="hint">+ how to find it</span></summary><div>
+    <div class="box ex"><span class="tag">✓ Answer</span>
+      <p><strong>Durations:</strong> Legal contract 8w · Eligibility 4w · Account pack 2w · Trade capture 12w · Post-trade monitoring 4w · Risk-limit test 2w · CCP runbook 2w · Capital sign-off 3w · Compliance sign-off 2w · Recon pack 8w · Memo 2w · Reporting pack 8w.</p>
+      <p><strong>First-pass Gantt:</strong> see <a href="#fig-pass1">Gantt ①</a>. Each workstream starts at W0, tasks in order; the longest streams (Execution 12+4+2, Settlement 8+2+8) end at <strong>W18</strong>.</p>
+      <p>The class then does steps 2 and 4 properly in Ex 3 → Ex 6: with the dependencies, go-live moves to <strong>W19</strong> (<a href="#fig-deps">Gantt ②</a>).</p>
+    </div>
+    <div class="box fr"><span class="tag">🇫🇷 Comment trouver la réponse</span>
+      <ol>
+        <li>Une <strong>ligne par livrable</strong>, regroupées par workstream (une couleur par bloc).</li>
+        <li>Une colonne = une semaine. Longueur de la barre = durée.</li>
+        <li>Dans chaque bloc, mets les tâches <strong>bout à bout</strong> (la 2ᵉ commence quand la 1ʳᵉ finit).</li>
+        <li>Les blocs démarrent tous en W0, <strong>en parallèle</strong>. La fin du bloc le plus long donne une 1ʳᵉ estimation (W18)… à corriger avec les dépendances.</li>
+      </ol>
+    </div>
+  </div></details>
+</div>
+
+<div class="exo">
+  <div class="exo-head"><span class="n">EX 3</span><h3>Step 1: find the dependencies</h3><small>slide 14</small></div>
+  <div class="exo-body">
+    <p>Before touching the schedule, think links. For each deliverable, ask what must finish before it can begin.</p>
+    <div class="exo-given"><strong>The deliverables in play</strong> (which one gates which?): Client eligibility approval · Legal contract / clearing addendum · CCP clearing &amp; margin runbook · Post-trade monitoring &amp; escalation · Accounting treatment memo · Capital treatment sign-off</div>
+    <p class="exo-lbl">Your task</p>
+    <ol class="exo-task"><li>For each deliverable, name its predecessor(s).</li><li>Write each as a finish-to-start link (A → B).</li><li>Don't reschedule yet: just the logic.</li><li>Keep each workstream sequential within itself.</li></ol>
+  </div>
+  <details><summary>Show the answer <span class="hint">+ how to find it</span></summary><div>
+    <div class="box ex"><span class="tag">✓ Answer · 5 finish-to-start links</span>
+      <ol class="arrowlist">
+        <li><b class="n">1</b><span>Client eligibility approval</span><span class="to">➜</span><span>Legal contract / clearing addendum</span></li>
+        <li><b class="n">2</b><span>Legal contract / clearing addendum</span><span class="to">➜</span><span>CCP clearing &amp; margin runbook</span></li>
+        <li><b class="n">3</b><span>Legal contract / clearing addendum</span><span class="to">➜</span><span>Post-trade monitoring &amp; escalation</span></li>
+        <li><b class="n">4</b><span>CCP clearing &amp; margin runbook</span><span class="to">➜</span><span>Capital treatment sign-off</span></li>
+        <li><b class="n">5</b><span>Accounting treatment memo</span><span class="to">➜</span><span>Capital treatment sign-off</span></li>
+      </ol>
+    </div>
+    <div class="box fr"><span class="tag">🇫🇷 Comment trouver la réponse</span>
+      <ol>
+        <li>Prends chaque livrable et demande : <strong>« de quoi ai-je besoin, fini, pour pouvoir commencer ? »</strong></li>
+        <li>Contrat légal → il faut d'abord savoir si le client est <strong>éligible</strong>. Runbook CCP et surveillance post-trade → il faut le <strong>contrat signé</strong>.</li>
+        <li>Validation du capital → il faut savoir comment l'opération est <strong>compensée</strong> (runbook CCP) <strong>et comptabilisée</strong> (memo) : 2 prédécesseurs.</li>
+        <li>Écris chaque lien sous la forme <strong>A → B</strong> = « A doit finir avant que B commence » (Finish-to-Start, le type le plus courant).</li>
+      </ol>
+    </div>
+  </div></details>
+</div>
+
+<div class="exo">
+  <div class="exo-head"><span class="n">EX 4</span><h3>Step 2: redo the timeline</h3><small>slide 16</small></div>
+  <div class="exo-body">
+    <p>Now take those dependencies to your Gantt. Reschedule the bars so every link is respected, then read the result.</p>
+    <div class="exo-given"><strong>Carry over from step 1:</strong> eligibility → legal → clearing &amp; monitoring; clearing + accounting → capital sign-off.</div>
+    <p class="exo-lbl">Your task</p>
+    <ol class="exo-task"><li>Slide each bar so its predecessor finishes first.</li><li>Keep each workstream sequential within itself.</li><li>Trace the new critical path end to end.</li><li>Check which week go-live now lands on.</li></ol>
+  </div>
+  <details><summary>Show the answer <span class="hint">+ how to find it</span></summary><div>
+    <div class="box ex"><span class="tag">✓ Answer</span>
+      <p>See <a href="#fig-deps">Gantt ②</a> and the "what moved" table. Key moves: eligibility W0–4 · legal W4–12 · CCP runbook W12–14 · capital W14–17 · compliance W17–19.</p>
+      <p><strong>Go-live = week 19</strong> (it was W18 in the first pass). Critical path: eligibility → legal → CCP → capital → compliance.</p>
+    </div>
+    <div class="box fr"><span class="tag">🇫🇷 Comment trouver la réponse</span>
+      <ol>
+        <li>Commence par les tâches <strong>sans prédécesseur</strong> : elles démarrent en W0 (éligibilité, trade capture, recon pack).</li>
+        <li>Pour chaque autre tâche : <strong>début = fin du prédécesseur</strong>. S'il y en a deux, prends la fin <strong>la plus tardive</strong> (capital : max(CCP W14, memo W10) = W14).</li>
+        <li>Fin = début + durée. Avance comme ça jusqu'à la dernière tâche.</li>
+        <li>La dernière fin = go-live : compliance finit en <strong>W19</strong>.</li>
+      </ol>
+    </div>
+  </div></details>
+</div>
+
+<div class="exo">
+  <div class="exo-head"><span class="n">EX 5</span><h3>Find the milestones</h3><small>slide 20</small></div>
+  <div class="exo-body">
+    <p>Go back to your onboarding Gantt and work out for yourself which moments deserve a milestone: no list this time.</p>
+    <p class="exo-lbl">How to spot a milestone (ask these of every workstream)</p>
+    <ul class="exo-qs"><li>Where does one phase hand off or unlock the next?</li><li>Which sign-offs or gates must clear to continue?</li><li>Which moments would a sponsor ask you about?</li><li>Where does the project actually finish?</li></ul>
+    <p class="exo-lbl">Your task</p>
+    <ol class="exo-task"><li>Scan each workstream from start to finish.</li><li>Mark the gates as zero-duration diamonds.</li><li>Name the decision or sign-off each represents.</li><li>Put go-live at the end of the chain.</li></ol>
+  </div>
+  <details><summary>Show the answer <span class="hint">+ how to find it</span></summary><div>
+    <div class="box ex"><span class="tag">✓ Answer · 5 milestones</span>
+      <table>
+        <tr><th>Milestone</th><th class="num">Week</th><th>What it signals</th></tr>
+        <tr><td>◆ Client eligibility approved</td><td class="num">4</td><td>Onboarding can begin</td></tr>
+        <tr><td>◆ Legal contract signed</td><td class="num">12</td><td>Clearing &amp; monitoring unlocked</td></tr>
+        <tr><td>◆ Trade capture process signed off</td><td class="num">14</td><td>Trades can be cleared</td></tr>
+        <tr><td>◆ Capital treatment signed off</td><td class="num">17</td><td>Regulatory gate cleared</td></tr>
+        <tr><td>◆ Client go-live</td><td class="num">19</td><td>Onboarding complete</td></tr>
+      </table>
+      <p>On the Gantt: <a href="#fig-ms">Gantt ④</a>.</p>
+    </div>
+    <div class="box fr"><span class="tag">🇫🇷 Comment trouver la réponse</span>
+      <ol>
+        <li>Un jalon se place à la <strong>fin d'une barre</strong> qui <strong>débloque</strong> autre chose (le départ d'une flèche) : éligibilité (W4), contrat légal (W12).</li>
+        <li>Cherche les mots <strong>« sign-off », « approval », « validation »</strong> : ce sont des décisions → jalons (capital signé W17).</li>
+        <li>Demande-toi ce que le <strong>sponsor</strong> demanderait : « peut-on compenser des trades ? » (W14).</li>
+        <li>Termine toujours par le <strong>go-live</strong> à la fin du chemin critique (W19). Un jalon a une durée de <strong>0</strong>.</li>
+      </ol>
+    </div>
+  </div></details>
+</div>
+
+<div class="exo">
+  <div class="exo-head"><span class="n">EX 6</span><h3>Find the critical path</h3><small>slide 23</small></div>
+  <div class="exo-body">
+    <p>Using your rescheduled Gantt with dependencies, trace the chain that actually drives week 19.</p>
+    <div class="exo-given"><strong>Remember:</strong> the critical path is the longest chain of dependent tasks; its length is the project duration.</div>
+    <p class="exo-lbl">Your task</p>
+    <ol class="exo-task"><li>List every dependent chain from start to go-live.</li><li>Add up the durations along each chain.</li><li>The longest chain is the critical path.</li><li>Flag which tasks carry zero float.</li></ol>
+  </div>
+  <details><summary>Show the answer <span class="hint">+ how to find it</span></summary><div>
+    <div class="box ex"><span class="tag">✓ Answer</span>
+      <p><strong>Critical path</strong> = Client eligibility (4) → Legal addendum (8) → CCP clearing runbook (2) → Capital treatment (3) → Compliance sign-off (2) = <strong>19 weeks</strong>. These 5 tasks have <strong>zero float</strong>.</p>
+      <p>The other chains: 18, 18, 18, 15 and 14 weeks → floats of 1, 1, 1, 4 and 5 weeks (full table above the milestones, and <a href="#fig-cp">Gantt ③</a>). The settlement chain now carries 1 week of float.</p>
+    </div>
+    <div class="box fr"><span class="tag">🇫🇷 Comment trouver la réponse</span>
+      <ol>
+        <li>Pars de chaque tâche <strong>sans prédécesseur</strong> et suis les flèches (et l'ordre dans le bloc) jusqu'à la fin : chaque trajet = une chaîne.</li>
+        <li><strong>Additionne</strong> les durées de chaque chaîne.</li>
+        <li>La plus longue (19) = <strong>chemin critique</strong> = durée du projet.</li>
+        <li>Marge des autres = 19 − leur total. Test rapide : « si cette tâche glisse d'une semaine, le go-live bouge-t-il ? » Oui → elle est critique.</li>
+      </ol>
+    </div>
+  </div></details>
+</div>
+
 </main>
 </div>
+<script src="assets/gantt.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

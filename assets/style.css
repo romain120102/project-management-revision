@@ -205,3 +205,70 @@ tr.total td{font-weight:700; border-top:2px solid var(--ink)}
 .panel{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px 22px}
 .panel h2{margin-top:0; font-size:1.3rem}
 .legend-list .box{margin:10px 0; padding:10px 14px}
+
+/* ============================================================
+   v2 — SVG Gantt (same colour code as the slides) + exercises
+   ============================================================ */
+.gsvg{display:block; width:100%; min-width:720px; height:auto}
+.gantt-scroll .gsvg{margin:0}
+.gsvg text{font-family:var(--body)}
+.gsvg .g-ax{font-family:var(--mono); font-size:11px; fill:#8A93A6}
+.gsvg .g-grp{font-family:var(--display); font-weight:800; font-size:12px; fill:#5E1A3A; letter-spacing:.03em}
+.gsvg .g-lbl{font-size:13px; fill:#2B3550}
+.gsvg .g-lbl.dim{fill:#9AA1AE}
+.gsvg .g-lbl.hl{font-weight:700; fill:var(--ink)}
+.gsvg .g-bt{font-family:var(--mono); font-size:11px; font-weight:700}
+.gsvg .g-flt{font-family:var(--mono); font-size:10.5px; font-weight:700; fill:#6B7280}
+.gsvg .g-rk{font-family:var(--mono); font-size:10.5px; font-weight:700; fill:#fff}
+.gsvg .g-note{font-size:11.5px; fill:#3B4663; font-style:italic}
+.gsvg .g-msl{font-family:var(--mono); font-size:11px; font-weight:700; fill:var(--ink)}
+.gsvg .g-golive{font-family:var(--display); font-weight:800; font-size:12px; fill:#D7263D}
+.gsvg .g-mk{font-family:var(--mono); font-weight:700; font-size:11px}
+.g-legend{display:flex; flex-wrap:wrap; gap:6px 16px; margin-top:10px; font-size:.8rem; color:var(--ink-2)}
+.g-legend span{display:inline-flex; align-items:center; gap:6px}
+.g-legend i{display:inline-block; width:16px; height:11px; border-radius:3px}
+.g-legend .g-arrow{font-size:1rem; color:var(--ink)}
+.fig .fig-title{font-family:var(--display); font-weight:800; font-size:1.02rem; margin:0 0 2px}
+.fig .fig-sub{font-size:.88rem; color:var(--ink-2); margin:0 0 10px}
+.fig .fig-take{margin:12px 0 0; background:#5E1A3A; color:#fff; border-radius:6px; padding:8px 12px; font-weight:700; font-size:.9rem; text-align:center}
+
+/* step-by-step story (numbered stages between figures) */
+.stage{display:flex; gap:10px; align-items:center; margin:2.2rem 0 .4rem}
+.stage .num{flex:none; display:grid; place-items:center; width:30px; height:30px; border-radius:50%; background:var(--plan); color:#fff; font-family:var(--mono); font-weight:700}
+.stage h3{margin:0}
+.arrowlist{list-style:none; padding:0; margin:8px 0}
+.arrowlist li{display:grid; grid-template-columns:26px 1fr 28px 1fr; align-items:center; gap:6px; padding:6px 8px; border-bottom:1px solid var(--line); font-size:.92rem}
+.arrowlist li b.n{display:grid; place-items:center; width:22px; height:22px; border-radius:50%; background:#5E1A3A; color:#fff; font-family:var(--mono); font-size:.75rem}
+.arrowlist li .to{color:var(--ex); font-weight:800; text-align:center}
+.arrowlist li span:last-child{font-weight:700; color:#5E1A3A}
+td.up{color:var(--crit); font-weight:700} td.same{color:var(--mi)}
+.pill{display:inline-block; font-family:var(--mono); font-size:.72rem; font-weight:700; padding:1px 8px; border-radius:99px; color:#fff; vertical-align:1px}
+.pill.crit{background:var(--crit)} .pill.flt{background:#C27803} .pill.exist{background:#5E1A3A} .pill.ok{background:var(--ex)}
+
+/* exercises */
+.chip.exo{color:var(--plan); border-color:var(--plan); background:var(--plan-bg)}
+.exo-intro{color:var(--ink-2)}
+.exo{border:2px solid var(--plan); border-radius:var(--radius); background:var(--card); margin:22px 0; overflow:hidden}
+.exo-head{background:var(--plan); color:#fff; padding:10px 16px; display:flex; gap:10px; align-items:baseline; flex-wrap:wrap}
+.exo-head .n{font-family:var(--mono); font-size:.74rem; font-weight:700; background:#fff; color:var(--plan); border-radius:4px; padding:1px 7px}
+.exo-head h3{margin:0; font-size:1.06rem; color:#fff}
+.exo-head small{margin-left:auto; font-family:var(--mono); font-size:.72rem; opacity:.8}
+.exo-body{padding:12px 16px 4px}
+.exo-body>p:first-child{margin-top:0}
+.exo-lbl{font-family:var(--mono); font-size:.72rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--plan); margin:12px 0 4px}
+.exo-qs{list-style:none; padding:0; margin:0; display:grid; grid-template-columns:1fr 1fr; gap:4px 16px; font-size:.93rem}
+.exo-qs li::before{content:"? "; color:var(--plan); font-weight:800}
+@media (max-width:620px){.exo-qs{grid-template-columns:1fr}}
+.exo-task{margin:0; padding-left:1.4em; font-size:.95rem}
+.exo-task li::marker{color:var(--plan); font-weight:800}
+.exo-given{background:var(--plan-bg); border-radius:8px; padding:8px 12px; font-size:.9rem; margin:10px 0}
+.exo details{margin:12px 0 0; border-top:2px dashed #C9C5EA}
+.exo summary{cursor:pointer; list-style:none; padding:12px 16px; font-family:var(--display); font-weight:800; color:var(--plan); background:var(--plan-bg)}
+.exo summary::-webkit-details-marker{display:none}
+.exo summary::before{content:"▶  "; font-size:.8em}
+.exo details[open] summary::before{content:"▼  "}
+.exo summary .hint{font-family:var(--body); font-weight:400; font-size:.85rem; color:var(--ink-2); margin-left:6px}
+.exo details>div{padding:4px 16px 8px}
+.exo .box{margin:12px 0}
+.exo .box.fr ol{margin:.3em 0; padding-left:1.3em}
+.exo .box.fr li{margin:.35em 0}

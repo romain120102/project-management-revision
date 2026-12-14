@@ -17,7 +17,7 @@
   <div class="eyebrow">Session 6</div>
   <h1>Stakeholders &amp; communication</h1>
   <p class="lede">Map the people (power / interest), plan who hears what, set up governance and reporting, and manage expectations honestly.</p>
-  <div class="legend"><span class="chip key">★ Must know</span><span class="chip ex">Example</span><span class="chip fr">🇫🇷 Français</span><span class="chip trap">⚠ Trap</span><span class="chip mi">Good to know</span></div>
+  <div class="legend"><span class="chip key">★ Must know</span><span class="chip ex">Example</span><span class="chip fr">🇫🇷 Français</span><span class="chip trap">⚠ Trap</span><span class="chip mi">Good to know</span><span class="chip exo">✎ Exercise</span></div>
 </header>
 
 <h2 id="stakeholders">Who your stakeholders are</h2>
@@ -187,6 +187,223 @@
   <details><summary>What 4 things go on a status report?</summary><div>RAG status, Earned Value (SPI/CPI), milestones, top risks.</div></details>
   <details><summary>When is the status amber vs red (class rule)?</summary><div>Amber = recoverable inside float or reserve. Red = go-live date or budget moves.</div></details>
   <details><summary>The 5 moves to manage an expectation gap?</summary><div>Acknowledge, show the data, offer options, align up first (sponsor), confirm in writing.</div></details>
+</div>
+
+<h2 id="exercises">Exercises from the slides</h2>
+<p class="exo-intro">The six in-class exercises, in the order of the course. They build on each other on the same onboarding project: map the people → plan how you talk to them → set who decides → shape the packs and the steering slide → handle a hard message. Try each one, then open the answer.</p>
+
+<div class="exo">
+  <div class="exo-head"><span class="n">EX 1</span><h3>Map our project's stakeholders</h3><small>slide 6</small></div>
+  <div class="exo-body">
+    <p>Take the sponsored-clearing onboarding. List who has a stake, then judge each one's power and interest.</p>
+    <p class="exo-lbl">Questions to ask</p>
+    <ul class="exo-qs"><li>Who signs off scope, budget and go-live for this onboarding?</li><li>Which parties are external (the CCP, the regulator) and how much power do they hold?</li><li>Who does the day-to-day work and cares most about delivery?</li><li>Whose interest is low today but could spike if something slips?</li></ul>
+    <p class="exo-lbl">Your task</p>
+    <ol class="exo-task"><li>List 6 to 8 stakeholders for the onboarding project.</li><li>Rate each one's power as high or low.</li><li>Rate each one's interest as high or low.</li><li>Note which quadrant that puts them in.</li></ol>
+  </div>
+  <details><summary>Show the answer <span class="hint">+ how to find it</span></summary><div>
+    <div class="box ex"><span class="tag">✓ Answer · the stakeholder register (slide 7)</span>
+      <div class="tbl-wrap"><table>
+        <tr><th>Stakeholder</th><th>Power</th><th>Interest</th><th>Stake in the project</th></tr>
+        <tr><td>Executive Sponsor (COO)</td><td>High</td><td>High</td><td>Owns budget, scope, go-live</td></tr>
+        <tr><td>FO desk head</td><td>High</td><td>High</td><td>Drives readiness and dates</td></tr>
+        <tr><td>Compliance &amp; Risk</td><td>High</td><td>Low</td><td>Gate sign-offs, controls</td></tr>
+        <tr><td>Regulator / CCP</td><td>High</td><td>Low</td><td>Attestations, onboarding rules</td></tr>
+        <tr><td>Finance BA + IT build</td><td>Low</td><td>High</td><td>Do the work, feel the blockers</td></tr>
+        <tr><td>Operations / back office</td><td>Low</td><td>High</td><td>Cutover, training, run state</td></tr>
+        <tr><td>Other trading desks</td><td>Low</td><td>Low</td><td>Aware, not yet affected</td></tr>
+      </table></div>
+      <p><em>Power and interest ratings are judgements: agree them with the sponsor, don't guess alone.</em></p>
+    </div>
+    <div class="box ex"><span class="tag">✓ Answer · the power / interest grid (slide 8)</span>
+      <div class="tbl-wrap"><table>
+        <tr><th>Quadrant</th><th>Who</th><th>What it means</th></tr>
+        <tr><td><span class="pill crit">Manage closely</span> high power, high interest</td><td>Executive Sponsor, FO desk head</td><td>Engage fully: decisions and detail.</td></tr>
+        <tr><td><span class="pill flt">Keep satisfied</span> high power, low interest</td><td>Compliance &amp; Risk, Regulator / CCP</td><td>Brief enough to keep their backing.</td></tr>
+        <tr><td><span class="pill ok">Keep informed</span> low power, high interest</td><td>Finance BA + IT, Operations</td><td>Regular updates; use their energy.</td></tr>
+        <tr><td>Monitor: low power, low interest</td><td>Other desks</td><td>Light touch, re-check periodically.</td></tr>
+      </table></div>
+      <p>The sponsor and desk sit top-right; the regulator holds power but low day-to-day interest. Position sets the strategy: top-right gets your time, bottom-left gets a periodic glance. (Drawn as a grid in <a href="#grid">The power / interest grid</a>.)</p>
+    </div>
+    <div class="box fr"><span class="tag">🇫🇷 Comment trouver la réponse</span>
+      <ol>
+        <li><strong>Liste large</strong> avec les 4 questions : qui signe (sponsor, desk FO) ? qui est externe (régulateur, CCP) ? qui fait le travail (Finance BA, IT, Operations) ? qui s'en fiche aujourd'hui mais pourrait réagir (les autres desks) ?</li>
+        <li><strong>Pouvoir</strong> = « peut-il changer le périmètre, le budget, les priorités ou bloquer une validation ? ». Le régulateur et Compliance peuvent bloquer le go-live → <strong>High</strong>, même s'ils ne suivent pas le projet au quotidien.</li>
+        <li><strong>Intérêt</strong> = « est-ce que le résultat au jour le jour le touche ? ». Finance BA, IT, Operations vivent le projet → <strong>High</strong>, mais ne décident pas → pouvoir Low.</li>
+        <li>Combine les deux notes → la case : High/High = <strong>Manage closely</strong>, High/Low = <strong>Keep satisfied</strong>, Low/High = <strong>Keep informed</strong>, Low/Low = <strong>Monitor</strong>. Piège : c'est la <strong>position</strong> qui compte, pas le titre du poste.</li>
+      </ol>
+    </div>
+  </div></details>
+</div>
+
+<div class="exo">
+  <div class="exo-head"><span class="n">EX 2</span><h3>Draft the communication plan</h3><small>slide 10</small></div>
+  <div class="exo-body">
+    <p>For the onboarding project, turn your stakeholder grid into a working communication schedule.</p>
+    <p class="exo-lbl">Questions to ask</p>
+    <ul class="exo-qs"><li>What does the sponsor need, and how often; is a meeting or a report better?</li><li>How do you keep Compliance and the regulator satisfied without over-loading them?</li><li>What cadence keeps the Finance BA and IT team unblocked?</li><li>Which single channel reaches Operations before go-live?</li></ul>
+    <p class="exo-lbl">Your task</p>
+    <ol class="exo-task"><li>Pick four audiences from your grid.</li><li>For each, set message, channel and frequency.</li><li>Name an owner for every line.</li><li>Flag which are two-way vs one-way.</li></ol>
+    <p><em>One line per audience: audience, message, channel, frequency, owner.</em></p>
+  </div>
+  <details><summary>Show the answer <span class="hint">+ how to find it</span></summary><div>
+    <div class="box ex"><span class="tag">✓ Answer · the communication plan (slide 11)</span>
+      <div class="tbl-wrap"><table>
+        <tr><th>Audience</th><th>Message</th><th>Channel</th><th>Frequency</th></tr>
+        <tr><td>Executive Sponsor</td><td>Milestones, risks, decisions needed</td><td>Steering committee + 1-page report</td><td>Monthly</td></tr>
+        <tr><td>FO desk head</td><td>Readiness, testing, go-live dates</td><td>Working session</td><td>Weekly</td></tr>
+        <tr><td>Compliance &amp; Risk</td><td>Control sign-offs, regulatory posture</td><td>Formal review / validation</td><td>When necessary</td></tr>
+        <tr><td>FO, Risk, Finance BA + IT</td><td>Task status, blockers, priorities</td><td>Workshops / Stand-up</td><td>Twice weekly</td></tr>
+        <tr><td>Regulator / CCP</td><td>Onboarding confirmation, attestations</td><td>Formal communication</td><td>At milestones</td></tr>
+        <tr><td>Operations</td><td>Cutover plan, training, run state</td><td>Email + briefing</td><td>Before go-live</td></tr>
+      </table></div>
+      <p>Each audience gets a message, a channel and a cadence matched to their quadrant. One page like this prevents the two classic failures: <strong>the silent sponsor</strong> and <strong>the over-mailed team</strong>.</p>
+    </div>
+    <div class="box fr"><span class="tag">🇫🇷 Comment trouver la réponse</span>
+      <ol>
+        <li>Pars de la <strong>grille de l'EX 1</strong> : chaque case donne un style. Manage closely → échange riche dans les deux sens (réunions, steering). Keep satisfied → synthèses courtes et formelles. Keep informed → mises à jour régulières. Monitor → le minimum.</li>
+        <li>Pour chaque public, réponds aux <strong>5 questions</strong> : qui (audience), quoi (message), comment (canal), quand (fréquence), qui l'envoie (owner).</li>
+        <li>Exemples de logique : le sponsor décide → il lui faut les <strong>décisions à prendre</strong>, une fois par mois, au steering. L'équipe qui fait le travail → stand-up <strong>deux fois par semaine</strong> pour débloquer vite. Le régulateur → <strong>formel</strong>, seulement aux jalons (on ne l'inonde pas).</li>
+        <li><strong>Deux sens / un sens</strong> (la slide de réponse ne l'écrit pas, c'est à déduire du canal) : réunion, working session, workshop, stand-up = deux sens ; email, rapport, communication formelle = plutôt un sens. De même, la réponse ne donne pas de colonne <em>owner</em> : en pratique c'est en général le PM qui prépare et envoie.</li>
+      </ol>
+    </div>
+  </div></details>
+</div>
+
+<div class="exo">
+  <div class="exo-head"><span class="n">EX 3</span><h3>Design the governance and report</h3><small>slide 14</small></div>
+  <div class="exo-body">
+    <p>Set up how the onboarding project will be governed and how it will report status each period.</p>
+    <p class="exo-lbl">Questions to ask</p>
+    <ul class="exo-qs"><li>Which body approves a change to go-live, and who sits on it?</li><li>How does a blocker escalate from the Finance BA to the sponsor?</li><li>What three or four things belong on a one-page status report?</li><li>How would you flag the Session-4 schedule slip honestly?</li></ul>
+    <p class="exo-lbl">Your task</p>
+    <ol class="exo-task"><li>Name the governance bodies and their members.</li><li>Draw the escalation path in one line.</li><li>List the fields on your status report.</li><li>Set the reporting cadence per body.</li></ol>
+  </div>
+  <details><summary>Show the answer <span class="hint">+ how to find it</span></summary><div>
+    <div class="box ex"><span class="tag">✓ Answer · governance and reporting (slide 15)</span>
+      <div class="tbl-wrap"><table>
+        <tr><th>Body</th><th>Members</th><th>Decides / contains</th><th>Cadence</th></tr>
+        <tr><td>Steering committee</td><td>Sponsor, FO head, Compliance</td><td>Scope, budget, go-live, reserve</td><td>Monthly</td></tr>
+        <tr><td>Project board</td><td>PM, Finance BA, IT lead</td><td>RAG, delivery, priorities, risks</td><td>Weekly</td></tr>
+        <tr><td>Working groups</td><td>BA, IT, Operations</td><td>RAG, task execution, blockers</td><td>Twice weekly</td></tr>
+        <tr><td>Escalation path</td><td>PM → Sponsor</td><td>Decisions and reserve draws</td><td>As needed</td></tr>
+        <tr><td>Status report</td><td>Issued by PM</td><td>RAG + EV + milestones + top risks</td><td>Weekly</td></tr>
+      </table></div>
+      <p>Four decision layers plus one honest report, each with clear membership and cadence. Governance and reporting are two sides of one coin: who decides, and what they decide on.</p>
+    </div>
+    <div class="box fr"><span class="tag">🇫🇷 Comment trouver la réponse</span>
+      <ol>
+        <li><strong>Qui décide quoi</strong> : les grosses décisions (périmètre, budget, date de go-live, utilisation de la réserve) → le <strong>steering committee</strong>, avec les gens qui ont le pouvoir (sponsor, FO head, Compliance : les cases du haut de la grille).</li>
+        <li>En dessous, le <strong>project board</strong> (PM + leads) pilote la livraison chaque semaine, et les <strong>working groups</strong> (ceux qui font) gèrent les tâches deux fois par semaine. Plus on monte, <strong>moins souvent</strong> on se réunit.</li>
+        <li><strong>Escalade en une ligne</strong> : un blocage remonte du Finance BA au PM, et le PM va au <strong>sponsor</strong> quand il faut une décision ou puiser dans la réserve.</li>
+        <li><strong>Le rapport</strong> : une page, chaque semaine, avec 4 champs : <strong>RAG</strong> (rouge/orange/vert), <strong>EV</strong> (SPI/CPI de la séance 4), <strong>jalons</strong>, <strong>top risques</strong>. Le retard de la séance 4 (SV −2 000) s'affiche honnêtement via l'EV et le RAG, on ne le cache pas.</li>
+      </ol>
+    </div>
+  </div></details>
+</div>
+
+<div class="exo">
+  <div class="exo-head"><span class="n">EX 4</span><h3>Build the deck for each governance body</h3><small>slide 16</small></div>
+  <div class="exo-body">
+    <p>Same project, three audiences: define what goes into the pack for working groups, project board and steering committee.</p>
+    <p class="exo-lbl">Questions to ask</p>
+    <ul class="exo-qs"><li>What does a workstream lead need to run the week's work?</li><li>What does the board need to steer delivery without doing it?</li><li>What can a sponsor absorb in the ten minutes you get?</li><li>Which slides earn their place, and which are just reassurance?</li></ul>
+    <p class="exo-lbl">Your task</p>
+    <ol class="exo-task"><li>List the working-group pack, section by section.</li><li>Say what the project board keeps, and what it drops.</li><li>Fit the steering committee onto one slide.</li><li>Give a page count for each of the three packs.</li></ol>
+    <p><em>The higher the body, the shorter the deck.</em></p>
+  </div>
+  <details><summary>Show the answer <span class="hint">+ how to find it</span></summary><div>
+    <div class="box ex"><span class="tag">✓ Answer · three packs, three levels of detail (slide 17)</span>
+      <div class="tbl-wrap"><table>
+        <tr><th>Body</th><th>What goes in the pack</th><th>Pages</th><th>Cadence</th></tr>
+        <tr><td rowspan="5"><strong>Working groups</strong></td><td>Executive summary: project status and top risks</td><td>1</td><td rowspan="5">Twice weekly</td></tr>
+        <tr><td>RAG summary across all workstreams</td><td>1</td></tr>
+        <tr><td>Risks and blockers, one page per workstream</td><td>Dependent on WBS</td></tr>
+        <tr><td>Task tracking per workstream</td><td>Dependent on WBS</td></tr>
+        <tr><td>Gantt / critical path</td><td>1</td></tr>
+        <tr><td><strong>Project board</strong></td><td>Executive summary + Gantt only: no task detail</td><td>2</td><td>Weekly</td></tr>
+        <tr><td><strong>Steering committee</strong></td><td>Half slide: key indicators. Half slide: decisions asked of the sponsor and FO head</td><td>1</td><td>Monthly</td></tr>
+      </table></div>
+      <p>The pack shrinks as you go up: the working groups run the work, the board steers it, the sponsor decides. <strong>Half status, half decisions</strong>: if you ask the sponsor for nothing, you did not need the meeting.</p>
+    </div>
+    <div class="box fr"><span class="tag">🇫🇷 Comment trouver la réponse</span>
+      <ol>
+        <li>Demande-toi <strong>ce que chaque instance fait</strong> : les working groups <em>exécutent</em> → ils ont besoin de tout le détail (blocages et suivi des tâches par workstream, donc le nombre de pages dépend du WBS).</li>
+        <li>Le project board <em>pilote</em> sans faire → il garde la <strong>synthèse + le Gantt</strong> et laisse tomber le détail des tâches → <strong>2 pages</strong>.</li>
+        <li>Le sponsor <em>décide</em> et n'a que 10 minutes → <strong>1 seule slide</strong> : une moitié pour les indicateurs, une moitié pour les <strong>décisions qu'on lui demande</strong>.</li>
+        <li>La règle à retenir : <strong>plus on monte, plus c'est court</strong> (et moins c'est fréquent : 2×/semaine → hebdo → mensuel). Une slide qui ne sert qu'à rassurer n'a pas sa place.</li>
+      </ol>
+    </div>
+  </div></details>
+</div>
+
+<div class="exo">
+  <div class="exo-head"><span class="n">EX 5</span><h3>Design the steering committee slide</h3><small>slide 18</small></div>
+  <div class="exo-body">
+    <p>You have one slide and ten minutes with the sponsor. Decide what goes on it, and when each item earns its place.</p>
+    <p class="exo-lbl">Questions to ask</p>
+    <ul class="exo-qs"><li>What does RAG mean here: against scope, time or cost?</li><li>Which few indicators actually tell the sponsor where we stand?</li><li>What belongs in items for management attention, and what does not?</li><li>When does an item move from your log to the sponsor's agenda?</li></ul>
+    <p class="exo-lbl">Your task</p>
+    <ol class="exo-task"><li>Define the RAG rule: what makes it amber, what makes it red.</li><li>Pick four or five key indicators, no more.</li><li>Write the items for management attention as decisions.</li><li>State when each item is raised: every time, or by trigger.</li></ol>
+    <p><em>If an item needs no decision, it does not belong on it.</em></p>
+  </div>
+  <details><summary>Show the answer <span class="hint">+ how to find it</span></summary><div>
+    <div class="box ex"><span class="tag">✓ Answer · what belongs on the steering slide (slide 19)</span>
+      <div class="tbl-wrap"><table>
+        <tr><th>Slide block</th><th>What goes on it</th><th>When it is shown</th></tr>
+        <tr><td rowspan="2"><strong>RAG status</strong></td><td>One colour each for scope, time and cost, plus the arrow since last time</td><td>Every meeting</td></tr>
+        <tr><td>The rule: <span class="pill flt">amber</span> = recoverable inside float or reserve. <span class="pill crit">red</span> = go-live or budget moves</td><td>Every meeting</td></tr>
+        <tr><td rowspan="3"><strong>Key indicators</strong></td><td>Go-live date vs baseline, and % of the critical path complete</td><td>Every meeting</td></tr>
+        <tr><td>Spend to date vs budget, SPI / CPI, contingency drawn to date</td><td>Every meeting</td></tr>
+        <tr><td>Milestones: done, due next period, slipped</td><td>Every meeting</td></tr>
+        <tr><td rowspan="2"><strong>Management attention</strong></td><td>Decisions asked of the sponsor and FO head: options, cost, deadline</td><td>Whenever one is open: put it at the top</td></tr>
+        <tr><td>Escalated risks only: zero-float addendum, memo verdict, capital treatment</td><td>By trigger, when P or impact moves</td></tr>
+      </table></div>
+      <p>Three blocks: where we stand, the few numbers that prove it, and what you need from the sponsor. Status is context; the decision is the point, and <strong>a red only means something if amber meant something first</strong>.</p>
+    </div>
+    <div class="box fr"><span class="tag">🇫🇷 Comment trouver la réponse</span>
+      <ol>
+        <li><strong>La règle RAG</strong> doit être objective : <strong>orange</strong> = on peut encore rattraper avec la marge (float) ou la réserve ; <strong>rouge</strong> = la date de go-live ou le budget bouge. Une couleur pour chacun des 3 axes : périmètre, délai, coût.</li>
+        <li><strong>4 ou 5 indicateurs max</strong>, repris des séances précédentes : date de go-live vs baseline et % du chemin critique (S3), dépenses vs budget, SPI/CPI et réserve consommée (S4), jalons.</li>
+        <li><strong>Management attention</strong> = des <strong>décisions</strong>, pas des informations : options, coût, date limite. Elles vont <strong>en haut</strong> de la slide.</li>
+        <li><strong>Quand ?</strong> Le statut et les indicateurs : à chaque réunion. Les risques : seulement <strong>par déclencheur</strong>, quand leur probabilité ou impact change, et seulement les risques <strong>escaladés</strong> du registre de la S5 (addendum sans marge, verdict du memo, traitement du capital).</li>
+      </ol>
+    </div>
+  </div></details>
+</div>
+
+<div class="exo">
+  <div class="exo-head"><span class="n">EX 6</span><h3>Handle an expectation conflict</h3><small>slide 21</small></div>
+  <div class="exo-body">
+    <p>The FO desk expects go-live in <strong>six weeks</strong>. The Session-4 Finance BA slip makes <strong>nine weeks</strong> realistic.</p>
+    <p class="exo-lbl">Questions to ask</p>
+    <ul class="exo-qs"><li>What does the desk currently believe, and what is the plan actually saying?</li><li>Which data (EV, critical path) proves the new date?</li><li>What options could you offer: phased go-live, scope trim, added resource?</li><li>Who must you align first before you tell the desk?</li></ul>
+    <p class="exo-lbl">Your task</p>
+    <ol class="exo-task"><li>State the gap in one sentence.</li><li>Pick the evidence you'll show.</li><li>Draft two options for the desk.</li><li>Decide how you confirm the outcome.</li></ol>
+    <p><em>Write the honest message and the two options you'd put on the table.</em></p>
+  </div>
+  <details><summary>Show the answer <span class="hint">+ how to find it</span></summary><div>
+    <div class="box ex"><span class="tag">✓ Answer · managing the expectation (slide 22)</span>
+      <div class="tbl-wrap"><table>
+        <tr><th>Move</th><th>What you actually do</th></tr>
+        <tr><td>1. Acknowledge</td><td>Name the gap: the desk heard six weeks; the plan supports nine.</td></tr>
+        <tr><td>2. Show the data</td><td>Walk the critical path and the EV slip: let the numbers carry it.</td></tr>
+        <tr><td>3. Offer options</td><td>Phased go-live for core flows, or trim non-critical scope.</td></tr>
+        <tr><td>4. Align up first</td><td>Get the sponsor behind the new date before briefing the desk.</td></tr>
+        <tr><td>5. Confirm in writing</td><td>Short note: new date, reason, option chosen, next update.</td></tr>
+      </table></div>
+      <p><strong>Honest and early beats optimistic and late.</strong> Re-baselining to nine weeks with the sponsor's backing is the same reserve-and-transparency move as Session 4: it keeps trust while the date moves. The date changed either way; managing it well is what keeps the desk on your side.</p>
+    </div>
+    <div class="box fr"><span class="tag">🇫🇷 Comment trouver la réponse</span>
+      <ol>
+        <li><strong>Nomme l'écart</strong> en une phrase, sans détour : « Vous avez entendu 6 semaines, le plan en permet 9. »</li>
+        <li><strong>Montre les preuves</strong> plutôt que ton avis : le <strong>chemin critique</strong> (S3) et le <strong>retard EV</strong> de la séance 4 (SV −2 000, dû à l'arrivée tardive du Finance BA). Les chiffres parlent à ta place.</li>
+        <li><strong>Apporte des options</strong>, pas seulement un problème : go-live en plusieurs phases (d'abord les flux essentiels) ou réduire le périmètre non critique.</li>
+        <li><strong>L'ordre compte</strong> (piège classique) : d'abord le <strong>sponsor</strong> (il a le pouvoir, case Manage closely), <em>ensuite</em> le desk. Sinon le desk peut aller voir le sponsor avant toi.</li>
+        <li><strong>Confirme par écrit</strong> : une note courte (nouvelle date, raison, option choisie, prochaine mise à jour). C'est la règle « confirm in writing » de la page.</li>
+      </ol>
+    </div>
+  </div></details>
 </div>
 
 </main>
