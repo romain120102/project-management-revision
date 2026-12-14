@@ -265,12 +265,33 @@
 </div>
 
 <h2 id="exercises">Exercises from the slides</h2>
-<p class="exo-intro">The four in-class exercises, in the order of the course. They build on each other: register → matrix → responses → contingency. Try each one, then open the answer.</p>
+<p class="exo-intro">The four in-class exercises, in the order of the course (slides 7, 10, 13 and 17; the model answers are on slides 8, 11, 14, 18–20). They build on each other on the same sponsored-clearing onboarding project: register → matrix → responses → contingency. Every statement below repeats the facts you need, so you can work without the slides. Try each one, then open the answer.</p>
 
 <div class="exo">
-  <div class="exo-head"><span class="n">EX 1</span><h3>Build the onboarding project's risk register</h3><small>slide 7</small></div>
+  <div class="exo-head"><span class="n">EX 1</span><h3>Build the onboarding project's risk register</h3><small>slides 7–8</small></div>
   <div class="exo-body">
-    <p>Using the project you have scheduled (S3) and costed (S4), list the risks that could knock it off course.</p>
+    <p>You are the PM of the <strong>sponsored-clearing onboarding</strong> of a buy-side client. You have scheduled it (Session 3) and costed it (Session 4). Now list the risks that could knock it off course.</p>
+    <div class="exo-given">
+      <p><strong>The plan (Session 3 Gantt, in weeks, go-live at W19):</strong></p>
+      <div class="tbl-wrap"><table>
+        <tr><th>Workstream</th><th>Task</th><th>Weeks</th><th>Float?</th></tr>
+        <tr><td rowspan="3">Legal + onboarding</td><td>Client eligibility approval</td><td>W0–W4</td><td>Critical path</td></tr>
+        <tr><td>Legal contract / clearing addendum (with the CCP and the client)</td><td>W4–W12 (8 wks)</td><td><strong>Critical path, zero float</strong></td></tr>
+        <tr><td>Client + account structure pack</td><td>W12–W14</td><td>Float</td></tr>
+        <tr><td rowspan="3">Execution + controls</td><td>Trade capture &amp; risk control (the trade is captured <em>through the CCP interface</em>, built by a vendor)</td><td>W0–W12</td><td>Some float</td></tr>
+        <tr><td>Post-trade monitoring &amp; escalation</td><td>W12–W16</td><td>Some float</td></tr>
+        <tr><td>Risk-limit breach test evidence</td><td>W16–W18</td><td>1 wk float</td></tr>
+        <tr><td rowspan="3">Clearing + capital</td><td>CCP clearing &amp; margin runbook</td><td>W12–W14</td><td>Critical path</td></tr>
+        <tr><td>Capital treatment sign-off (the treatment is new for sponsored clearing and may need regulatory approval)</td><td>W14–W17</td><td>Critical path</td></tr>
+        <tr><td>Compliance sign-off on capital</td><td>W17–W19</td><td>Critical path</td></tr>
+        <tr><td rowspan="3">Settlement, finance + reports</td><td>Settlement &amp; accounting recon pack</td><td>W0–W8</td><td>Float</td></tr>
+        <tr><td>Accounting treatment memo (written by Finance; it also tells whether the deal is economic)</td><td>W8–W10</td><td>Float: capital sign-off only needs it at W14</td></tr>
+        <tr><td>Buy-side client reporting pack</td><td>W10–W18</td><td>1 wk float</td></tr>
+      </table></div>
+      <p><strong>The Day-15 snapshot (Session 4):</strong> the Finance BA only arrived on Day 12 instead of Day 1, so the memo started late → SV = −2,000 (behind schedule). The specs took 11 days instead of 10 → CV = −600 (over budget). Finance sits outside the project team.</p>
+      <p><strong>Other facts:</strong> the client agreed the MVP scope but could ask for changes; the CCP interface is a pilot built by an external vendor.</p>
+      <p><strong>Risk categories (RBS):</strong> Technical · Resource · External · Governance. <strong>Format:</strong> cause → uncertain event → effect.</p>
+    </div>
     <p class="exo-lbl">Questions to ask</p>
     <ul class="exo-qs"><li>What could delay Trade capture or the Accounting memo?</li><li>Which people are single points of failure?</li><li>What depends on a third party?</li><li>What did the Day-15 snapshot already warn you about?</li></ul>
     <p class="exo-lbl">Your task</p>
@@ -278,7 +299,7 @@
     <p><em>Aim for coverage across all four categories, not six versions of the same risk.</em></p>
   </div>
   <details><summary>Show the answer <span class="hint">+ how to find it</span></summary><div>
-    <div class="box ex"><span class="tag">✓ Answer · the risk register</span>
+    <div class="box ex"><span class="tag">✓ Answer · the risk register (slide 8)</span>
       <div class="tbl-wrap"><table>
         <tr><th>#</th><th>Risk (cause → event → effect)</th><th>Category</th><th>Owner</th></tr>
         <tr><td>R1</td><td>Finance unavailable for the accounting memo → memo slips</td><td>Resource</td><td>PM</td></tr>
@@ -288,123 +309,218 @@
         <tr><td>R5</td><td>Client asks to change scope mid-flight → rework and re-planning</td><td>Governance</td><td>FO BA / PM</td></tr>
         <tr><td>R6</td><td>CCP interface not ready for go-live → pilot cannot launch</td><td>External</td><td>IT / PM</td></tr>
       </table></div>
-      <p>Two risks are <strong>existential</strong>, not operational: R2 (memo verdict) and R3 (addendum with zero float) decide whether go-live happens at all.</p>
+      <p>The six risks that could genuinely stop this project, each classified and owned. Two of them are <strong>existential</strong>, not operational: <strong>R2</strong> (the memo verdict) and <strong>R3</strong> (the addendum with zero float) decide whether go-live happens at all.</p>
     </div>
     <div class="box fr"><span class="tag">🇫🇷 Comment trouver la réponse</span>
       <ol>
-        <li>Reprends le <strong>Gantt</strong> (S3) et le <strong>budget / snapshot J15</strong> (S4) : chaque tâche importante est une source de risque.</li>
-        <li>Passe les <strong>4 catégories</strong> une par une (Technical, Resource, External, Governance) et trouve au moins un risque dans chacune.</li>
-        <li>Le snapshot J15 a déjà montré un problème : <strong>Finance en retard</strong> → R1. Qui est extérieur au projet ? Le juriste, le régulateur, le fournisseur de l'interface CCP → R3, R4, R6. Qui peut changer d'avis ? Le client → R5. Qu'est-ce qui peut tout arrêter ? Le verdict du memo → R2.</li>
-        <li>Écris chaque risque en <strong>cause → événement → effet</strong>, et donne-lui <strong>un propriétaire</strong> (celui qui est le mieux placé pour agir).</li>
+        <li><strong>Parcours le Gantt tâche par tâche</strong> et demande-toi pour chacune : « qu'est-ce qui pourrait la retarder ou l'empêcher ? ». Les tâches sensibles sont celles du chemin critique (contrat légal, capital) et celles qui dépendent de quelqu'un d'extérieur (Finance, fournisseur, régulateur, client).</li>
+        <li><strong>Utilise les 4 questions de la slide</strong> :
+          <ul>
+            <li>Qu'est-ce qui peut retarder le <em>memo</em> ? Finance n'est pas dans l'équipe et a déjà été en retard (arrivée au jour 12 au lieu du jour 1, SV −2 000) → <strong>R1</strong>. Et le memo peut dire que le deal n'est pas rentable → <strong>R2</strong>.</li>
+            <li>Qu'est-ce qui peut retarder le <em>trade capture</em> ? Le trade passe par l'interface CCP, construite par un fournisseur → <strong>R6</strong>. Le client peut changer le périmètre → <strong>R5</strong>.</li>
+            <li>Qui dépend d'un tiers ? Le contrat légal (avec la CCP et le client), sur le chemin critique sans marge → <strong>R3</strong>. Le traitement du capital, nouveau, qui peut partir chez le régulateur → <strong>R4</strong>.</li>
+          </ul></li>
+        <li><strong>Couvre les 4 catégories</strong> : Resource (R1), Governance (R2, R5), External (R3, R4, R6). La slide n'en donne aucun en Technical : c'est la réponse officielle, mais à l'examen tu peux en ajouter un (ex. bug de l'interface → Technical).</li>
+        <li><strong>Propriétaire</strong> = celui qui peut agir : le Sponsor pour la décision business (R2), le PM avec l'expert concerné pour les autres (Legal, Compliance, FO BA, IT).</li>
+        <li>⚠ Piège : écrire « risque juridique » tout court. Il faut la chaîne <strong>cause → événement → effet</strong>, sinon le risque n'est pas testable.</li>
+        <li><strong>À l'examen :</strong> 6 risques en format <em>cause → event → effect</em>, une <em>category</em> et un <em>owner</em> chacun, et dire que R2 et R3 sont <em>existential</em> (ils décident si le go-live a lieu).</li>
       </ol>
     </div>
   </div></details>
 </div>
 
 <div class="exo">
-  <div class="exo-head"><span class="n">EX 2</span><h3>Score the register and place it on the matrix</h3><small>slide 10</small></div>
+  <div class="exo-head"><span class="n">EX 2</span><h3>Score the register and place it on the matrix</h3><small>slides 10–11</small></div>
   <div class="exo-body">
-    <p>Take your six risks and position each one by probability and impact on a 3×3 grid.</p>
+    <p>Take the six risks of the onboarding project and position each one by probability and impact on a 3×3 grid.</p>
+    <div class="exo-given">
+      <p><strong>The register (EX 1) and where each risk hits the plan</strong> (go-live W19; critical path = eligibility → legal addendum → CCP runbook → capital sign-off → Compliance sign-off):</p>
+      <div class="tbl-wrap"><table>
+        <tr><th>#</th><th>Risk</th><th>Task it hits</th><th>Facts</th></tr>
+        <tr><td>R1</td><td>Finance unavailable → memo slips</td><td>Accounting memo W8–W10</td><td>Memo has float (capital sign-off needs it only at W14). Finance was already late once (arrived Day 12 instead of Day 1).</td></tr>
+        <tr><td>R2</td><td>Memo shows deal uneconomic → business case fails</td><td>Accounting memo</td><td>Not a delay: if it happens, no go-live at all.</td></tr>
+        <tr><td>R3</td><td>Legal addendum, zero float → several streams slip</td><td>Legal contract W4–W12</td><td>Critical path, zero float: pushes CCP runbook, post-trade monitoring, capital, Compliance and go-live. Probability rises with overall project uncertainty.</td></tr>
+        <tr><td>R4</td><td>Capital treatment triggers regulatory approval → go-live delayed</td><td>Capital sign-off W14–W17</td><td>Critical path.</td></tr>
+        <tr><td>R5</td><td>Client changes scope mid-flight → rework</td><td>Trade capture W0–W12</td><td>Disrupts one workstream (re-specification and re-test).</td></tr>
+        <tr><td>R6</td><td>CCP interface not ready → pilot cannot launch</td><td>Trade capture W0–W12</td><td>Pilot interface, unproven; trade capture stalls.</td></tr>
+      </table></div>
+      <p><strong>Scale:</strong> Probability Low ≈ 10–30% · Med ≈ 40–60% · High ≈ 70–90%. Impact Low = a few days or a small euro cost · Med = a whole workstream disrupted · High = go-live date or budget at risk. <strong>Exposure = probability × impact.</strong> Red zone = top-right corner of the grid.</p>
+    </div>
     <p class="exo-lbl">Questions to ask</p>
     <ul class="exo-qs"><li>How likely is each risk, on today's evidence?</li><li>How bad if it lands: days, euros, or the deadline?</li><li>Which risks sit in the red zone?</li><li>Which can you safely just watch?</li></ul>
     <p class="exo-lbl">Your task</p>
     <ol class="exo-task"><li>Rate probability and impact: Low / Med / High.</li><li>Plot each risk on the 3×3 grid.</li><li>Identify your red-zone risks.</li><li>Rank your top three exposures.</li></ol>
   </div>
   <details><summary>Show the answer <span class="hint">+ how to find it</span></summary><div>
-    <div class="box ex"><span class="tag">✓ Answer</span>
+    <div class="box ex"><span class="tag">✓ Answer · the probability / impact matrix (slide 11)</span>
       <div class="tbl-wrap"><table>
-        <tr><th>Risk</th><th>Probability</th><th>Impact</th><th>Zone</th></tr>
-        <tr><td>R3 Legal addendum, zero float</td><td>Med</td><td>High</td><td><span class="pill crit">red</span></td></tr>
-        <tr><td>R5 Client scope change</td><td>High</td><td>Med</td><td><span class="pill crit">red</span></td></tr>
-        <tr><td>R2 Memo kills business case</td><td>Low</td><td>High</td><td><span class="pill flt">amber</span></td></tr>
-        <tr><td>R6 CCP interface</td><td>Med</td><td>Med</td><td><span class="pill flt">amber</span></td></tr>
-        <tr><td>R1 Finance unavailable</td><td>High</td><td>Low</td><td><span class="pill flt">amber</span></td></tr>
-        <tr><td>R4 Capital approval</td><td>Low</td><td>Med</td><td><span class="pill ok">green</span></td></tr>
+        <tr><th>Impact ↓ / Probability →</th><th>Low</th><th>Med</th><th>High</th></tr>
+        <tr><td><strong>High</strong></td><td><span class="pill flt">R2</span> memo kills business case</td><td><span class="pill crit">R3</span> legal addendum, zero float</td><td>(empty, red)</td></tr>
+        <tr><td><strong>Med</strong></td><td><span class="pill ok">R4</span> capital approval</td><td><span class="pill flt">R6</span> CCP interface</td><td><span class="pill crit">R5</span> client scope change</td></tr>
+        <tr><td><strong>Low</strong></td><td>(empty, green)</td><td>(empty, green)</td><td><span class="pill flt">R1</span> Finance unavailable</td></tr>
       </table></div>
-      <p><strong>Top exposure: R3</strong>, it moves many tasks and the go-live date. R1 is likely but low impact: the memo has float. (Matrix above, in "Assessing".)</p>
+      <p><strong>Red zone:</strong> R3 and R5. <strong>Amber:</strong> R2, R6, R1. <strong>Green (just watch):</strong> R4.</p>
+      <p><strong>Top exposure: R3, the legal addendum</strong>: it moves many tasks and the go-live date, and its probability runs medium to high with overall project uncertainty. <strong>R1 is likely but low impact: the memo has float.</strong> Top three (scoring Low = 1, Med = 2, High = 3, not on the slide): R3 (2 × 3 = 6), R5 (3 × 2 = 6), then R6 (2 × 2 = 4).</p>
+      <p><em>Impact is about how much the plan moves, not how loud the risk feels: float absorbs a slip; zero float does not.</em> See where each risk lands on the plan: <a href="#fig-risk-gantt">the risk Gantt</a>.</p>
     </div>
     <div class="box fr"><span class="tag">🇫🇷 Comment trouver la réponse</span>
       <ol>
-        <li><strong>Probabilité</strong> : sur des faits, pas sur l'optimisme. Ex. Finance a <em>déjà</em> été en retard au snapshot J15 → probabilité High pour R1. Le régulateur est rarement saisi pour ce cas → Low pour R4.</li>
-        <li><strong>Impact</strong> : regarde <strong>où le risque tombe sur le Gantt</strong>. Sur le chemin critique (R3) → High (le go-live bouge). Sur une tâche avec marge (memo, R1) → Low.</li>
-        <li>Place chaque risque dans la grille (impact en vertical, probabilité en horizontal). Le coin <strong>haut-droite = rouge</strong> = priorité.</li>
-        <li>Classe : P × impact le plus élevé d'abord.</li>
+        <li><strong>L'impact se lit sur le Gantt</strong>, pas au feeling. Pour chaque risque : la tâche touchée est-elle sur le chemin critique ?
+          <ul>
+            <li>R3 (contrat légal, 0 marge) → tout ce qui suit glisse, le go-live recule → <strong>High</strong>.</li>
+            <li>R2 → pas de go-live du tout → <strong>High</strong> (même si c'est peu probable).</li>
+            <li>R5, R6 → un workstream entier (trade capture) est perturbé → <strong>Med</strong>. R4 est sur le chemin critique mais la slide le met en Med (retard de ~1,5 semaine, pas un blocage).</li>
+            <li>R1 → le memo finit en W10, le capital n'en a besoin qu'en W14 : 4 semaines de marge absorbent le retard → <strong>Low</strong>.</li>
+          </ul></li>
+        <li><strong>La probabilité se lit sur les faits</strong> : Finance a déjà été en retard (jour 12) → R1 <strong>High</strong>. Le contrat légal dépend de tiers et de l'incertitude du projet → R3 Med. R5 est mis en High par la slide 11, sans justification écrite (un client qui découvre le produit en cours de route demande souvent des changements). Le memo « tueur » et l'approbation du régulateur sont jugés peu probables → R2, R4 Low.</li>
+        <li><strong>Place dans la grille</strong> : impact en vertical, probabilité en horizontal. Le coin <strong>haut-droite</strong> est rouge.</li>
+        <li><strong>Classe</strong> avec un score simple (Low 1, Med 2, High 3, P × I) : R3 = 6, R5 = 6, R6 = 4, R2 = 3, R1 = 3, R4 = 2. La slide insiste sur R3 comme n°1, car il bouge la date de go-live.</li>
+        <li>⚠ Piège : mettre R1 en rouge parce qu'il est « très probable ». Probable × faible impact = orange seulement : <strong>la marge absorbe le retard</strong>.</li>
+        <li>⚠ Incohérence des slides : les P chiffrées de la slide 19 (EX 4) ne collent pas toujours avec cette grille (R5 « High » ici mais 25 % plus tard, R4 « Low » mais 40 %, R6 « Med » mais 30 %). Pour la grille, garde cette réponse ; pour l'EMV, garde les chiffres de l'EX 4.</li>
+        <li><strong>À l'examen :</strong> dire <em>R3 is the top exposure: on the critical path with zero float, it moves the go-live date</em> ; <em>R1 is likely but low impact because the memo has float</em> ; <em>impact = how much the plan moves</em>.</li>
       </ol>
     </div>
   </div></details>
 </div>
 
 <div class="exo">
-  <div class="exo-head"><span class="n">EX 3</span><h3>Choose a response for each top risk</h3><small>slide 13</small></div>
+  <div class="exo-head"><span class="n">EX 3</span><h3>Choose a response for each top risk</h3><small>slides 13–14</small></div>
   <div class="exo-body">
-    <p>For your red- and amber-zone risks, pick avoid, transfer, mitigate or accept, and say who acts.</p>
+    <p>For the red- and amber-zone risks (and the rest of the register), pick avoid, transfer, mitigate or accept, and say who acts.</p>
+    <div class="exo-given">
+      <p><strong>The scored register (EX 1 + EX 2):</strong></p>
+      <div class="tbl-wrap"><table>
+        <tr><th>#</th><th>Risk</th><th>P / Impact</th><th>Zone</th><th>Useful facts</th></tr>
+        <tr><td>R1</td><td>Finance unavailable for memo</td><td>High / Low</td><td>amber</td><td>Finance sits outside the team; the memo competes with month-end close. Memo has float.</td></tr>
+        <tr><td>R2</td><td>Memo shows deal uneconomic</td><td>Low / High</td><td>amber</td><td>Existential: no go-live at all if it happens. Owner: Sponsor.</td></tr>
+        <tr><td>R3</td><td>Legal addendum, zero float</td><td>Med / High</td><td>red</td><td>Critical path W4–W12; drafting has not started.</td></tr>
+        <tr><td>R4</td><td>Capital treatment approval</td><td>Low / Med</td><td>green</td><td>Novel treatment; sits in the regulator's queue, outside our control.</td></tr>
+        <tr><td>R5</td><td>Client-driven scope change</td><td>High / Med</td><td>red</td><td>MVP scope agreed with the client.</td></tr>
+        <tr><td>R6</td><td>CCP interface not ready</td><td>Med / Med</td><td>amber</td><td>Built by an external vendor with committed dates.</td></tr>
+      </table></div>
+      <p><strong>The four responses to a threat:</strong> Avoid (change the plan so it cannot occur) · Transfer (give it to a third party: SLA, penalty, insurance) · Mitigate (reduce probability or impact) · Accept (take it on, with a contingency plan / reserve).</p>
+    </div>
     <p class="exo-lbl">Questions to ask</p>
     <ul class="exo-qs"><li>Can the plan change to remove it (avoid)?</li><li>Can someone else carry it (transfer)?</li><li>Can you shrink it (mitigate)?</li><li>Is it small enough to accept?</li></ul>
     <p class="exo-lbl">Your task</p>
     <ol class="exo-task"><li>Pick a response for each top risk.</li><li>Name the action and its owner.</li><li>State the residual risk left over.</li><li>Flag which ones need a reserve.</li></ol>
+    <p><em>Every response has a cost: spend it where the exposure, not the anxiety, is highest.</em></p>
   </div>
   <details><summary>Show the answer <span class="hint">+ how to find it</span></summary><div>
-    <div class="box ex"><span class="tag">✓ Answer · the response plan</span>
+    <div class="box ex"><span class="tag">✓ Answer · the risk response plan (slide 14)</span>
       <div class="tbl-wrap"><table>
-        <tr><th>Risk</th><th>Response</th><th>Action &amp; owner</th></tr>
-        <tr><td>R1 Finance unavailable for memo</td><td><strong>Mitigate</strong></td><td>Book &amp; confirm Finance's calendar early (PM)</td></tr>
-        <tr><td>R6 CCP interface not ready</td><td><strong>Transfer</strong></td><td>SLA + penalty on vendor date (IT / PM)</td></tr>
-        <tr><td>R3 Legal addendum zero float</td><td><strong>Mitigate</strong></td><td>Start drafting now; escalate weekly (Legal / PM)</td></tr>
-        <tr><td>R4 Capital treatment approval</td><td><strong>Accept</strong></td><td>Pre-clear treatment with Compliance and Risk</td></tr>
-        <tr><td>R5 Client-driven scope change</td><td><strong>Avoid</strong></td><td>Freeze the MVP scope; change control with the client (FO BA)</td></tr>
-        <tr><td>R2 Memo shows deal uneconomic</td><td><strong>Avoid</strong></td><td>Run the memo early as a go / no-go gate (Sponsor)</td></tr>
+        <tr><th>Risk</th><th>Response</th><th>Action &amp; owner</th><th>Reserve? (slide 20)</th></tr>
+        <tr><td>R1 Finance unavailable for memo</td><td><strong>Mitigate</strong></td><td>Book &amp; confirm Finance's calendar early (PM)</td><td>In the contingency, at 0 (float)</td></tr>
+        <tr><td>R6 CCP interface not ready</td><td><strong>Transfer</strong></td><td>SLA + penalty on vendor date (IT / PM)</td><td>Yes (residual delay)</td></tr>
+        <tr><td>R3 Legal addendum has zero float</td><td><strong>Mitigate</strong></td><td>Start drafting now; escalate weekly (Legal / PM)</td><td>No: escalation</td></tr>
+        <tr><td>R4 Capital treatment approval</td><td><strong>Accept</strong></td><td>Pre-clear treatment with Compliance and Risk</td><td>Yes</td></tr>
+        <tr><td>R5 Client-driven scope change</td><td><strong>Avoid</strong></td><td>Freeze the MVP scope; change control with the client (FO BA)</td><td>Yes (residual change request)</td></tr>
+        <tr><td>R2 Memo shows deal uneconomic</td><td><strong>Avoid</strong></td><td>Run the memo early as a go / no-go gate (Sponsor)</td><td>No: go / no-go gate</td></tr>
       </table></div>
-      <p>The two existential risks (R2, R3) are handled by <strong>gating and escalation</strong>, not by a reserve. After acting, some residual risk always remains.</p>
+      <p>Each response is sized to the exposure. Note the mix, and that <strong>the two existential risks (R2, R3) are handled by gating and escalation, not by a reserve</strong>. No single response fits all, and after acting <strong>some residual risk always remains</strong>: e.g. the vendor may still be late despite the penalty (a penalty pays money, it does not give back time); a formal change request can still come through change control; Finance can still slip, but inside the float. (Residual examples deduced; the slide states only the principle.)</p>
     </div>
     <div class="box fr"><span class="tag">🇫🇷 Comment trouver la réponse</span>
       <ol>
-        <li>Pose les 4 questions <strong>dans l'ordre</strong> pour chaque risque : peut-on le <strong>supprimer</strong> (avoid) ? le <strong>faire porter</strong> par un tiers (transfer) ? le <strong>réduire</strong> (mitigate) ? sinon on l'<strong>accepte</strong> avec une réserve.</li>
-        <li>Un tiers est en cause (le fournisseur de l'interface) → <strong>transfer</strong> par contrat (SLA + pénalités) : R6.</li>
-        <li>On peut agir sur la cause (réserver Finance tôt, rédiger le contrat tout de suite) → <strong>mitigate</strong> : R1, R3.</li>
-        <li>On peut changer le plan pour que ça n'arrive plus (geler le périmètre, faire le memo en premier comme porte go / no-go) → <strong>avoid</strong> : R5, R2.</li>
-        <li>Ça dépend du régulateur, on ne contrôle pas → <strong>accept</strong> (et préparer le terrain) : R4.</li>
+        <li>Pour chaque risque, pose les 4 questions <strong>dans l'ordre</strong> : peut-on le <strong>supprimer</strong> ? le faire <strong>porter par un tiers</strong> ? le <strong>réduire</strong> ? sinon on l'<strong>accepte</strong>.</li>
+        <li><strong>R6</strong> : la cause est chez un <strong>fournisseur</strong> qui a promis des dates → on lui fait porter le risque par contrat (SLA + pénalité de retard) → <strong>Transfer</strong>.</li>
+        <li><strong>R1</strong> et <strong>R3</strong> : on peut agir sur la cause (réserver Finance tôt ; rédiger le contrat dès maintenant et escalader chaque semaine) → on baisse la probabilité → <strong>Mitigate</strong>.</li>
+        <li><strong>R5</strong> : on change le plan pour que ça ne puisse plus arriver « en douce » (on gèle le périmètre MVP, tout changement passe par la change control) → <strong>Avoid</strong>. <strong>R2</strong> : on fait le memo <strong>en premier</strong> comme porte go / no-go : si le deal n'est pas rentable, on arrête avant d'avoir tout dépensé → <strong>Avoid</strong>.</li>
+        <li><strong>R4</strong> : ça dépend du régulateur, on ne contrôle rien → <strong>Accept</strong>, en préparant le terrain avec Compliance et Risk, et avec de l'argent de côté.</li>
+        <li><strong>Réserve ?</strong> Les risques qui restent à notre charge (R1, R4, R5, R6) vont dans la contingency (EX 4). R2 et R3 : décision ou escalade, pas d'argent.</li>
+        <li>⚠ Piège : choisir « Accept » pour R3 parce qu'on « ne contrôle pas le juriste ». Il est sur le chemin critique avec 0 marge : on agit tout de suite (mitigate + escalade).</li>
+        <li><strong>À l'examen :</strong> pour chaque risque <em>response + action + owner</em>, citer le <em>residual risk</em>, et dire que les risques <em>existential</em> sont gérés par <em>gating and escalation</em>, pas par une réserve.</li>
       </ol>
     </div>
   </div></details>
 </div>
 
-<div class="exo">
-  <div class="exo-head"><span class="n">EX 4</span><h3>Size the contingency for our project</h3><small>slide 17</small></div>
+<div class="exo calc">
+  <div class="exo-head"><span class="n">EX 4</span><h3>Size the contingency for our project</h3><span class="calc-badge">🧮 CALCULATIONS</span><small>slides 17–20</small></div>
   <div class="exo-body">
-    <p>Use your scored register to build a contingency figure from the bottom up, risk by risk.</p>
+    <p>Use the scored register to build a contingency figure from the bottom up, risk by risk.</p>
+    <div class="exo-given">
+      <p><strong>Responses chosen (EX 3):</strong> R2 (memo verdict) → go / no-go gate; R3 (legal addendum) → mitigate + weekly escalation. The four other risks stay on our books (their residual part is accepted).</p>
+      <div class="tbl-wrap"><table>
+        <tr><th>Accepted risk</th><th class="num">P</th><th class="num">Impact (€)</th><th>Evidence for P · where it hits the plan</th></tr>
+        <tr><td>R1 Finance memo slip</td><td class="num">60%</td><td class="num">?</td><td>Finance sits outside the team; the memo competes with month-end close. The memo (W8–W10) has float: capital sign-off only needs it at W14. A slip costs no extra BA time.</td></tr>
+        <tr><td>R6 CCP interface late</td><td class="num">30%</td><td class="num">4,000</td><td>Vendor has committed dates and a track record, but the pilot interface is unproven. The trade is captured through the interface: it stalls trade capture, testing and go-live, ~2 weeks across IT, FO BA and PM.</td></tr>
+        <tr><td>R4 Capital approval delay</td><td class="num">40%</td><td class="num">3,500</td><td>Treatment is novel for sponsored clearing and sits in the regulator's queue. On the critical path (W14–W17): ~1.5 weeks of Risk and PM time plus re-sequencing the streams behind it.</td></tr>
+        <tr><td>R5 Client scope change</td><td class="num">25%</td><td class="num">2,400</td><td>MVP scope agreed in writing, under change control. Contained to one stream: ~2 weeks of FO BA re-specification and re-test.</td></tr>
+      </table></div>
+      <p><strong>Day-rates:</strong> Finance BA 600 · FO BA 600 · IT 700 · PM 700 · Risk 800 → one role tied up for a week ≈ 3,000, and every extra stream dragged in adds another.</p>
+      <p><strong>Budget (Session 4):</strong> cost baseline 320k; total authorised budget 350k (the 30k on top is the sponsor's management reserve).</p>
+    </div>
     <p class="exo-lbl">Questions to ask</p>
     <ul class="exo-qs"><li>Which risks did you choose to accept?</li><li>What is each one's probability and euro impact?</li><li>What is the EMV of each accepted risk?</li><li>How much of that do you hold as contingency?</li></ul>
-    <div class="exo-given"><strong>Day-rates:</strong> Finance BA 600 · FO BA 600 · IT 700 · PM 700 · Risk 800 → one role tied up for a week ≈ 3,000.</div>
     <p class="exo-lbl">Your task</p>
-    <ol class="exo-task"><li>List your accepted risks.</li><li>Compute the EMV of each.</li><li>Sum them to a contingency figure.</li><li>Set the management-reserve % on top.</li></ol>
+    <ol class="exo-task"><li>List your accepted risks.</li><li>Compute the EMV of each (EMV = P × impact). Decide R1's impact yourself.</li><li>Sum them to a contingency figure.</li><li>Set the management-reserve % on top.</li></ol>
+    <p><em>Show your working: a contingency you can explain survives the budget challenge.</em></p>
   </div>
   <details><summary>Show the answer <span class="hint">+ how to find it</span></summary><div>
-    <div class="box ex"><span class="tag">✓ Answer</span>
-      <table>
-        <tr><th>Accepted risk</th><th class="num">P</th><th class="num">Impact</th><th class="num">EMV</th></tr>
-        <tr><td>Finance memo slip (R1)</td><td class="num">60%</td><td class="num">0</td><td class="num">0</td></tr>
-        <tr><td>CCP interface late (R6)</td><td class="num">30%</td><td class="num">4,000</td><td class="num">1,200</td></tr>
-        <tr><td>Capital approval delay (R4)</td><td class="num">40%</td><td class="num">3,500</td><td class="num">1,400</td></tr>
-        <tr><td>Client scope change (R5)</td><td class="num">25%</td><td class="num">2,400</td><td class="num">600</td></tr>
-        <tr class="total"><td colspan="3">Contingency = Σ EMV</td><td class="num">3,200</td></tr>
-      </table>
-      <p>Baseline + 3,200 contingency = what the PM manages. Add the sponsor's <strong>management reserve (~10%)</strong> for the full authorised budget (the 320k → 350k step of Session 4). R2 and R3 are handled by a gate / escalation, not by a buffer.</p>
+    <div class="box ex"><span class="tag">✓ Answer · the contingency calculation (slides 19–20)</span>
+      <div class="tbl-wrap"><table>
+        <tr><th>Accepted risk</th><th class="num">P</th><th class="num">Impact</th><th class="num">EMV = P × Impact</th></tr>
+        <tr><td>Finance memo slip (R1)</td><td class="num">60%</td><td class="num">€0</td><td class="num">€0</td></tr>
+        <tr><td>CCP interface late (R6)</td><td class="num">30%</td><td class="num">€4,000</td><td class="num">€1,200</td></tr>
+        <tr><td>Capital approval delay (R4)</td><td class="num">40%</td><td class="num">€3,500</td><td class="num">€1,400</td></tr>
+        <tr><td>Client scope change (R5)</td><td class="num">25%</td><td class="num">€2,400</td><td class="num">€600</td></tr>
+        <tr class="total"><td colspan="3">Contingency ≈ Σ EMV</td><td class="num">€3,200</td></tr>
+      </table></div>
+      <p><strong>Baseline + €3,200 contingency</strong> is what the PM manages. Add the sponsor's <strong>management reserve (≈ 10%)</strong> for the full authorised budget: exactly the 320k → 350k step from Session 4.</p>
+      <p>A risk with float carries €0: it is <strong>managed, not funded</strong>. The memo verdict (R2) and the legal addendum (R3) are handled by gates, not by a buffer: <em>a go / no-go gate, not a buffer, is what protects you from the existential ones.</em> See where each risk lands: <a href="#fig-risk-gantt">the risk Gantt</a>.</p>
     </div>
     <div class="box fr"><span class="tag">🇫🇷 Comment trouver la réponse</span>
       <ol>
-        <li>Garde seulement les risques qui <strong>restent à ta charge</strong> (acceptés / résiduels). R2 et R3 sortent : on les gère par une décision, pas par de l'argent.</li>
-        <li>Pour chacun, trouve <strong>où il tombe sur le Gantt</strong> (<a href="#fig-risk-gantt">voir le Gantt des risques</a>) → combien de semaines perdues, et qui est bloqué.</li>
-        <li><strong>Impact (€) = jours perdus × taux journaliers</strong> des personnes bloquées. S'il y a de la marge et pas d'effort en plus → <strong>0</strong> (R1).</li>
-        <li><strong>EMV = P × impact</strong>, risque par risque. Ex. R6 : 30 % × 4 000 = 1 200.</li>
-        <li><strong>Additionne</strong> : 0 + 1 200 + 1 400 + 600 = <strong>3 200</strong> = contingency (gérée par le PM, dans la baseline). Puis la management reserve (~10 %) par-dessus, gérée par le sponsor.</li>
+        <li><strong>Liste les risques acceptés</strong> = ceux dont il reste une part à notre charge après la réponse : R1, R6, R4, R5. On <strong>exclut R2 et R3</strong> : on les gère par une décision (gate go / no-go) ou une action immédiate (escalade), pas par de l'argent.</li>
+        <li><strong>Impact de R1</strong> : le memo finit en W10, le capital n'en a besoin qu'en W14 → 4 semaines de marge. Un retard de Finance ne bloque personne et ne coûte pas de jours de BA en plus → <strong>impact = 0 €</strong>, donc EMV = 0,6 × 0 = <strong>0</strong>, même si le risque est très probable.</li>
+        <li><strong>EMV ligne par ligne</strong> (P × impact) :
+          <ul>
+            <li>R6 : 0,30 × 4 000 = <strong>1 200</strong></li>
+            <li>R4 : 0,40 × 3 500 = <strong>1 400</strong></li>
+            <li>R5 : 0,25 × 2 400 = <strong>600</strong></li>
+          </ul></li>
+        <li><strong>Somme</strong> : 0 + 1 200 + 1 400 + 600 = <strong>3 200 €</strong> = contingency reserve, <strong>dans</strong> la baseline, gérée par le <strong>PM</strong>.</li>
+        <li><strong>Management reserve</strong> : ≈ 10 % <strong>au-dessus</strong> de la baseline, libérée par le <strong>sponsor</strong> (320k → 350k : 30k, soit ≈ 9,4 %, arrondi à « ~10 % »).</li>
+        <li>⚠ Piège 1 : mettre R2 et R3 dans la somme. Ce sont des risques existentiels : pas de réserve.</li>
+        <li>⚠ Piège 2 : donner à R1 un impact non nul parce qu'il est « probable ». Probabilité et impact sont deux choses : avec de la marge, l'impact € est 0.</li>
+        <li>⚠ Incohérence des slides : les impacts (4 000, 3 500, 2 400) <strong>ne se recalculent pas</strong> avec les taux journaliers (ex. 2 semaines de FO BA = 10 j × 600 = 6 000, pas 2 400). Ce sont des chiffres « donnés » par le modèle de réponse : retiens-les tels quels. Si l'examen te demande de calculer un impact, applique la méthode : <em>jours perdus × taux journaliers des personnes bloquées</em>. Autre détail : le plan de réponse (EX 3) dit « Mitigate » pour R1, « Transfer » pour R6, « Avoid » pour R5, mais la slide 20 les appelle tous « accepted risks » : il s'agit de la part <strong>résiduelle</strong> qu'on garde.</li>
+        <li><strong>À l'examen :</strong> écrire <em>EMV = P × Impact</em>, le tableau, <em>Contingency = Σ EMV = €3,200</em>, <em>inside the baseline, controlled by the PM</em> ; <em>management reserve ≈ 10%, released by the sponsor</em> ; <em>R1 = €0 because float absorbs the slip</em> ; <em>R2/R3 handled by gates</em>.</li>
       </ol>
     </div>
   </div></details>
 </div>
+
+<h2 id="qcm">QCM: 20 questions</h2>
+<p class="qcm-intro">One right answer per question. Click an option: the answer and its explanation appear. Options are shuffled each time.</p>
+<section class="qcm">
+<script type="application/json" class="qcm-data">[
+ {"q":"In the class risk register, which two risks are called <strong>existential</strong> (they decide whether go-live happens at all)?","o":["R1 Finance unavailable and R6 CCP interface not ready","R2 memo verdict and R3 legal addendum with zero float","R4 capital treatment and R5 client-driven scope change","R3 legal addendum and R6 CCP interface from the vendor"],"a":1,"e":"La slide 8 le dit : le verdict du memo (R2) et l'addendum légal sans marge (R3) décident si le go-live a lieu. R6 est sérieux mais opérationnel : il retarde, il ne tue pas le projet."},
+ {"q":"R1 (Finance unavailable for the memo) has P = 60%. Why is its EMV €0?","o":["Because Finance sits outside the project team and its budget","Because the risk was transferred to Finance by a signed contract","Because the memo has float, so a slip costs no extra BA time","Because 60% is below the threshold counted in the contingency"],"a":2,"e":"Le memo finit en W10 et le capital n'en a besoin qu'en W14 : la marge absorbe le retard, donc impact = 0 € et EMV = 0,6 × 0 = 0. Le risque est réel et probable, mais il est géré, pas financé."},
+ {"q":"Why is the CCP interface risk (R6) classified as an <strong>External</strong> risk in the class register?","o":["Because its cause sits with a third-party vendor, not the team","Because the regulator must approve the interface before go-live","Because it was transferred, so it left the project's own register","Because it only affects clients outside the bank's trading desk"],"a":0,"e":"R6 est External car sa cause est chez un fournisseur tiers (l'interface CCP promise par le vendor) : c'est pour cela que la réponse choisie est un Transfer (SLA + pénalité). Un risque transféré reste dans le registre, il change seulement de porteur financier."},
+ {"q":"In the class model answer, what feeds the <strong>contingency reserve</strong>?","o":["All six risks of the register, each counted at its full impact","Only the two existential risks, R2 and R3, at their full impact","Only the red-zone risks, plus a 10% margin set by the sponsor","The risks with a euro impact (R1, R4, R5, R6), each at its EMV"],"a":3,"e":"La contingency additionne l'EMV des risques chiffrables (R1, R4, R5, R6), pas leur impact brut. Les risques existentiels R2 et R3 ne se règlent pas avec de l'argent mais par des actions (go / no-go, mitigation) ; une marge d'environ 10 % libérée par le sponsor, c'est la management reserve."},
+ {"q":"Which response did the class choose for the CCP interface risk (R6)?","o":["Avoid: drop the CCP interface from the pilot","Transfer: SLA + penalty on the vendor's date","Accept: hold a reserve and wait for the vendor","Mitigate: start drafting the addendum now"],"a":1,"e":"La cause est chez un fournisseur tiers qui a promis des dates : on lui fait porter le risque par contrat (SLA + pénalité) = Transfer. « Start drafting now » est la réponse au risque juridique R3."},
+ {"q":"Which response did the class choose for the client-driven scope change (R5)?","o":["Avoid: freeze the MVP scope under client change control","Accept: rework will be paid from the management reserve","Transfer: make the client pay for any rework by contract","Mitigate: book the FO BA early to absorb client changes"],"a":0,"e":"On change le plan pour que le changement de périmètre ne puisse plus arriver hors processus : gel du MVP + change control = Avoid (owner : FO BA). Mitigate s'applique à R1 et R3."},
+ {"q":"Which risk is the only one the class plan simply <strong>accepts</strong> (while preparing the ground)?","o":["R3 legal addendum with zero float","R6 CCP interface not ready","R4 capital treatment approval","R2 memo shows the deal is uneconomic"],"a":2,"e":"R4 dépend du régulateur, hors de notre contrôle : on l'accepte en pré-validant le traitement avec Compliance et Risk. R3 est sur le chemin critique : on agit (mitigate), on ne se contente pas d'accepter."},
+ {"q":"On the class probability / impact matrix, which risk is the <strong>top exposure</strong>?","o":["R1, because it is the most likely risk in the register","R2, because it would kill the business case outright","R6, because the vendor interface is unproven and external","R3, because it moves many tasks and the go-live date"],"a":3,"e":"R3 (Med P × High impact) est sur le chemin critique sans marge : il pousse tout ce qui suit et la date de go-live. R1 est le plus probable mais son impact est faible (le memo a de la marge)."},
+ {"q":"Where does R1 (Finance unavailable) sit on the class matrix?","o":["High probability, low impact (amber)","High probability, high impact (red)","Low probability, high impact (amber)","Medium probability, medium impact (amber)"],"a":0,"e":"Finance a déjà été en retard (arrivée au jour 12) → probabilité High ; mais le memo a de la marge → impact Low. Piège : « très probable » ne veut pas dire « rouge »."},
+ {"q":"Why does a delay on R4 (capital treatment sign-off, W14–W17) move the go-live date?","o":["Because the regulator sets the go-live date","Because the capital task is the longest task of the plan","Because it sits on the critical path, with zero float","Because Finance must rewrite the memo"],"a":2,"e":"Capital sign-off est sur le chemin critique (runbook CCP → capital → Compliance → go-live W19) : 0 marge, donc chaque semaine de retard décale le go-live. La tâche la plus longue est le trade capture (12 semaines), pas le capital."},
+ {"q":"How does the class plan protect the project against R2 (memo shows the deal is uneconomic)?","o":["By holding €2,000 of contingency for it in the baseline","By running the memo early as a go / no-go gate (Sponsor)","By transferring it to Finance with a penalty clause (PM)","By asking the regulator to pre-clear the deal (Compliance)"],"a":1,"e":"R2 est existentiel : de l'argent ne sert à rien si le deal n'est pas rentable. On fait le memo tôt pour décider go / no-go avant d'avoir tout dépensé (Avoid, owner : Sponsor)."},
+ {"q":"Why do R5 (client scope change) and R6 (CCP interface) both land on the same task?","o":["Because both are owned by the FO BA in the register","Because both are External risks with a vendor cause","Because they both hit the legal addendum with zero float","Because the trade is captured through the CCP interface"],"a":3,"e":"Slide 18 : R5 et R6 tombent sur « Trade capture &amp; risk control » (W0–W12), puisque le trade est saisi via l'interface CCP. R5 est Governance (owner FO BA / PM), R6 est External (IT / PM)."},
+ {"q":"What does the <strong>EMV</strong> of a risk represent when you size the contingency?","o":["Its probability-weighted cost: the loss you expect on average","Its full impact in euros if the risk event actually happens","The cost of the response action chosen to mitigate the risk","The worst-case loss, used to size the management reserve"],"a":0,"e":"L'EMV pondère l'impact par la probabilité : c'est la perte moyenne attendue, ce qui donne une réserve réaliste puisque tous les risques ne se produiront pas. L'impact brut est le pire cas si le risque arrive ; la management reserve couvre les unknown-unknowns, pas les risques identifiés."},
+ {"q":"In the class case, how do you go from the cost baseline to the total authorised budget?","o":["Add the contingency on top of it: that sum is the total budget","Add a management reserve above it, released by the sponsor","Take the contingency out of it: the rest is managed by the PM","Add a management reserve above it, which the PM controls alone"],"a":1,"e":"La contingency (3 200 €) est dans la baseline et gérée par le PM ; la management reserve (~10 %, 320k → 350k) est au-dessus, libérée par le sponsor. Piège : la management reserve n'est jamais au PM."},
+ {"q":"Why does the class answer say a slip is expensive even when the late task itself is small?","o":["Because the vendor charges a late penalty for every slipped week","Because the regulator fines the bank for each week of delay","Because every stream it drags along keeps paid people waiting","Because the management reserve is used before the contingency"],"a":2,"e":"Une semaine de retard immobilise des gens payés à la journée, et chaque stream entraîné par le retard ajoute le coût d'un rôle bloqué. Pénalités fournisseur et amendes ne sont pas la logique du cours ; et c'est la contingency qui est consommée en premier, pas la management reserve."},
+ {"q":"The vendor has just told you the CCP interface <strong>will be</strong> 3 weeks late. Is this a risk or an issue?","o":["A risk, because it has a probability","A risk, because it is in the register","An issue only if it was not in the register","An issue, because it has already happened"],"a":3,"e":"Un risque est incertain et futur ; dès que l'événement est arrivé (le retard est annoncé), c'est un issue à traiter tout de suite. Le fait d'être dans le registre ne change rien."},
+ {"q":"What is the <strong>contingency reserve</strong> for, and who controls it?","o":["Unknown-unknowns (unforeseen events), released by the sponsor","Known-unknowns (identified, accepted risks), controlled by the PM","Known-unknowns (identified risks), released by the steering committee","Unknown-unknowns, controlled by the PM inside the cost baseline"],"a":1,"e":"Contingency = risques identifiés et acceptés (known-unknowns), dans la baseline, gérée par le PM, dimensionnée par l'EMV. La management reserve couvre les unknown-unknowns et c'est le sponsor qui la libère."},
+ {"q":"Buying insurance or signing a penalty clause against a supplier failure is which response?","o":["Transfer","Avoid","Mitigate","Accept"],"a":0,"e":"On fait porter les conséquences financières par un tiers = Transfer. Avoid supprimerait la cause (ex. ne pas utiliser ce fournisseur) ; Mitigate réduirait la probabilité ou l'impact."},
+ {"q":"Which statement is a correctly written risk?","o":["\"Legal risk → rated high → escalate to the sponsor\"","\"The legal team is slow and often misses deadlines\"","\"Zero-float addendum → addendum slips → go-live slips\"","\"We must start drafting the addendum now to save time\""],"a":2,"e":"Un risque s'écrit cause → événement incertain → effet, pour être testable. « Legal risk » est trop vague ; « start drafting now » est une réponse, pas un risque."},
+ {"q":"On the class scale, a <strong>Medium</strong> probability means roughly:","o":["10–30%","70–90%","25–50%","40–60%"],"a":3,"e":"Low ≈ 10–30 %, Medium ≈ 40–60 %, High ≈ 70–90 %. Note : la P de R1 (60 %) est en haut de Medium, alors que la grille le place en High : petite incohérence des slides."}
+]</script>
+</section>
 
 </main>
 </div>
 <script src="assets/gantt.js"></script>
+<script src="assets/exam.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

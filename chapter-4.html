@@ -237,18 +237,35 @@
 </div>
 
 <h2 id="exercises">Exercises from the slides</h2>
-<p class="exo-intro">The five in-class exercises, in the order of the course. They follow one chain on the same two deliverables (Trade capture and the Accounting memo): who does the work → what it costs → fitting a top-down envelope → Earned Value at Day 15 → diagnosing the variance. Try each one, then open the answer.</p>
+<p class="exo-intro">The five in-class exercises, in the order of the course. They follow one chain on the same two deliverables of the <strong>client-clearing onboarding project</strong> (the bank's cleared repo pilot for selected buy-side clients): <strong>Trade capture</strong> (12 weeks) and the <strong>Accounting memo</strong> (2 weeks). Who does the work → what it costs → fitting a top-down envelope → Earned Value at Day 15 → diagnosing the variance. Each statement contains all the data you need. Try each one, then open the answer.</p>
 
 <div class="exo">
-  <div class="exo-head"><span class="n">EX 1</span><h3>Map roles to the tasks</h3><small>slide 5</small></div>
+  <div class="exo-head"><span class="n">EX 1</span><h3>Map roles to the tasks</h3><small>slides 5–6</small></div>
   <div class="exo-body">
     <p>For each task on the two deliverables, decide which role and skill should own it, and flag the shared sign-offs.</p>
-    <div class="exo-given"><strong>Trade capture · 12 wks:</strong> create the specs · sign off the specs · develop the build · test the build · sign off completion.<br><strong>Accounting memo · 2 wks:</strong> draft the memo · review the draft · review &amp; sign off · committee validation.<br><strong>Roles available:</strong> Finance BA, FO BA, IT, PM, Risk, Accountant.</div>
+    <div class="exo-given">
+      <div class="vs" style="margin:0">
+        <div><h4>Trade capture · 12 wks</h4><table>
+          <tr><th>Task (in order)</th><th class="num">Duration</th><th>Role?</th></tr>
+          <tr><td>Create the specs</td><td class="num" style="white-space:nowrap">2 wks</td><td>?</td></tr>
+          <tr><td>Sign off the specs</td><td class="num" style="white-space:nowrap">1 wk</td><td>?</td></tr>
+          <tr><td>Develop the build</td><td class="num" style="white-space:nowrap">6 wks</td><td>?</td></tr>
+          <tr><td>Test the build</td><td class="num" style="white-space:nowrap">2 wks</td><td>?</td></tr>
+          <tr><td>Sign off completion</td><td class="num" style="white-space:nowrap">1 wk</td><td>?</td></tr></table></div>
+        <div><h4>Accounting memo · 2 wks</h4><table>
+          <tr><th>Task (in order)</th><th class="num">Duration</th><th>Role?</th></tr>
+          <tr><td>Draft the memo</td><td class="num" style="white-space:nowrap">5 d</td><td>?</td></tr>
+          <tr><td>Review the draft</td><td class="num" style="white-space:nowrap">2 d</td><td>?</td></tr>
+          <tr><td>Review &amp; sign off</td><td class="num" style="white-space:nowrap">2 d</td><td>?</td></tr>
+          <tr><td>Committee validation</td><td class="num" style="white-space:nowrap">1 d</td><td>?</td></tr></table></div>
+      </div>
+      <p style="margin:8px 0 0"><strong>Roles available</strong> (name roles, not people): Finance BA (business analyst on the finance side) · FO BA (business analyst on the front-office side) · IT · PM (project manager) · Risk · Accountant. The front-office desk (FO) and the relevant committee also exist in the bank.<br><strong>Rules (slide 3):</strong> every work package needs an accountable owner · match each task to the skill it needs (specs, build, testing and sign-off are different jobs) · separate project work from <strong>business-as-usual (BAU)</strong>, i.e. work people do anyway as part of their daily job.</p>
+    </div>
     <p class="exo-lbl">Your task</p>
     <ol class="exo-task"><li>For each task, name the role and the skill it needs.</li><li>Mark any sign-off done as part of a daily job as BAU.</li><li>Check every deliverable has an owner end to end.</li></ol>
   </div>
   <details><summary>Show the answer <span class="hint">+ how to find it</span></summary><div>
-    <div class="box ex"><span class="tag">✓ Answer · roles mapped to the tasks</span>
+    <div class="box ex"><span class="tag">✓ Answer · roles mapped to the tasks (slide 6)</span>
       <div class="tbl-wrap"><table>
         <tr><th colspan="2">Trade capture · 12 wks</th><th colspan="2">Accounting memo · 2 wks</th></tr>
         <tr><td>Create the specs</td><td><strong>FO BA</strong></td><td>Draft the memo</td><td><strong>Finance BA</strong></td></tr>
@@ -257,25 +274,40 @@
         <tr><td>Test the build</td><td><strong>FO BA + IT + FO + Risk</strong></td><td>Committee validation</td><td><strong>Committee</strong> (BAU)</td></tr>
         <tr><td>Sign off completion</td><td><strong>FO + Risk</strong> (BAU)</td><td></td><td></td></tr>
       </table></div>
-      <p>Each task is owned by one accountable role; shared sign-offs stay with the daily jobs, so they are flagged <strong>BAU</strong>. (The BAU flags are what make these lines cost 0 in the next exercise.)</p>
+      <p>Each task is owned by one accountable role; shared sign-offs stay with the daily jobs, so they are flagged <strong>BAU</strong>. The BAU tasks keep their place and their duration in the plan; the BAU flag is what makes them cost 0 to the project in the next exercise.</p>
     </div>
     <div class="box fr"><span class="tag">🇫🇷 Comment trouver la réponse</span>
       <ol>
         <li>Pour chaque tâche, demande-toi <strong>quel métier</strong> sait la faire : écrire des specs côté front-office → le <strong>FO BA</strong> ; coder → <strong>IT</strong> ; rédiger un memo comptable → le <strong>Finance BA</strong> ; relire et piloter → le <strong>PM</strong>.</li>
         <li>On nomme des <strong>rôles</strong>, pas des personnes (« FO BA », pas « Julie »).</li>
-        <li>Repère les <strong>validations (sign-off)</strong> faites par des gens dont c'est le travail quotidien : le desk FO et le Risk qui valident, le comptable qui signe, le comité qui valide. C'est du <strong>BAU</strong> (business-as-usual) : ils le feraient de toute façon, ce n'est pas du travail « projet ».</li>
-        <li>Le test réunit plusieurs rôles (FO BA + IT + FO + Risk) : celui qui a construit (IT), celui qui a écrit le besoin (FO BA) et ceux qui utiliseront l'outil (FO, Risk).</li>
+        <li>Repère les <strong>validations (sign-off)</strong> faites par des gens dont c'est le travail quotidien : le desk FO et le Risk qui valident, le comptable qui signe, le comité qui valide. C'est du <strong>BAU</strong> (business-as-usual) : ils le feraient de toute façon, ce n'est pas du travail « projet ». ⚠ Piège : BAU ne veut pas dire « à supprimer du planning » ; la tâche reste, avec sa durée.</li>
+        <li>Le test réunit plusieurs rôles (FO BA + IT + FO + Risk) : celui qui a construit (IT), celui qui a écrit le besoin (FO BA) et ceux qui utiliseront l'outil (FO, Risk). Petite incohérence : en Session 3 (slide 5), le test était attribué à « IT / QA ». Retiens la version de la Session 4.</li>
         <li>Vérifie qu'aucune ligne n'est vide : chaque livrable a un propriétaire du début à la fin.</li>
+        <li><strong>À l'examen :</strong> le tableau task / role, les 4 lignes marquées BAU (2 sign-offs FO + Risk, accountant, committee) et la phrase “name roles not people, one accountable owner per task, separate project work from BAU”.</li>
       </ol>
     </div>
   </div></details>
 </div>
 
-<div class="exo">
-  <div class="exo-head"><span class="n">EX 2</span><h3>Estimate the task costs</h3><small>slide 8</small></div>
+<div class="exo calc">
+  <div class="exo-head"><span class="n">EX 2</span><h3>Estimate the task costs</h3><span class="calc-badge">🧮 CALCULATIONS</span><small>slides 8–10</small></div>
   <div class="exo-body">
-    <p>Take the two deliverables you sized last session (Trade capture and the Accounting memo) and put a cost on every task using role day-rates.</p>
-    <div class="exo-given"><strong>Day-rates:</strong> Finance BA 600 · FO BA 600 · IT 700 · Risk mgr 800 · PM 700 · Accountant 750. <strong>5 days = 1 week.</strong></div>
+    <p>Take the two deliverables you sized in Session 3 (Trade capture and the Accounting memo) and put a cost on every task using role day-rates.</p>
+    <div class="exo-given">
+      <div class="tbl-wrap"><table>
+        <tr><th>Deliverable</th><th>Task</th><th class="num">Duration</th><th>Owner (EX 1)</th></tr>
+        <tr><td rowspan="5"><strong>Trade capture</strong> · 12 wks</td><td>Create the specs</td><td class="num" style="white-space:nowrap">2 wks = 10 d</td><td>FO BA</td></tr>
+        <tr><td>Sign off the specs</td><td class="num" style="white-space:nowrap">1 wk = 5 d</td><td>FO + Risk (BAU)</td></tr>
+        <tr><td>Develop the build</td><td class="num" style="white-space:nowrap">6 wks = 30 d</td><td>IT</td></tr>
+        <tr><td>Test the build</td><td class="num" style="white-space:nowrap">2 wks = 10 d</td><td>FO BA + IT + FO + Risk</td></tr>
+        <tr><td>Sign off completion</td><td class="num" style="white-space:nowrap">1 wk = 5 d</td><td>FO + Risk manager (BAU)</td></tr>
+        <tr><td rowspan="4"><strong>Accounting memo</strong> · 2 wks</td><td>Draft the memo</td><td class="num" style="white-space:nowrap">5 d</td><td>Finance BA</td></tr>
+        <tr><td>Review the draft</td><td class="num" style="white-space:nowrap">2 d</td><td>PM</td></tr>
+        <tr><td>Review &amp; sign off</td><td class="num" style="white-space:nowrap">2 d</td><td>Accountant (BAU)</td></tr>
+        <tr><td>Committee validation</td><td class="num" style="white-space:nowrap">1 d</td><td>Relevant committee (BAU)</td></tr>
+      </table></div>
+      <p style="margin:6px 0 0"><strong>Day-rates:</strong> Finance BA 600 · FO BA 600 · IT 700 · Risk mgr 800 · PM 700 · Accountant 750. <strong>5 days = 1 week.</strong> Remember from EX 1: work done as part of a daily job is BAU, not project work.</p>
+    </div>
     <p class="exo-lbl">Your task</p>
     <ol class="exo-task"><li>Price each task: day-rate × days.</li><li>Total each column (Trade capture, Accounting memo).</li></ol>
   </div>
@@ -300,24 +332,42 @@
         <tr><td>4</td><td>Committee validation</td><td>Relevant committee: Opex, not charged</td><td class="num">0</td></tr>
         <tr class="total"><td colspan="3">Total accounting memo</td><td class="num">4,400</td></tr>
       </table></div>
-      <p>The twist: front-office, risk, accountant and committee sign-offs are daily-role work (BAU / Opex), so they are <strong>not charged to the project</strong>. Bottom-up total: 33,500 + 4,400 = <strong>37,900</strong>.</p>
+      <p>The twist: front-office, risk, accountant and committee sign-offs are daily-role work (BAU / Opex), so they are <strong>not charged to the project</strong>, although they still take their week or their days on the plan. Bottom-up total: 33,500 + 4,400 = <strong>37,900</strong>.</p>
     </div>
     <div class="box fr"><span class="tag">🇫🇷 Comment trouver la réponse</span>
       <ol>
-        <li>Formule de base : <strong>coût = taux journalier × nombre de jours</strong> (1 semaine = 5 jours). Les durées viennent du planning de la séance 3 / du Gantt de l'exercice J15.</li>
-        <li>Reconstitution des chiffres : specs = FO BA 600 × <strong>10 j</strong> (2 sem.) = 6 000 · build = IT 700 × <strong>30 j</strong> (6 sem.) = 21 000 · draft memo = Finance BA 600 × <strong>5 j</strong> = 3 000 · review = PM 700 × <strong>2 j</strong> = 1 400. Le test (6 500) correspond à FO BA + IT (600 + 700 = 1 300 / jour) × 5 j : la slide ne donne pas le détail, c'est une déduction.</li>
-        <li><strong>Le piège</strong> : toutes les validations faites par des gens dans leur travail quotidien (FO, Risk, comptable, comité) valent <strong>0</strong>. C'est de l'<strong>Opex</strong> (frais de fonctionnement normaux), pas un coût du projet. C'est pour ça que les taux du Risk manager (800) et du comptable (750) ne servent finalement jamais.</li>
-        <li>Additionne chaque colonne : 6 000 + 0 + 21 000 + 6 500 + 0 = <strong>33 500</strong> et 3 000 + 1 400 + 0 + 0 = <strong>4 400</strong>.</li>
+        <li>Formule de base : <strong>coût = taux journalier × nombre de jours</strong> (1 semaine = 5 jours).</li>
+        <li>Calcul ligne par ligne : specs = FO BA 600 × <strong>10 j</strong> = 6 000 · build = IT 700 × <strong>30 j</strong> = 21 000 · draft memo = Finance BA 600 × <strong>5 j</strong> = 3 000 · review = PM 700 × <strong>2 j</strong> = 1 400.</li>
+        <li><strong>Le piège</strong> : toutes les validations faites par des gens dans leur travail quotidien (FO, Risk, comptable, comité) valent <strong>0</strong>. C'est de l'<strong>Opex</strong> (frais de fonctionnement normaux, payés par leur département), pas un coût du projet. C'est pour ça que les taux du Risk manager (800) et du comptable (750) ne servent finalement jamais. Mais ces tâches gardent leur durée dans le planning.</li>
+        <li><strong>Le test (6 500)</strong> : on ne facture que les rôles « projet », FO BA + IT = 600 + 700 = 1 300 par jour ; FO et Risk ne sont pas facturés. 6 500 = 1 300 × <strong>5 jours</strong>. ⚠ Incohérence : le test dure 2 semaines (10 j) dans le planning de la Session 3, ce qui donnerait 13 000 ; la slide ne détaille pas le calcul. À l'examen, garde le chiffre de la slide (6 500).</li>
+        <li>Additionne chaque colonne : 6 000 + 0 + 21 000 + 6 500 + 0 = <strong>33 500</strong> et 3 000 + 1 400 + 0 + 0 = <strong>4 400</strong>. Total bottom-up = <strong>37 900</strong>.</li>
+        <li><strong>À l'examen :</strong> le tableau task / owner / cost, la formule “day-rate × days”, et la phrase “BAU sign-offs are Opex, not charged to the project”.</li>
       </ol>
     </div>
   </div></details>
 </div>
 
-<div class="exo">
-  <div class="exo-head"><span class="n">EX 3</span><h3>Redo the budget top-down: the envelope is 30k</h3><small>slide 13</small></div>
+<div class="exo calc">
+  <div class="exo-head"><span class="n">EX 3</span><h3>Redo the budget top-down: the envelope is 30k</h3><span class="calc-badge">🧮 CALCULATIONS</span><small>slides 13–15</small></div>
   <div class="exo-body">
     <p>Management has set the funding at <strong>30,000</strong> for both deliverables. Start from the envelope, split it down the WBS, and reconcile with the bottom-up figures.</p>
-    <div class="exo-given"><strong>Bottom-up totals (EX 2):</strong> Trade capture 33,500 · Accounting memo 4,400.</div>
+    <div class="exo-given">
+      <div class="tbl-wrap"><table>
+        <tr><th>Deliverable</th><th>Task</th><th>Owner</th><th class="num">Bottom-up cost (EX 2)</th></tr>
+        <tr><td rowspan="5"><strong>Trade capture</strong></td><td>Create the specs</td><td>FO BA</td><td class="num">6,000</td></tr>
+        <tr><td>Sign off the specs</td><td>FO + Risk (BAU)</td><td class="num">0</td></tr>
+        <tr><td>Develop the build</td><td>IT</td><td class="num">21,000</td></tr>
+        <tr><td>Test the build</td><td>FO BA + IT (+ FO, Risk not charged)</td><td class="num">6,500</td></tr>
+        <tr><td>Sign off completion</td><td>FO + Risk (BAU)</td><td class="num">0</td></tr>
+        <tr class="total"><td colspan="3">Trade capture</td><td class="num">33,500</td></tr>
+        <tr><td rowspan="4"><strong>Accounting memo</strong></td><td>Draft the memo</td><td>Finance BA</td><td class="num">3,000</td></tr>
+        <tr><td>Review the draft</td><td>PM</td><td class="num">1,400</td></tr>
+        <tr><td>Review &amp; sign off</td><td>Accountant (BAU)</td><td class="num">0</td></tr>
+        <tr><td>Committee validation</td><td>Committee (BAU)</td><td class="num">0</td></tr>
+        <tr class="total"><td colspan="3">Accounting memo</td><td class="num">4,400</td></tr>
+      </table></div>
+      <p style="margin:6px 0 0"><strong>Case facts:</strong> the bank cannot go live without the accounting memo · the specs define the client-facing front-office scope (what the client sees) · the build covers trade capture <em>and</em> risk control / risk monitoring.</p>
+    </div>
     <p class="exo-lbl">Your task</p>
     <ol class="exo-task"><li>Split the 30,000 envelope across the two workstreams.</li><li>Then split it down to each task.</li><li>Compare with the bottom-up totals (33,500 and 4,400) and say how you close the gap.</li></ol>
   </div>
@@ -351,15 +401,17 @@
       <ol>
         <li>Mesure l'écart : bottom-up = 33 500 + 4 400 = <strong>37 900</strong> ; enveloppe = 30 000 → il faut trouver <strong>7 900</strong> d'économies.</li>
         <li>Commence par ce qui est <strong>intouchable</strong> : sans memo comptable, pas de go-live → le memo reste à 4 400. Il reste donc 30 000 − 4 400 = <strong>25 600</strong> pour Trade capture (au lieu de 33 500).</li>
-        <li>Dans Trade capture, élimine ligne par ligne : les specs = ce que voit le client → on ne touche pas ; les sign-offs valent déjà 0 ; le test reste nécessaire. La seule ligne où couper est le <strong>build</strong> : 21 000 − 7 900 = <strong>13 100</strong>.</li>
-        <li>Dis <strong>ce que ça coûte vraiment</strong> : on ne fabrique pas une partie de la surveillance des risques, elle sera faite <strong>à la main</strong>. Le projet coûte moins, mais l'exploitation coûte plus (Opex) et le risque opérationnel augmente. Un bon PM annonce toujours ce compromis.</li>
+        <li>Dans Trade capture, élimine ligne par ligne : les specs = ce que voit le client → on ne touche pas ; les sign-offs valent déjà 0 (rien à gagner) ; le test reste nécessaire. La seule ligne où couper est le <strong>build</strong> : 21 000 − 7 900 = <strong>13 100</strong>.</li>
+        <li>Dans le build, quelle partie ? Pas la partie client (front-office) ; donc la partie <strong>risk monitoring</strong>, qu'on fera en partie <strong>à la main</strong>.</li>
+        <li>Dis <strong>ce que ça coûte vraiment</strong> : le projet coûte moins, mais l'exploitation coûte plus (Opex : des gens surveillent à la main tous les jours) et le risque opérationnel augmente. ⚠ Piège : couper « un peu partout » (10 % sur chaque ligne) n'est pas la bonne réponse ; il faut dire <em>quel périmètre</em> on réduit et quel compromis on accepte.</li>
+        <li><strong>À l'examen :</strong> le gap (37,900 vs 30,000 = 7,900), ce qui est protégé et pourquoi (memo = go-live prerequisite, FO = client-facing), où on coupe (build, risk monitoring partly manual → 13,100), le total 4,400 + 25,600 = 30,000 et le trade-off (higher Opex, higher operational risk).</li>
       </ol>
     </div>
   </div></details>
 </div>
 
-<div class="exo">
-  <div class="exo-head"><span class="n">EX 4</span><h3>An Earned Value snapshot at Day 15</h3><small>slide 18</small></div>
+<div class="exo calc">
+  <div class="exo-head"><span class="n">EX 4</span><h3>An Earned Value snapshot at Day 15</h3><span class="calc-badge">🧮 CALCULATIONS</span><small>slides 18–19</small></div>
   <div class="exo-body">
     <p>Both deliverables start Day 1 and run in parallel. Trade capture keeps its schedule, but finishing the specs took one extra day of effort (11 days, not the budgeted 10). The Finance BA only arrived on Day 12, so the memo could not start until then. At Day 15, work out PV, EV and AC.</p>
     <figure class="fig">
@@ -379,9 +431,19 @@
         ]}</script>
       <p class="fig-take">At Day 15 the specs should be done (they are), the build should be 5 days in (it is), and the whole memo (draft + review) should be finished, but the draft has only had 4 days of work and the review has not started.</p>
     </figure>
-    <div class="exo-given"><strong>Rules:</strong> costs accrue evenly across each task · 5 working days = 1 week.<br><strong>Day-rates:</strong> FO BA 600 · IT 700 · Finance BA 600 · PM 700.</div>
+    <div class="exo-given">
+      <div class="tbl-wrap"><table>
+        <tr><th>Task</th><th>Owner · rate</th><th class="num">Planned</th><th class="num">Budget</th><th>Actual situation at Day 15</th></tr>
+        <tr><td>Specs</td><td>FO BA · 600</td><td class="num" style="white-space:nowrap">10 d, D0–D10</td><td class="num">6,000</td><td>Finished on schedule, but took <strong>11 days</strong> of effort</td></tr>
+        <tr><td>Build</td><td>IT · 700</td><td class="num" style="white-space:nowrap">30 d, D10–D40</td><td class="num">21,000</td><td>On schedule: 5 days done</td></tr>
+        <tr><td>Test</td><td>FO BA + IT</td><td class="num" style="white-space:nowrap">D40–D50</td><td class="num">6,500</td><td>Not due yet</td></tr>
+        <tr><td>Memo draft</td><td>Finance BA · 600</td><td class="num" style="white-space:nowrap">5 d, D0–D5</td><td class="num">3,000</td><td>Started <strong>Day 12</strong>; worked Days 12, 13, 14, 15</td></tr>
+        <tr><td>Memo review</td><td>PM · 700</td><td class="num" style="white-space:nowrap">2 d, D5–D7</td><td class="num">1,400</td><td>Not started</td></tr>
+      </table></div>
+      <p style="margin:6px 0 0"><strong>Rules:</strong> costs accrue evenly across each task · 5 working days = 1 week · PV = budget of the work <em>scheduled</em> by the status date · EV = budget of the work <em>actually done</em> · AC = money actually spent (days worked × day-rate) · SV = EV − PV · CV = EV − AC · SPI = EV ÷ PV · CPI = EV ÷ AC.</p>
+    </div>
     <p class="exo-lbl">Your task</p>
-    <ol class="exo-task"><li>Fix the status date: Day 15.</li><li>Read the plan off the Gantt → PV.</li><li>Read the work actually done → EV, and the money actually spent → AC.</li></ol>
+    <ol class="exo-task"><li>Fix the status date: Day 15.</li><li>Read the plan off the Gantt → PV.</li><li>Read the work actually done → EV, and the money actually spent → AC.</li><li>Compute SV and CV and say what they mean.</li></ol>
   </div>
   <details><summary>Show the answer <span class="hint">+ how to find it</span></summary><div>
     <div class="box ex"><span class="tag">✓ Answer · the Day 15 snapshot (slide 19)</span>
@@ -396,23 +458,36 @@
       <p><span class="formula">SV = EV − PV = 11,900 − 13,900 = <span class="hl">−2,000</span></span> → <span class="pill crit">behind schedule</span></p>
       <p><span class="formula">CV = EV − AC = 11,900 − 12,500 = <span class="hl">−600</span></span> → <span class="pill crit">over budget</span></p>
       <p>Trade capture tracked to plan; the memo is 11 days late to start, so only part of its Day-15 plan is earned. The Finance BA's late start puts the project 2,000 behind schedule, and the extra specs day leaves it 600 over budget. (Theory in <a href="#earned-value">Earned Value</a>.)</p>
+      <p>Not on the slide but same data: SPI = 11,900 ÷ 13,900 ≈ 0.86 and CPI = 11,900 ÷ 12,500 ≈ 0.95, both below 1.</p>
     </div>
     <div class="box fr"><span class="tag">🇫🇷 Comment trouver la réponse</span>
       <ol>
         <li><strong>Les 3 chiffres, en mots simples</strong> : <strong>PV</strong> (Planned Value) = ce qu'on <em>aurait dû</em> avoir fait à J15, en euros du budget. <strong>EV</strong> (Earned Value) = ce qu'on a <em>vraiment</em> fait, valorisé au prix du budget. <strong>AC</strong> (Actual Cost) = ce qu'on a <em>vraiment payé</em>.</li>
-        <li><strong>PV : lis le plan à J15</strong>, tâche par tâche. Specs (J0→J10) : finies → 10 j × 600 = <strong>6 000</strong>. Build (J10→J40) : 5 jours sur 30 prévus → 5 × 700 = <strong>3 500</strong>. Draft memo (prévu J0→J5) : fini → 5 × 600 = <strong>3 000</strong>. Review (prévue J5→J7) : finie → 2 × 700 = <strong>1 400</strong>. Total PV = <strong>13 900</strong>.</li>
+        <li><strong>PV : lis le plan à J15</strong>, tâche par tâche. Specs (J0→J10) : finies → 10 j × 600 = <strong>6 000</strong>. Build (J10→J40) : 5 jours sur 30 prévus → 5 × 700 = <strong>3 500</strong>. Draft memo (prévu J0→J5) : fini → 5 × 600 = <strong>3 000</strong>. Review (prévue J5→J7) : finie → 2 × 700 = <strong>1 400</strong>. Test : pas encore prévu → 0. Total PV = <strong>13 900</strong>.</li>
         <li><strong>EV : regarde ce qui est réellement fait</strong>, au prix du budget. Specs finies → 6 000. Build dans les temps → 3 500. Draft commencé le J12 → jours 12, 13, 14, 15 = <strong>4 jours sur 5</strong> → 4/5 × 3 000 = <strong>2 400</strong>. Review pas commencée → 0. Total EV = <strong>11 900</strong>.</li>
-        <li><strong>AC : ce qui a été payé</strong>. Seule différence avec EV : les specs ont pris <strong>11 jours</strong> au lieu de 10 → 11 × 600 = <strong>6 600</strong> (au lieu de 6 000). Le reste = EV. Total AC = <strong>12 500</strong>.</li>
-        <li><strong>Les 2 écarts</strong> (EV est toujours au milieu) : <strong>SV = EV − PV</strong> = 11 900 − 13 900 = <strong>−2 000</strong> → en retard (ça vient du memo : 600 de draft pas fait + 1 400 de review pas faite). <strong>CV = EV − AC</strong> = 11 900 − 12 500 = <strong>−600</strong> → dépassement (le jour de specs en trop). Signe moins = problème. Piège : ne compare jamais AC à PV directement, ça mélange retard et surcoût.</li>
+        <li><strong>AC : ce qui a été payé</strong>. Seule différence avec EV : les specs ont pris <strong>11 jours</strong> au lieu de 10 → 11 × 600 = <strong>6 600</strong> (au lieu de 6 000). ⚠ Piège : l'EV des specs reste 6 000 (le travail fini vaut son budget, pas ce qu'il a coûté). Le reste = EV. Total AC = <strong>12 500</strong>.</li>
+        <li><strong>Les 2 écarts</strong> (EV est toujours au milieu) : <strong>SV = EV − PV</strong> = 11 900 − 13 900 = <strong>−2 000</strong> → en retard (ça vient du memo : 600 de draft pas fait + 1 400 de review pas faite). <strong>CV = EV − AC</strong> = 11 900 − 12 500 = <strong>−600</strong> → dépassement (le jour de specs en trop). Signe moins = problème. ⚠ Piège : ne compare jamais AC à PV directement, ça mélange retard et surcoût.</li>
+        <li><strong>À l'examen :</strong> le tableau PV / EV / AC par tâche avec les calculs, SV = −2,000 (behind schedule, memo late start) et CV = −600 (over budget, extra specs day), et la définition de chaque lettre.</li>
       </ol>
     </div>
   </div></details>
 </div>
 
-<div class="exo">
-  <div class="exo-head"><span class="n">EX 5</span><h3>Diagnose the overrun and act</h3><small>slide 21</small></div>
+<div class="exo calc">
+  <div class="exo-head"><span class="n">EX 5</span><h3>Diagnose the overrun and act</h3><span class="calc-badge">🧮 CALCULATIONS</span><small>slides 21–22</small></div>
   <div class="exo-body">
     <p>The Day-15 snapshot (EX 4) said behind schedule and over budget. Work out why, and what you would do about it.</p>
+    <div class="exo-given">
+      <div class="tbl-wrap"><table>
+        <tr><th>Task</th><th class="num">PV</th><th class="num">EV</th><th class="num">AC</th><th>What happened</th></tr>
+        <tr><td>Specs · FO BA</td><td class="num">6,000</td><td class="num">6,000</td><td class="num">6,600</td><td>Finished on time, 11 days of effort instead of 10</td></tr>
+        <tr><td>Build · IT</td><td class="num">3,500</td><td class="num">3,500</td><td class="num">3,500</td><td>On plan</td></tr>
+        <tr><td>Memo draft · Finance BA</td><td class="num">3,000</td><td class="num">2,400</td><td class="num">2,400</td><td>Finance BA only arrived Day 12 (planned Day 1)</td></tr>
+        <tr><td>Memo review · PM</td><td class="num">1,400</td><td class="num">0</td><td class="num">0</td><td>Not started (waits for the draft)</td></tr>
+        <tr class="total"><td>Total</td><td class="num">13,900</td><td class="num">11,900</td><td class="num">12,500</td><td>SV = −2,000 · CV = −600</td></tr>
+      </table></div>
+      <p style="margin:6px 0 0"><strong>Context:</strong> in the project plan, the accounting memo is a predecessor of the capital treatment sign-off and of the client reporting pack (Session 3), so other people are already booked for the tasks that follow it. <strong>Reserves (slide 11):</strong> the cost baseline includes a <strong>contingency reserve</strong> for known risks (20k on the onboarding project); the <strong>management reserve</strong> (30k) sits above the baseline for unknowns. <strong>Cost-control loop:</strong> set baseline → measure actuals → compare → analyse (one-off or trend? scope, rate or productivity?) → act &amp; re-forecast.</p>
+    </div>
     <p class="exo-lbl">Questions to ask (before you act)</p>
     <ul class="exo-qs"><li>Is the overspend a one-off or a trend across periods?</li><li>Which workstream is driving the variance?</li><li>Is it scope creep, higher rates, or slower productivity?</li><li>Can the cost baseline still be recovered, or must it change?</li></ul>
     <p class="exo-lbl">Your task</p>
@@ -420,7 +495,7 @@
     <p><em>There is no single right answer: defend your diagnosis and your fix.</em></p>
   </div>
   <details><summary>Show the answer <span class="hint">+ how to find it</span></summary><div>
-    <div class="box ex"><span class="tag">✓ Answer · two delays, two very different responses</span>
+    <div class="box ex"><span class="tag">✓ Answer · two delays, two very different responses (slide 22)</span>
       <p>It is a <strong>combined variance</strong>: behind schedule (SV −2,000) and over budget (CV −600). But the two slips have opposite causes, so only one needs action.</p>
       <div class="tbl-wrap"><table>
         <tr><th></th><th>Specs: one day slower</th><th>Accounting memo: 11-day late start</th></tr>
@@ -434,18 +509,48 @@
     <div class="box fr"><span class="tag">🇫🇷 Comment trouver la réponse</span>
       <ol>
         <li><strong>Type de problème</strong> : SV négatif (retard) <em>et</em> CV négatif (surcoût) → problème <strong>combiné</strong>.</li>
-        <li><strong>Sépare les deux écarts</strong> et trouve d'où vient chacun : le −600 vient des <strong>specs</strong> (1 jour de trop), le −2 000 vient du <strong>memo</strong> (démarré 11 jours en retard). Deux causes différentes = deux réponses différentes.</li>
-        <li><strong>Ponctuel ou tendance ?</strong> Les specs sont finies : le jour en trop ne se reproduira pas sur cette tâche → on ne fait rien, on note la leçon pour les prochaines estimations. Le memo, lui, bloque des tâches qui en dépendent → c'est <strong>systémique</strong>, il faut replanifier.</li>
-        <li><strong>La réserve ?</strong> Oui pour le memo : les gens déjà réservés pour la suite (ceux qui attendent le memo) doivent être payés plus longtemps, on ne peut pas les « dé-réserver ». C'est exactement à ça que sert la <strong>contingency reserve</strong>. Non pour les specs : 600, une fois, sans effet sur la suite.</li>
-        <li>Petite incohérence des slides : l'énoncé dit « Week 15 snapshot », mais il s'agit bien du snapshot à <strong>Day 15</strong> de l'exercice précédent.</li>
+        <li><strong>Sépare les deux écarts</strong> et trouve d'où vient chacun dans le tableau : le −600 de CV vient des <strong>specs</strong> (AC 6 600 vs EV 6 000 : 1 jour de trop) ; le −2 000 de SV vient du <strong>memo</strong> (draft −600 + review −1 400, parce qu'il a démarré 11 jours en retard). Deux causes différentes = deux réponses différentes.</li>
+        <li><strong>Cause racine</strong> : specs → productivité un peu plus lente que prévu, ou estimation optimiste. Memo → <strong>disponibilité de la ressource</strong> : le Finance BA n'était pas libre au J1 (et la réservation n'avait pas été confirmée par le PM).</li>
+        <li><strong>Ponctuel ou tendance ?</strong> Les specs sont finies : le jour en trop ne se reproduira pas sur cette tâche → aucune action, on note la leçon pour les prochaines estimations. Le memo, lui, bloque des tâches qui en dépendent (capital, reporting) → c'est <strong>systémique</strong> : re-baseline du planning, replanifier les tâches dépendantes, re-chiffrer les réservations plus longues.</li>
+        <li><strong>La réserve ?</strong> Oui pour le memo : les gens déjà réservés pour la suite doivent être payés plus longtemps, on ne peut pas les « dé-réserver ». C'est un risque connu → <strong>contingency reserve</strong> (pas la management reserve, qui est pour l'inconnu). Non pour les specs : 600, une fois, sans effet sur la suite. ⚠ Piège : ne pas puiser dans la réserve en silence ; on le dit et on re-prévoit.</li>
+        <li>Petite incohérence des slides : l'énoncé (slide 21) dit « Week 15 snapshot », mais il s'agit bien du snapshot à <strong>Day 15</strong> de l'exercice précédent.</li>
+        <li><strong>À l'examen :</strong> “combined variance”, les deux causes séparées (productivity one-off vs resource availability, systemic), l'action pour chacune, et la décision sur la contingency reserve avec sa justification.</li>
       </ol>
     </div>
   </div></details>
 </div>
 
+<h2 id="qcm">QCM: 20 questions</h2>
+<p class="qcm-intro">One right answer per question. Click an option: the answer and its explanation appear. Options are shuffled each time.</p>
+<section class="qcm">
+<script type="application/json" class="qcm-data">[
+ {"q":"In the class case, the FO + Risk sign-offs, the accountant's review and the committee validation are done by people whose daily job it is. How are they treated?","o":["Removed from the plan, since work that costs the project nothing takes no time","Flagged BAU: cost 0 to the project, yet kept in the plan with their duration","Charged to the project at the Risk manager and Accountant day-rates","Turned into zero-duration milestones, so they need no duration in the plan"],"a":1,"e":"Le BAU change le <strong>coût</strong> (0 : c'est de l'Opex, payé par leur département) mais pas le <strong>temps</strong> : « Sign off the specs » prend toujours 1 semaine dans le planning. Les supprimer raccourcirait le Gantt à tort."},
+ {"q":"\"Sign off completion\" (FO + Risk, 1 week, BAU) versus the milestone \"Trade capture process signed off\": what is the difference?","o":["The sign-off is a 1-week WBS task; the milestone is a zero-duration marker","Both are milestones on the Gantt; the two names describe one same event","The sign-off is a milestone because it costs 0, and the milestone is a task","Both are 1-week tasks in the WBS, owned by FO + Risk and charged at zero"],"a":0,"e":"La <strong>tâche</strong> de validation a une durée et figure dans la liste des tâches. Le <strong>jalon</strong> marque l'instant où la validation est obtenue : durée 0, posé sur le Gantt. Coûter 0 ne fait pas d'une tâche un jalon."},
+ {"q":"Who owns \"Draft the memo\" in the model answer?","o":["Front office BA","Accountant","Project Manager","Finance BA"],"a":3,"e":"Un memo comptable demande la compétence finance → <strong>Finance BA</strong>. Le comptable <em>valide</em> (BAU), il ne rédige pas ; le PM relit le draft."},
+ {"q":"Who is on \"Test the build\" in the Session 4 model answer?","o":["IT only, as the builder","FO + Risk only, as users","FO BA + IT + FO + Risk","PM + Accountant + IT"],"a":2,"e":"Celui qui a construit (IT), celui qui a écrit le besoin (FO BA) et les utilisateurs (FO, Risk). Seuls FO BA et IT sont facturés au projet."},
+ {"q":"On \"Test the build\", four roles work (FO BA, IT, FO, Risk). Which ones are charged to the project?","o":["All four roles, since everyone on the task works for the project","Only FO BA and IT: FO and Risk test as part of their BAU work","Only IT, because testing is part of the build it delivers","Only FO and Risk, as the end users who accept the build"],"a":1,"e":"Seuls les rôles « projet » (<strong>FO BA et IT</strong>) sont facturés. FO et Risk testent dans le cadre de leur travail quotidien (BAU / Opex) : coût 0 pour le projet, même s'ils sont bien sur la tâche."},
+ {"q":"How does the model answer build the bottom-up cost of the Accounting memo?","o":["Price each charged task (days × its owner's day-rate), then add them up","Give the memo a share of the 30k envelope in line with its duration","Apply the average day-rate of all the roles to the 2-week duration","Copy the cost of a similar memo from a past project, then adjust it"],"a":0,"e":"Bottom-up = on chiffre <strong>chaque tâche</strong> (jours × taux du rôle facturé ; 0 pour le BAU) puis on additionne. Une part de l'enveloppe, c'est du top-down ; copier un projet passé, c'est une estimation par analogie."},
+ {"q":"Why are the Risk manager (800/day) and Accountant (750/day) rates never used in the cost answer?","o":["They are too senior to work on the project, so they only give advice","Their rates are already included in the IT day-rate of the build","Their tasks were cut from the plan to meet the 30k envelope","They only do BAU sign-offs, which the project does not pay for"],"a":3,"e":"Le Risk et le comptable n'interviennent que pour des validations de leur travail quotidien (Opex) → coût 0 pour le projet. Rien n'a été coupé pour l'enveloppe à ce niveau."},
+ {"q":"The bottom-up total is above the 30k top-down envelope. How does the model answer reconcile them?","o":["Keep the bottom-up figure, since it is more accurate than the envelope","Cut every charged task by the same share until the envelope is met","Save the gap where it does least damage, and state the trade-off","Ask the sponsor to fund the gap from the management reserve at once"],"a":2,"e":"On <strong>réconcilie</strong> : on cherche où économiser l'écart en abîmant le moins possible (ici le build, côté risk monitoring), et on annonce le compromis (plus d'Opex, plus de risque opérationnel). Ni coupe uniforme, ni recours direct à la réserve."},
+ {"q":"To fit the 30k envelope, where does the model answer take the 7,900 saving?","o":["From the accounting memo, cut to zero since Finance can absorb it","From the build: part of the risk monitoring is done manually instead","From the specs, by narrowing the client-facing scope of the pilot","Evenly across all charged tasks, so that no single workstream is hurt"],"a":1,"e":"Le memo est un prérequis du go-live et les specs = le périmètre visible du client : intouchables. Reste le build, côté <strong>risk monitoring</strong>, fait en partie à la main : 21 000 − 7 900 = 13 100."},
+ {"q":"What is the trade-off of meeting the 30k envelope this way?","o":["Higher Opex and higher operational risk","A later go-live date for the pilot clients","A lower-quality client-facing product","A larger management reserve on the baseline"],"a":0,"e":"Le travail manuel de surveillance des risques se fait chaque jour par les équipes : le coût passe du projet à l'exploitation (Opex) et le risque d'erreur augmente. Le produit client, lui, n'est pas touché."},
+ {"q":"In the Day-15 snapshot, what does the PV (planned value) represent?","o":["The budgeted value of the work actually completed by Day 15","The money actually spent on the project up to Day 15","The total budget of the two deliverables at completion","The budgeted value of the work planned to be done by Day 15"],"a":3,"e":"PV = valeur budgétée du travail <strong>prévu</strong> à J15. Le travail réellement fait, valorisé au budget, c'est l'EV ; l'argent réellement dépensé, l'AC ; le budget total à terminaison, le BAC."},
+ {"q":"The memo draft started on Day 12 instead of Day 1. How is its EV at Day 15 measured?","o":["Days actually worked, valued at the real cost paid for them","Share of the draft planned by Day 15, at its budgeted cost","Share of the draft actually done, valued at its budgeted cost","Full budget of the draft, since the task has already started"],"a":2,"e":"EV = part du travail <strong>réellement faite</strong>, valorisée au budget de la tâche. Au coût réel, c'est l'AC ; la part prévue, c'est le PV ; une tâche commencée ne vaut pas tout son budget."},
+ {"q":"The specs took 11 days of effort instead of 10, but finished on time. Which indicator shows this overrun?","o":["SV, because the extra day delays the specs","CV, because AC is above EV on finished work","PV, because the plan grows by one more day","None: a finished task shows no variance"],"a":1,"e":"Les specs ont fini à l'heure : EV = PV, pas d'écart de planning. Mais on a payé un jour de plus : AC > EV, donc <strong>CV négatif</strong>. C'est un écart de coût, pas de délai."},
+ {"q":"At Day 15, both SV and CV are negative. What does this mean?","o":["Behind schedule and over budget at once","Ahead of schedule but over budget","Behind schedule but under budget","Over budget only; SV says nothing on time"],"a":0,"e":"SV = EV − PV négatif → <strong>en retard</strong> ; CV = EV − AC négatif → <strong>au-dessus du budget</strong>. Ici le retard vient du memo et le surcoût des specs : un problème combiné."},
+ {"q":"Which slip drives the −2,000 schedule variance?","o":["The specs: one extra day of effort by the FO BA at 600 a day","The build: IT is 5 days behind the planned development pace","The test: it has not started, although it was in the plan","The memo: the Finance BA started on Day 12, not on Day 1"],"a":3,"e":"Tout le retard vient du <strong>memo</strong> : le draft a démarré en retard et la relecture attend le draft. Les specs ont fini à l'heure (leur écart est un coût, pas un retard), le build est au plan, et le test n'était pas prévu avant J40."},
+ {"q":"In the diagnosis, how should the PM treat the one-day specs overrun?","o":["Draw on the management reserve to cover the 600 of extra cost","Re-baseline the whole schedule to absorb the extra day of specs","No corrective action: a one-off on a finished task; log the lesson","Replace the FO BA with a more senior profile for the next tasks"],"a":2,"e":"La tâche est finie, sans effet sur la suite : c'est ponctuel. On note la leçon d'estimation et on surveille la tendance. La re-baseline concerne le memo, pas les specs."},
+ {"q":"Why does the model answer draw on the contingency reserve for the memo delay?","o":["Because the CV is negative, and a negative CV triggers the reserve","Booked people cannot be un-booked, so the reserve pays their wait","To pay the Finance BA a higher day-rate so the memo catches up","Because the management reserve is kept for the sponsor's own use"],"a":1,"e":"Les personnes réservées pour les tâches suivantes doivent attendre le memo et être payées plus longtemps. C'est un risque connu → <strong>contingency reserve</strong>. Un CV négatif ne déclenche pas automatiquement la réserve (cf. les specs)."},
+ {"q":"PV and EV are priced from the same baseline. What does a gap between them show?","o":["A pure schedule gap","A pure cost overrun","A mix of schedule and cost","A change of day-rates"],"a":0,"e":"Même référence de prix → l'écart PV/EV ne peut venir que de l'avancement : c'est du <strong>planning</strong> (SV). Le coût se lit avec AC (CV = EV − AC)."},
+ {"q":"On the onboarding project (contingency 20k, management reserve 30k), where does the management reserve sit?","o":["Inside the cost baseline, next to the contingency reserve","Inside each task estimate, as a safety margin per owner","Outside the budget, paid by the sponsor after closure","Above the cost baseline, held for unknown risks"],"a":3,"e":"Cost baseline = estimations + <strong>contingency reserve</strong> (risques connus). La <strong>management reserve</strong> est <em>au-dessus</em> de la baseline, pour les inconnus ; baseline + management reserve = budget total."},
+ {"q":"Which statement about top-down vs bottom-up budgeting is correct?","o":["Bottom-up is fast and political; top-down needs every task priced","Top-down is more accurate than bottom-up, since management sees every project","Top-down is fast but can be political; bottom-up is precise but needs a WBS","They are not combined: each project picks one method at the very start"],"a":2,"e":"Top-down : l'enveloppe fixée par la direction, rapide, utile au début, mais parfois politique. Bottom-up : on chiffre chaque tâche, plus précis, une fois le WBS connu. On combine les deux puis on réconcilie (comme l'exercice 30k)."}
+]</script>
+</section>
+
 </main>
 </div>
 <script src="assets/gantt.js"></script>
+<script src="assets/exam.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

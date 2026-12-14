@@ -272,3 +272,50 @@ td.up{color:var(--crit); font-weight:700} td.same{color:var(--mi)}
 .exo .box{margin:12px 0}
 .exo .box.fr ol{margin:.3em 0; padding-left:1.3em}
 .exo .box.fr li{margin:.35em 0}
+
+/* ============================================================
+   v3 — exam focus: banner, exercise tools, QCM
+   ============================================================ */
+.exam-banner{display:flex; flex-wrap:wrap; gap:12px 18px; align-items:center; justify-content:space-between; margin:16px 0 6px; padding:14px 16px; border-radius:var(--radius); background:var(--plan); color:#fff}
+.exam-banner b{font-family:var(--display); font-size:1.05rem; display:block}
+.exam-banner span{font-size:.9rem; opacity:.9}
+.exam-links{display:flex; gap:8px; flex-wrap:wrap}
+.exam-links a{background:#fff; color:var(--plan); text-decoration:none; font-family:var(--display); font-weight:800; padding:8px 12px; border-radius:8px; font-size:.92rem; line-height:1.2}
+.exam-links a small{display:block; font-family:var(--mono); font-weight:400; font-size:.68rem; color:var(--ink-2)}
+.exam-links a:hover{background:var(--plan-bg)}
+.exo-tools{display:flex; gap:8px; margin:10px 0}
+.exo-tools button, .qcm-reset{font:inherit; font-size:.82rem; font-weight:700; color:var(--plan); background:var(--plan-bg); border:1.5px solid var(--plan); border-radius:6px; padding:5px 10px; cursor:pointer}
+.exo-tools button:hover, .qcm-reset:hover{background:#fff}
+
+.qcm-intro{color:var(--ink-2)}
+.qcm-score{position:sticky; top:62px; z-index:5; display:flex; flex-wrap:wrap; gap:6px 16px; align-items:center; background:var(--ink); color:#fff; border-radius:8px; padding:8px 12px; font-size:.88rem; margin:10px 0}
+.qcm-score .ok b{color:#5DD39E}
+.qcm-score .final{font-weight:700; color:#FFD27A}
+.qcm-score .qcm-reset{margin-left:auto; background:#fff}
+.qcm-list{list-style:none; padding:0; margin:0}
+.qcm-q{background:var(--card); border:1px solid var(--line); border-left:5px solid #C9CEDA; border-radius:var(--radius); padding:12px 14px; margin:12px 0}
+.qcm-q.good{border-left-color:var(--ex)}
+.qcm-q.bad{border-left-color:var(--crit)}
+.qcm-stem{margin:0 0 10px; font-weight:700}
+.qcm-n{display:inline-block; font-family:var(--mono); font-size:.72rem; background:var(--ink); color:#fff; border-radius:4px; padding:1px 6px; margin-right:8px; vertical-align:2px}
+.qcm-opts{display:grid; grid-template-columns:1fr 1fr; gap:6px}
+@media (max-width:700px){.qcm-opts{grid-template-columns:1fr}}
+.qcm-opts button{display:flex; gap:8px; align-items:flex-start; text-align:left; font:inherit; font-size:.93rem; color:var(--ink); background:#F7F8FB; border:1.5px solid var(--line); border-radius:8px; padding:8px 10px; cursor:pointer}
+.qcm-opts button:hover:not(:disabled){border-color:var(--plan); background:var(--plan-bg)}
+.qcm-opts button:disabled{cursor:default; opacity:.6}
+.qcm-opts button .l{flex:none; font-family:var(--mono); font-weight:700; font-size:.8rem; width:20px; height:20px; display:grid; place-items:center; border-radius:50%; background:#fff; border:1px solid var(--line)}
+.qcm-opts button.right{opacity:1; border-color:var(--ex); background:var(--ex-bg)}
+.qcm-opts button.right .l{background:var(--ex); color:#fff; border-color:var(--ex)}
+.qcm-opts button.wrong{opacity:1; border-color:var(--crit); background:var(--crit-bg)}
+.qcm-opts button.wrong .l{background:var(--crit); color:#fff; border-color:var(--crit)}
+.qcm-exp{margin-top:10px; padding:10px 12px; border-radius:8px; background:var(--fr-bg); border-left:4px solid var(--fr); font-size:.93rem}
+.qcm-q.bad .qcm-exp{background:#FFF4F5; border-left-color:var(--crit)}
+
+/* exercises that need calculations: big visible badge */
+.calc-badge{display:inline-block; font-family:var(--display); font-weight:800; font-size:.85rem; letter-spacing:.04em; background:#FFD23F; color:#3A2A00; border:2px solid #fff; border-radius:6px; padding:3px 10px; box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.exo.calc{border-color:#C9A100}
+.exo.calc .exo-head{background:linear-gradient(90deg,var(--plan) 0 70%,#6A5A1E)}
+.exo.calc .exo-body::before{content:"🧮 This case needs calculations: skip it if you are short of time."; display:block; font-weight:700; font-size:.88rem; color:#7A5C00; background:#FFF6CF; border:1.5px dashed #C9A100; border-radius:6px; padding:6px 10px; margin-bottom:10px}
+/* fix: the legend chip "chip exo" must not inherit the exercise-card styles */
+.legend{align-items:center}
+.chip.exo{margin:0; overflow:visible; border-width:1.5px; border-radius:99px; background:var(--plan-bg)}

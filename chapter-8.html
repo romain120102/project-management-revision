@@ -322,19 +322,28 @@
 </div>
 
 <h2 id="exercises">Exercises from the slides</h2>
-<p class="exo-intro">The eight in-class exercises, in the order of the course. They follow one thread on the cleared repo project: choose the method → staff the Scrum team → shape a sprint → build the backlog → write user stories → plan sprint 1 → read the sprint visuals → assess maturity. Try each one, then open the answer.</p>
+<p class="exo-intro">The eight in-class exercises of Session 8, in the order of the course. They follow one thread on the same running case, the <strong>cleared repo project</strong> (a new cleared repo service, RepoClear, for institutional and buy-side clients: client interface, trade capture, risk-limit control, clearing at the CCP, settlement): choose the method → staff the Scrum team → shape a sprint → build the backlog → write user stories → plan sprint 1 → read the sprint visuals → assess maturity. Each statement repeats the facts and earlier results it needs; try each one, then open the answer.</p>
 
 <div class="exo">
-  <div class="exo-head"><span class="n">EX 1</span><h3>Which workstreams could run Agile?</h3><small>slide 7</small></div>
+  <div class="exo-head"><span class="n">EX 1</span><h3>Which workstreams could run Agile?</h3><small>slides 4, 7–8</small></div>
   <div class="exo-body">
     <p>Take the four workstreams of the cleared repo project and decide, for each, whether Agile or predictive is the right method, and why.</p>
-    <div class="exo-given"><strong>The four workstreams:</strong>
-      <ul style="margin:4px 0 0">
-        <li><strong>Legal + onboarding:</strong> contract, clearing addendum, client eligibility.</li>
-        <li><strong>Execution + controls:</strong> trade capture and risk-limit control procedure.</li>
-        <li><strong>Clearing + capital:</strong> CCP runbook, margin and capital treatment.</li>
-        <li><strong>Settlement, finance + reports:</strong> reconciliation, accounting memo, client reporting.</li>
+    <div class="exo-given"><strong>The four workstreams and what we know about them:</strong>
+      <div class="tbl-wrap"><table>
+        <tr><th>Workstream</th><th>Content</th><th>Known facts from the case</th></tr>
+        <tr><td><strong>Legal + onboarding</strong></td><td>Contract, clearing addendum, client eligibility</td><td>Contract and addendum are legal documents, signed once; on the critical path (zero float).</td></tr>
+        <tr><td><strong>Execution + controls</strong></td><td>Trade capture and risk-limit control procedure</td><td>How traders will work and which limits apply are still uncertain; the desk can test usable slices. Controls follow the risk policies.</td></tr>
+        <tr><td><strong>Clearing + capital</strong></td><td>CCP runbook, margin and capital treatment</td><td>The CCP (central counterparty) imposes its interface; capital treatment goes through a regulatory gate.</td></tr>
+        <tr><td><strong>Settlement, finance + reports</strong></td><td>Reconciliation, accounting memo, client reporting</td><td>Accounting memo and reconciliation follow fixed rules and must be approved before go-live.</td></tr>
+      </table></div>
+      <p style="margin:8px 0 2px"><strong>The decision rule (project matrix, slide 4):</strong></p>
+      <ul style="margin:0">
+        <li><strong>Go Agile</strong> when requirements are unclear or will change, and the client wants to shape the product as it is built.</li>
+        <li><strong>Go predictive</strong> when scope, rules and the end date are fixed and well understood (a regulatory memo or a contractual deadline).</li>
+        <li><strong>Go hybrid</strong> when one axis is high and the other is low: plan the stable stream, iterate the uncertain one.</li>
+        <li><strong>Never chaos:</strong> if both complexity and uncertainty are extreme, stop and reduce uncertainty first (a proof of concept, not a sprint plan).</li>
       </ul>
+      <p style="margin:6px 0 0">Agile is not a default: it earns its place when uncertainty is high and the end user can stay involved.</p>
     </div>
     <p class="exo-lbl">Your task</p>
     <ol class="exo-task"><li>For each workstream, say Agile, predictive or hybrid.</li><li>Justify it on uncertainty, feedback and fixed constraints.</li><li>Name what would be delivered in a first two-week sprint.</li><li>Say how the two methods coexist in one plan and one report.</li></ol>
@@ -350,23 +359,38 @@
         <tr><td>Clearing + capital</td><td><span class="pill exist">Predictive</span></td><td>CCP interface is nonnegotiable; capital treatment follows a regulatory gate</td></tr>
         <tr><td>Settlement, finance + reports</td><td><span class="pill exist">Predictive</span></td><td>Accounting memo and reconciliation are rule-driven and gate go-live: no room to iterate</td></tr>
       </table></div>
-      <p>A single project can run both: Agile where the client shapes the product, predictive where rules and sign-offs fix the outcome. (See the project matrix in <a href="#why-agile">Why Agile</a>; what a first sprint delivers is answered in EX 3.)</p>
+      <p>A single project can run both: Agile where the client shapes the product, predictive where rules and sign-offs fix the outcome.</p>
+      <p><strong>First two-week sprint</strong> (answered later in the session, see EX 3): capture and validate a single trade end-to-end. <strong>One plan, one report</strong> (see EX 2): one Scrum team on the uncertain scope, the rest on milestones; the predictive streams are plugged in at the sprint review. (See the project matrix in <a href="#why-agile">Why Agile</a>.)</p>
     </div>
     <div class="box fr"><span class="tag">🇫🇷 Comment trouver la réponse</span>
       <ol>
-        <li>Pour chaque workstream, pose la question de la matrice (slide 4) : <strong>le résultat est-il déjà fixé</strong> (par la loi, une règle, un régulateur) ou <strong>va-t-il se découvrir</strong> en montrant des versions aux utilisateurs ?</li>
-        <li><strong>Legal</strong> : un contrat se signe une fois, son contenu est imposé, et il n'a aucune marge (zero float) → rien à « itérer » → <strong>prédictif</strong>. Même logique pour <strong>Clearing + capital</strong> (la CCP impose son interface, le capital suit une validation réglementaire) et <strong>Settlement/finance</strong> (comptabilité et rapprochement = règles fixes).</li>
-        <li><strong>Execution + controls</strong> est le seul où il y a de l'<strong>incertitude</strong> : on ne sait pas exactement comment le trader veut travailler ni quelles limites. Là, montrer une petite version au desk toutes les 2 semaines a de la valeur → Agile. Mais la partie <em>contrôles</em> reste imposée par les politiques de risque → <strong>hybride</strong>.</li>
-        <li>Piège : ce n'est pas la <strong>taille</strong> du workstream qui décide, c'est l'<strong>incertitude</strong> et l'utilité du retour client. Pour la question 4 : on garde <strong>un seul plan</strong> ; les workstreams prédictifs avancent par jalons, le workstream agile par sprints, et ils se rejoignent aux revues de sprint (voir EX 2).</li>
+        <li>Pour chaque workstream, pose la question de la matrice : <strong>le résultat est-il déjà fixé</strong> (par la loi, une règle, un régulateur, la CCP) ou <strong>va-t-il se découvrir</strong> en montrant des versions aux utilisateurs ?</li>
+        <li><strong>Legal</strong> : un contrat se signe une fois, son contenu est imposé, et il n'a aucune marge (zero float) → rien à « itérer » → <strong>prédictif</strong>. Même logique pour <strong>Clearing + capital</strong> (la CCP impose son interface, le capital passe une porte réglementaire) et <strong>Settlement/finance</strong> (comptabilité et rapprochement = règles fixes qui conditionnent le go-live).</li>
+        <li><strong>Execution + controls</strong> est le seul où il y a de l'<strong>incertitude</strong> : on ne sait pas exactement comment le trader veut travailler ni quelles limites. Montrer une petite version au desk toutes les 2 semaines a de la valeur → Agile. Mais la partie <em>contrôles</em> reste imposée par les politiques de risque → <strong>hybride</strong> (on itère le flux trader, on planifie le contrôle).</li>
+        <li>⚠ Piège : ce n'est pas la <strong>taille</strong> du workstream qui décide, c'est l'<strong>incertitude</strong> et l'utilité du retour utilisateur. Autre piège : répondre « Agile partout parce que c'est moderne ». Agile n'est pas un choix par défaut.</li>
+        <li>Tâches 3 et 4 : le corrigé de la slide 8 n'y répond pas directement ; les réponses arrivent plus loin dans la session (slide 13 : un seul plan, les streams prédictifs branchés à la sprint review ; slide 17 : premier sprint = saisir et valider un trade de bout en bout).</li>
+        <li>Remarque : la slide 8 dit « Hybrid » pour Execution + controls, puis la slide 12 dit « only execution + controls runs Agile ». C'est cohérent si on comprend « c'est le seul stream qui a une partie en sprints ».</li>
+        <li><strong>À l'examen :</strong> un tableau <em>workstream / method / why</em> ; justifie avec <em>uncertainty, value of feedback, fixed constraints (legal, regulatory, CCP)</em> ; conclus « one project can run both: Agile where the client shapes the product, predictive where rules and sign-offs fix the outcome ».</li>
       </ol>
     </div>
   </div></details>
 </div>
 
 <div class="exo">
-  <div class="exo-head"><span class="n">EX 2</span><h3>Staff the Scrum team for the Agile workstreams</h3><small>slide 12</small></div>
+  <div class="exo-head"><span class="n">EX 2</span><h3>Staff the Scrum team for the Agile workstreams</h3><small>slides 10–13</small></div>
   <div class="exo-body">
-    <p>Only execution + controls runs Agile. Staff that team, and spot the traps.</p>
+    <p>Result of EX 1: <strong>only execution + controls runs Agile</strong> (trade capture, client interface, risk-limit control); Legal, Clearing + capital and Settlement/finance stay predictive. Staff that Scrum team, and spot the traps.</p>
+    <div class="exo-given">
+      <p style="margin:0 0 2px"><strong>People available on the project:</strong> the FO desk lead (head of the repo trading desk, the business users), the Project Manager, a BA, the IT lead, a developer, a tester, Ops, Risk; plus the Legal and finance streams and the CCP as outside parties.</p>
+      <p style="margin:6px 0 2px"><strong>The three Scrum roles:</strong></p>
+      <div class="tbl-wrap"><table>
+        <tr><th>Role</th><th>What it owns</th></tr>
+        <tr><td><strong>Product Owner</strong></td><td>Owns the what &amp; why: sets and orders the product backlog. Maximises value (says no). Single voice for priority calls. Available enough to answer questions fast.</td></tr>
+        <tr><td><strong>Scrum Master</strong></td><td>Owns how well it runs: protects the process and the team. Removes blockers the team can't. Coaches Agile maturity. Not a boss: a servant-leader.</td></tr>
+        <tr><td><strong>Developers</strong></td><td>Build the increment. Cross-functional (all skills needed to reach "done"), self-organising, collectively accountable, right-sized.</td></tr>
+      </table></div>
+      <p style="margin:6px 0 0"><strong>Common role anti-patterns:</strong> proxy Product Owner (a stand-in with no real authority) · Scrum Master as manager (assigns tasks instead of coaching) · component silos (specialists who can't finish work alone) · part-time everyone (people split thin across too many projects).</p>
+    </div>
     <p class="exo-lbl">Questions to ask</p>
     <ul class="exo-qs"><li>Who has real authority over priorities for trade capture and client interface?</li><li>Who removes blockers between the desk, Ops, Risk?</li><li>Which skills are needed to take a slice from capture to tested control?</li><li>How does this team interface with the other predictive streams?</li></ul>
     <p class="exo-lbl">Your task</p>
@@ -381,25 +405,37 @@
         <tr><td><strong>Product Owner</strong></td><td>FO desk lead: owns trade capture priorities</td><td>Don't let them send a proxy</td></tr>
         <tr><td><strong>Scrum Master</strong></td><td>Project Manager: clears blockers with Ops, Risk and the CCP</td><td>Coach, don't revert to assigning</td></tr>
         <tr><td><strong>Developers</strong></td><td>BA, IT lead, dev, tester, Ops and Risk: capture to tested control</td><td>Avoid part-time split focus</td></tr>
-        <tr><td><strong>Interfaces</strong></td><td><strong>Legal and finance streams stay predictive, plugged in at sprint review</strong></td><td>No proxy PO; respect their fixed gates</td></tr>
+        <tr><td><strong>Interfaces</strong></td><td>Legal and finance streams stay predictive, plugged in at sprint review</td><td>No proxy PO; respect their fixed gates</td></tr>
       </table></div>
       <p>One Scrum team on the uncertain scope, the rest on milestones: a mixed project with a single plan. (See <a href="#roles">Scrum roles</a> and the anti-patterns.)</p>
     </div>
     <div class="box fr"><span class="tag">🇫🇷 Comment trouver la réponse</span>
       <ol>
-        <li><strong>Product Owner</strong> = celui qui a la <strong>vraie autorité</strong> sur les priorités du produit. Ici, le produit sert le desk FO, donc c'est le <strong>chef du desk FO</strong>. Pas un adjoint sans pouvoir : c'est l'anti-pattern « proxy PO ».</li>
-        <li><strong>Scrum Master</strong> = celui qui débloque les obstacles entre équipes (Ops, Risk, CCP). Le <strong>chef de projet</strong> connaît déjà tout le monde, c'est le bon choix. Piège : il ne doit pas redevenir un « chef » qui distribue les tâches (anti-pattern « Scrum Master as manager ») : il coache.</li>
-        <li><strong>Developers</strong> = toutes les compétences pour aller de la saisie du trade jusqu'au contrôle testé : BA, IT lead, dev, testeur, <strong>et aussi Ops et Risk</strong> (car le contrôle fait partie du « done »). Risque : des gens à temps partiel sur trop de projets.</li>
-        <li><strong>Lien avec le reste</strong> : les streams Legal et Finance restent en prédictif (EX 1) ; ils sont invités à la <strong>sprint review</strong> pour rester synchronisés, et l'équipe agile respecte leurs jalons fixes.</li>
+        <li><strong>Product Owner</strong> = celui qui a la <strong>vraie autorité</strong> sur les priorités du produit. Le produit (saisie des trades, interface client) sert le desk FO, donc c'est le <strong>chef du desk FO</strong>. ⚠ Piège : qu'il envoie un adjoint sans pouvoir de décision = anti-pattern « proxy PO ».</li>
+        <li><strong>Scrum Master</strong> = celui qui débloque les obstacles entre équipes (Ops, Risk, CCP). Le <strong>chef de projet</strong> connaît déjà tout le monde et a ce rôle de coordination : c'est le bon choix. ⚠ Piège : qu'il redevienne un « chef » qui distribue les tâches (anti-pattern « Scrum Master as manager ») : il doit coacher.</li>
+        <li><strong>Developers</strong> = <em>toutes</em> les compétences pour aller de la saisie du trade jusqu'au contrôle testé : BA, IT lead, dev, testeur, <strong>et aussi Ops et Risk</strong>. Pourquoi Ops et Risk ? Parce que le contrôle de limite fait partie du « done » : sans eux, l'équipe ne peut pas finir seule (anti-pattern « component silos »). Risque : des gens à temps partiel sur trop de projets.</li>
+        <li><strong>Lien avec le reste</strong> : Legal et Finance restent en prédictif (EX 1) ; ils sont invités à la <strong>sprint review</strong> pour rester synchronisés, et l'équipe agile respecte leurs jalons fixes (gates). Un seul plan pour tout le projet.</li>
+        <li>Remarque : le corrigé parle de « the CCP interface » dans le scope agile, alors que l'EX 1 mettait l'interface CCP dans Clearing + capital (prédictif). Retiens : l'équipe agile <em>se connecte</em> à la CCP, mais les règles de la CCP sont imposées.</li>
+        <li><strong>À l'examen :</strong> PO = FO desk lead (real authority, no proxy) ; SM = PM (removes blockers with Ops, Risk, CCP; servant-leader, coach not boss) ; Developers = cross-functional (BA, IT lead, dev, tester, Ops, Risk), full-time ; interfaces = predictive streams at the sprint review, one single plan.</li>
       </ol>
     </div>
   </div></details>
 </div>
 
 <div class="exo">
-  <div class="exo-head"><span class="n">EX 3</span><h3>Shape the first sprint</h3><small>slide 16</small></div>
+  <div class="exo-head"><span class="n">EX 3</span><h3>Shape the first sprint</h3><small>slides 14–17</small></div>
   <div class="exo-body">
-    <p>The onboarding project is moving to two-week sprints. Plan what the very first one should deliver.</p>
+    <p>The onboarding project is moving to <strong>two-week sprints</strong> on its Agile scope (execution + controls: trade capture by the desk and the risk-limit control, see EX 1 and EX 2). Plan what the very first sprint should deliver. The Product Owner is the FO desk lead; the detailed product backlog is not written yet (that is EX 4), so choose a few items inside this scope.</p>
+    <div class="exo-given"><strong>The four sprint events (slide 14):</strong>
+      <div class="tbl-wrap"><table>
+        <tr><th>Event</th><th>Purpose and timebox</th></tr>
+        <tr><td><strong>1 · Sprint Planning</strong></td><td>Agree the sprint goal and pull the backlog items the team can commit to.</td></tr>
+        <tr><td><strong>2 · Daily Scrum</strong></td><td>Fifteen minutes, same time daily. The Developers re-plan the day and surface blockers; not a status report.</td></tr>
+        <tr><td><strong>3 · Sprint Review</strong></td><td>Show the working increment to the desk and adapt the backlog on their feedback. Up to 1h per week of sprint.</td></tr>
+        <tr><td><strong>4 · Retrospective</strong></td><td>The team inspects how it worked and commits to one concrete improvement for next sprint.</td></tr>
+      </table></div>
+      <p style="margin:6px 0 2px"><strong>The sprint goal and cadence (slide 15):</strong> one clear objective in a single sentence · the goal stays fixed when scope must flex · it is the why, not a task list · by sprint end there is a usable (shippable) increment · sprints of 1 to 4 weeks, same length every time, no extensions (unfinished work returns to the backlog), no mid-sprint changes to the goal.</p>
+    </div>
     <p class="exo-lbl">Questions to ask</p>
     <ul class="exo-qs"><li>What single sprint goal would give the desk the most value first?</li><li>Which few backlog items support that goal and fit two weeks?</li><li>How will you run planning, the daily, the review and the retro?</li><li>What would you show at the review to prove real progress?</li></ul>
     <p class="exo-lbl">Your task</p>
@@ -421,19 +457,21 @@
     </div>
     <div class="box fr"><span class="tag">🇫🇷 Comment trouver la réponse</span>
       <ol>
-        <li><strong>Le but du sprint</strong> = une seule phrase, qui donne de la valeur <em>tout de suite</em> au desk. Le plus utile en premier, c'est de pouvoir <strong>saisir un trade et le valider</strong>, de bout en bout, même pour un seul trade.</li>
-        <li><strong>Les items</strong> : prends seulement ceux qui servent ce but et qui tiennent en 2 semaines : l'écran de saisie, les règles de validation, un journal d'audit simple. Piège : vouloir tout mettre ; « 3 ou 4 items », pas 10.</li>
-        <li><strong>Les 4 événements</strong> avec leur durée (slide 14) : planning (ici 2h), daily de 15 min, review = démo au desk, retro = une seule amélioration choisie.</li>
-        <li><strong>Le « done »</strong> doit être vérifiable : un trade de test passe de la saisie à la validation, et le desk le <strong>signe</strong>. C'est concret, pas « presque fini ».</li>
+        <li><strong>Le but du sprint</strong> = <em>une seule phrase</em>, qui donne de la valeur tout de suite au desk. Le plus utile en premier : pouvoir <strong>saisir un trade et le valider de bout en bout</strong>, même pour un seul trade. C'est petit, mais c'est un vrai morceau utilisable.</li>
+        <li><strong>Les items</strong> : seulement ceux qui servent ce but et tiennent en 2 semaines : l'écran de saisie (capturer), les règles de validation (valider), un journal d'audit simple (tracer ce qui s'est passé, utile pour les contrôles). ⚠ Piège : vouloir tout mettre ; la consigne dit « 3 ou 4 items ».</li>
+        <li><strong>Les 4 événements</strong> : planning 2h (la slide 14 ne donne pas de durée pour le planning : c'est le choix du corrigé) ; daily de <strong>15 min</strong> ; review = démo du flux au desk (au maximum 1h par semaine de sprint, donc ≤ 2h pour 2 semaines) ; retro = <strong>une</strong> amélioration choisie.</li>
+        <li><strong>Le « done »</strong> doit être vérifiable : un trade de test passe de la saisie à la validation, et le desk le <strong>signe</strong>. C'est la preuve à montrer à la review, pas un rapport d'avancement.</li>
+        <li>⚠ Piège : écrire un but-liste de tâches (« faire l'écran, faire les règles… »). Le but est le <em>pourquoi</em> ; les items sont le <em>comment</em>.</li>
+        <li><strong>À l'examen :</strong> <em>Sprint goal</em> (une phrase orientée valeur) + 3-4 <em>backlog items</em> + les 4 events avec timebox (planning, daily 15 min, review = demo to the desk, retro = one improvement) + <em>definition of done</em> vérifiable et signée par le desk.</li>
       </ol>
     </div>
   </div></details>
 </div>
 
 <div class="exo">
-  <div class="exo-head"><span class="n">EX 4</span><h3>Backlog session with the Product Owner: build the product backlog</h3><small>slide 22</small></div>
+  <div class="exo-head"><span class="n">EX 4</span><h3>Backlog session with the Product Owner: build the product backlog</h3><small>slides 21–23</small></div>
   <div class="exo-body">
-    <p>Notes from the sprint-zero session with the FO desk lead on the client interface and trade capture.</p>
+    <p>Notes from the sprint-zero session with the FO desk lead (the Product Owner) on the client interface and trade capture.</p>
     <div class="exo-given">
       <p style="margin:0 0 4px"><strong>Attendees:</strong> Product Owner (FO desk lead) · Scrum Master · BA · Ops · Risk · IT lead. <strong>Purpose:</strong> set priorities for the Agile scope before the first sprint.</p>
       <p style="margin:6px 0 2px"><strong>What the Product Owner asked for</strong></p>
@@ -451,6 +489,8 @@
         <li>Nothing ships to a client without the risk-limit control working.</li>
         <li>The desk is available for a review every two weeks, not more.</li>
       </ul>
+      <p style="margin:6px 0 2px"><strong>MoSCoW (slide 21):</strong> <em>Must</em> = non-negotiable, the release fails without it · <em>Should</em> = important but not vital, painful to omit, still survivable · <em>Could</em> = nice to have, only if time genuinely allows · <em>Won't</em> = explicitly out of scope this time, parked not forgotten.</p>
+      <p style="margin:4px 0 0"><strong>User story format:</strong> As a [who has the need], I want [what], so that [value]; plus an acceptance criterion (how we test it is done).</p>
     </div>
     <p class="exo-lbl">Your task</p>
     <ol class="exo-task"><li>Turn these notes into a product backlog: one item per need.</li><li>Write each item as a user story with an acceptance criterion.</li><li>Rank the items using MoSCoW, justified by predictability and speed.</li><li>Say what the first sprint pulls from the top of the backlog.</li></ol>
@@ -474,27 +514,32 @@
     </div>
     <div class="box fr"><span class="tag">🇫🇷 Comment trouver la réponse</span>
       <ol>
-        <li><strong>Une ligne par besoin</strong> : relis les notes et transforme chaque puce en une phrase « En tant que [qui], je [veux quoi] ». Les 5 demandes du PO donnent les items 1, 2, 3, 5, 6. La contrainte « rien ne part sans le contrôle de limite » devient l'item 4 (du point de vue de Risk). L'analytics de marge temps réel, explicitement exclue, devient l'item 8.</li>
-        <li><strong>Classer avec MoSCoW</strong> en appliquant la règle donnée par le PO : <strong>prévisibilité d'abord, vitesse ensuite</strong>. Sans fenêtre unique (1), sans saisie directe (2), sans statut en temps réel (3) ou sans contrôle (4), la release ne vaut rien → <strong>Must</strong>.</li>
-        <li><strong>Should</strong> = important mais on survit sans au début : l'API (5) ne concerne que les gros clients (les petits utilisent l'écran de l'item 1) ; la vue positions/marge (6) peut démarrer avec une vue journalière après le go-live.</li>
-        <li><strong>Won't</strong> : l'analytics temps réel (8), car le PO l'a déjà refusée (scope creep). L'écrire noir sur blanc est aussi utile qu'un Must : ça évite qu'elle revienne en douce.</li>
-        <li>Pièges / remarques : le corrigé n'a <strong>aucun « Could »</strong> ; il ajoute un item 7 (confirmation et rapport de « breaks » pour Ops) qui n'est pas dans les notes ; et il ne donne pas le critère d'acceptation de chaque story (à toi de l'écrire, ex. pour l'item 4 : « une capture au-delà de la limite est refusée »).</li>
+        <li><strong>Une ligne par besoin</strong> : relis les notes et transforme chaque puce en « As a [qui], I [veux quoi] ». Les 5 demandes du PO donnent les items 1 (fenêtre unique), 2 (saisie directe), 3 (statut en temps réel), 5 (API), 6 (vue positions/marge). La contrainte « rien ne part sans le contrôle de limite » devient l'item 4, vu par <strong>Risk</strong>. L'analytics de marge temps réel, explicitement exclue, devient l'item 8.</li>
+        <li><strong>Classer avec MoSCoW</strong> en appliquant la règle du PO : <strong>prévisibilité d'abord, vitesse ensuite</strong>. Sans fenêtre unique (1), sans saisie directe (2), sans statut en temps réel (3) ou sans contrôle (4), la release échoue → <strong>Must</strong>.</li>
+        <li><strong>Should</strong> = important mais on survit sans au début : l'API (5) ne concerne que les gros clients (les petits utilisent l'écran de l'item 1) ; la vue positions/marge (6) peut démarrer avec une vue journalière après le go-live ; la confirmation et le rapport de « breaks » pour Ops (7) protègent le règlement sans bloquer la saisie.</li>
+        <li><strong>Won't</strong> : l'analytics temps réel (8), déjà refusée par le PO (scope creep). L'écrire noir sur blanc est aussi utile qu'un Must : ça l'empêche de revenir en douce.</li>
+        <li><strong>Critères d'acceptation</strong> (le corrigé n'en donne pas ; exemples à écrire toi-même) : #2 « one client instruction creates one trade record, with no manual step » ; #3 « every reject shows a reason » ; #4 « a capture above the limit is refused ».</li>
+        <li><strong>Premier sprint</strong> : on tire le haut du backlog, donc les Must (#1 à #4), découpés petit (voir EX 6).</li>
+        <li>Remarques : le corrigé n'a <strong>aucun « Could »</strong> ; l'item 7 (Ops) n'est pas dans les notes de la réunion (Ops était présent mais sa demande n'est pas écrite).</li>
+        <li><strong>À l'examen :</strong> un tableau <em># / user story / MoSCoW / why</em>, chaque item relié à une phrase du PO, classement justifié par <em>predictability first, then speed</em>, le contrôle de risque en Must, le Won't écrit explicitement, et « sprint 1 pulls the Musts from the top ».</li>
       </ol>
     </div>
   </div></details>
 </div>
 
 <div class="exo">
-  <div class="exo-head"><span class="n">EX 5</span><h3>One product, three buyers, three user stories</h3><small>slide 28</small></div>
+  <div class="exo-head"><span class="n">EX 5</span><h3>One product, three buyers, three user stories</h3><small>slides 26–29</small></div>
   <div class="exo-body">
-    <p>Same RepoClear client interface and trade-capture scope as the backlog session. Write one story for each buyer.</p>
+    <p>Same RepoClear client interface and trade-capture scope as the backlog session (EX 4). Write one user story for each buyer.</p>
     <div class="exo-given">
-      <ul style="margin:0">
-        <li><strong>Economic buyer: the COO.</strong> Budget holder for the clearing operation. "What is the return on this investment?"</li>
-        <li><strong>Technical buyer: the IT lead.</strong> Architecture, integration and security. "Will it work in our environment?"</li>
-        <li><strong>User buyer: the Sponsor.</strong> Speaks for the desk and its day-to-day users. "Will this make my life easier?"</li>
-      </ul>
-      <p style="margin:6px 0 0">For each: <strong>AS</strong> … <strong>I WANT</strong> … <strong>SO THAT</strong> …</p>
+      <p style="margin:0 0 2px"><strong>The product scope (backlog of EX 4):</strong> #1 one window across all cleared products, integrated with the existing interfaces · #2 straight-through capture, no Ops re-keying · #3 captured / cleared / rejected status in real time, with a reason on rejects · #4 risk-limit check before a capture is accepted · #5 standard API for large clients · #6 consolidated positions and margin view · #7 same-day confirmation and break report for Ops · #8 real-time margin analytics (Won't).</p>
+      <p style="margin:6px 0 2px"><strong>The three buyers and what they care about (slide 26):</strong></p>
+      <div class="tbl-wrap"><table>
+        <tr><th>Economic buyer: the COO</th><th>Technical buyer: the IT lead</th><th>User buyer: the Sponsor</th></tr>
+        <tr><td>Budget holder for the clearing operation. "What is the return on this investment?"</td><td>Architecture, integration and security. "Will it work in our environment?"</td><td>Speaks for the desk and its day-to-day users. "Will this make my life easier?"</td></tr>
+        <tr><td>Business case &amp; ROI · total cost of ownership · risk &amp; vendor stability · strategic fit · time to value at scale</td><td>System integration &amp; APIs · security &amp; compliance · scalability &amp; performance · implementation complexity · support &amp; SLAs</td><td>Ease of use &amp; onboarding · workflow fit · time to value · reliability &amp; speed · training &amp; support</td></tr>
+      </table></div>
+      <p style="margin:6px 0 0"><strong>Story format (slide 27):</strong> <strong>AS</strong> who has the problem (the persona, in their context) · <strong>I WANT</strong> what they want to achieve, not the technical solution · <strong>SO THAT</strong> the value or outcome it creates for them. The "so that" is what you are judged on.</p>
     </div>
     <p><em>Ten minutes: each 'so that' must speak to what that buyer cares about.</em></p>
   </div>
@@ -512,20 +557,37 @@
     </div>
     <div class="box fr"><span class="tag">🇫🇷 Comment trouver la réponse</span>
       <ol>
-        <li><strong>AS</strong> : écris le rôle <em>avec son contexte</em> (pas juste « le COO », mais « le COO responsable du budget du clearing »).</li>
-        <li><strong>I WANT</strong> : choisis dans le backlog (EX 4) la fonctionnalité qui parle le plus à cette personne. COO → la saisie directe sans ressaisie (item 2 : ça coûte moins cher). IT lead → l'intégration au portail existant et au service de limites via une API standard (items 1, 4, 5). Sponsor/desk → le statut en temps réel avec le motif de rejet (item 3).</li>
-        <li><strong>SO THAT</strong> : c'est la partie la plus importante. Reprends la liste de ce qui intéresse chaque acheteur (slide 26) : le COO veut un <strong>retour sur investissement</strong> (moins de coûts et d'erreurs) ; l'IT veut <strong>sécurité, montée en charge, SLAs</strong> ; l'utilisateur veut que sa <strong>vie soit plus simple</strong> (plus d'appels pour courir après les trades).</li>
-        <li>Piège : écrire trois fois le même « so that ». Le produit est le même, mais la <strong>raison de dire oui</strong> change selon qui signe. Remarque : d'habitude le sponsor est plutôt celui qui finance ; ici la slide en fait le porte-parole des utilisateurs du desk (user buyer).</li>
+        <li><strong>AS</strong> : écris le rôle <em>avec son contexte</em> (pas juste « the COO », mais « the COO accountable for the clearing operation's budget »).</li>
+        <li><strong>I WANT</strong> : choisis dans le backlog la fonctionnalité qui parle le plus à cette personne. COO → la saisie directe sans ressaisie (item 2 : moins de travail manuel = moins de coût). IT lead → se brancher sur le portail existant et le service de limites via une API standard (items 1, 4, 5). Sponsor/desk → le statut en temps réel avec le motif de rejet (item 3).</li>
+        <li><strong>SO THAT</strong> : la partie la plus importante. Reprends la liste « they care about » : le COO veut un <strong>retour sur investissement</strong> (moins de coûts et d'erreurs, investissement récupéré dès le pilote) ; l'IT veut <strong>sécurité, montée en charge, SLAs</strong> ; l'utilisateur veut que sa <strong>vie soit plus simple</strong> (plus d'appels pour courir après les trades, confiance dès le premier jour).</li>
+        <li>⚠ Piège : écrire trois fois le même « so that ». Le produit est le même, mais la <strong>raison de dire oui</strong> change selon qui signe. Autre piège : mettre une solution technique dans le « I want » du COO (il veut un résultat, pas une architecture).</li>
+        <li>Remarque : d'habitude le sponsor est celui qui finance ; ici la slide en fait le porte-parole des utilisateurs du desk (user buyer), et c'est le COO qui tient le budget.</li>
+        <li><strong>À l'examen :</strong> trois stories complètes <em>AS / I WANT / SO THAT</em>, chaque « so that » relié aux mots-clés du buyer : <em>ROI, total cost of ownership</em> (COO) ; <em>integration, security, scalability, SLAs</em> (IT) ; <em>workflow fit, reliability, time to value</em> (user).</li>
       </ol>
     </div>
   </div></details>
 </div>
 
 <div class="exo">
-  <div class="exo-head"><span class="n">EX 6</span><h3>Turn the product backlog into sprint 1</h3><small>slide 30</small></div>
+  <div class="exo-head"><span class="n">EX 6</span><h3>Turn the product backlog into sprint 1</h3><small>slides 30–31</small></div>
   <div class="exo-body">
-    <p>Starting from the product backlog of EX 4, plan the first sprint.</p>
-    <div class="exo-given"><strong>Planning assumptions:</strong> two-week sprint; one pilot client and one trade type. Assume the existing portal and risk-test service are available. No estimates are supplied: state capacity assumptions and validate them with the team.</div>
+    <p>Starting from the product backlog built with the Product Owner (EX 4), plan the first sprint of the Scrum team (PO = FO desk lead, Scrum Master = PM, Developers = BA, IT lead, dev, tester, Ops, Risk).</p>
+    <div class="exo-given">
+      <p style="margin:0 0 2px"><strong>The product backlog (result of EX 4):</strong></p>
+      <div class="tbl-wrap"><table>
+        <tr><th>#</th><th>Backlog item</th><th>MoSCoW</th></tr>
+        <tr><td class="num">1</td><td>One window across all cleared products, integrated with the existing interfaces</td><td>Must</td></tr>
+        <tr><td class="num">2</td><td>Client instruction captured straight through, no Ops re-keying</td><td>Must</td></tr>
+        <tr><td class="num">3</td><td>Captured / cleared / rejected status in real time, with a reason on rejects</td><td>Must</td></tr>
+        <tr><td class="num">4</td><td>Every capture checked against the risk limit before it is accepted</td><td>Must</td></tr>
+        <tr><td class="num">5</td><td>Standard API for large clients</td><td>Should</td></tr>
+        <tr><td class="num">6</td><td>Positions and margin consolidated across cleared products</td><td>Should</td></tr>
+        <tr><td class="num">7</td><td>Same-day confirmation and break report for Ops</td><td>Should</td></tr>
+        <tr><td class="num">8</td><td>Real-time margin analytics</td><td>Won't (this release)</td></tr>
+      </table></div>
+      <p style="margin:6px 0 2px"><strong>Planning assumptions:</strong> two-week sprint; one pilot client and one trade type. Assume the existing portal and risk-test service are available (nothing is said about the CCP interface, which belongs to the predictive clearing stream). No estimates are supplied: state capacity assumptions and validate them with the team.</p>
+      <p style="margin:4px 0 0"><strong>Rules to respect:</strong> the PO owns and orders the product backlog; the Developers own the sprint backlog (theirs to commit to). Definition of Done: tested, reviewed, documented, signed off, and on this project control sign-off before anything is "done". The PO's priorities: predictability first, then speed; nothing ships without the risk-limit control.</p>
+    </div>
     <p class="exo-lbl">Your task</p>
     <ol class="exo-task"><li>Define one Sprint Goal for a usable client-interface and trade-capture slice.</li><li>Select items by backlog number. Split large stories; explain what fits and what stays out.</li><li>Turn each selected slice into delivery tasks: build, integrate, test and meet the Definition of Done.</li><li>Identify who agrees the goal and scope, who owns the plan, and who must be consulted.</li></ol>
     <p class="exo-lbl">Be ready to explain</p>
@@ -546,20 +608,23 @@
     </div>
     <div class="box fr"><span class="tag">🇫🇷 Comment trouver la réponse</span>
       <ol>
-        <li><strong>Prends le haut du backlog</strong> (EX 4) : les 4 « Must » (#1 à #4). Les Should (#5 à #7) attendent un prochain sprint, le Won't (#8) est hors release.</li>
-        <li><strong>Découpe</strong> chaque Must pour qu'il tienne en 2 semaines, en utilisant les hypothèses : <strong>un seul client pilote, un seul type de trade</strong>. Ex. #1 « une fenêtre pour tous les produits » devient « <em>une</em> saisie de trade dans le portail existant ».</li>
-        <li><strong>Dépendances</strong> : le statut « cleared » dépend de l'interface CCP, qui n'est pas prête (elle est dans un workstream prédictif). Donc #3 est réduit à « captured / rejected » : on livre ce qu'on peut sans bloquer le sprint. Et #4 garde un test « service indisponible » : c'est la réponse à « que se passe-t-il si une dépendance n'est pas prête ? ».</li>
-        <li>Pour chaque morceau, écris des <strong>tâches concrètes</strong> (construire, connecter, tester) et la <strong>preuve</strong> que c'est fini (« une instruction crée un seul enregistrement »). Le « done » inclut la signature du contrôle.</li>
-        <li><strong>Qui décide quoi</strong> : le but du sprint est fixé par toute la Scrum Team ; ce sont les <strong>Developers</strong> qui choisissent combien ils peuvent prendre (capacité) ; Risk, Ops, portail et CCP sont <strong>consultés</strong>. Piège : le sponsor n'a pas à « approuver » le sprint backlog. Remarque : la slide-corrigé ne réécrit pas la phrase du Sprint Goal ; son titre la résume (« a small, controlled capture slice »), proche de l'EX 3.</li>
+        <li><strong>Prends le haut du backlog</strong> : les 4 « Must » (#1 à #4). Les Should (#5 à #7) attendent un prochain sprint, le Won't (#8) est hors release.</li>
+        <li><strong>Découpe</strong> chaque Must pour qu'il tienne en 2 semaines, grâce aux hypothèses : <strong>un seul client pilote, un seul type de trade</strong>, portail et service de risque existants. Ex. #1 « une fenêtre pour tous les produits » devient « <em>une</em> saisie de trade dans le portail existant » ; #2 devient « <em>une</em> instruction capturée sans ressaisie ».</li>
+        <li><strong>Dépendance non prête</strong> : le statut « cleared » a besoin de l'interface CCP, qui n'est pas dans les hypothèses (elle relève du stream prédictif). Donc #3 est réduit à « captured / rejected » : on livre ce qu'on peut sans bloquer le sprint, le reste attend. Et #4 inclut un test « risk service unavailable » : si le service ne répond pas, le trade n'est pas accepté. C'est la réponse à « que se passe-t-il si une dépendance n'est pas prête ? ».</li>
+        <li><strong>Pourquoi cet ordre (#1, #2, #4, #3)</strong> : on ne peut afficher un statut (#3) qu'une fois le trade saisi (#2) et passé au contrôle (#4). Prévisibilité = le client voit l'état + le contrôle tourne ; vitesse = saisie sans ressaisie.</li>
+        <li>Pour chaque morceau, écris des <strong>tâches concrètes</strong> (mapper, brancher, tester) et la <strong>preuve</strong> que c'est fini (« one instruction creates one record »). Le « done » inclut la <strong>signature du contrôle</strong>.</li>
+        <li><strong>Qui décide quoi</strong> : PO + Developers discutent valeur et périmètre ; les <strong>Developers</strong> choisissent ce qui tient dans leur capacité et planifient ; toute la <strong>Scrum Team</strong> s'accorde sur le Sprint Goal ; le Scrum Master facilite ; Risk, Ops, portail et CCP sont <strong>consultés</strong>. ⚠ Piège : faire « approuver » le sprint backlog par le sponsor. Le sprint backlog appartient aux Developers.</li>
+        <li>Remarque : le corrigé ne réécrit pas la phrase du Sprint Goal ; son titre la résume (« a small, controlled capture slice »), proche de l'EX 3 (« capture and validate a single trade end-to-end »).</li>
+        <li><strong>À l'examen :</strong> Sprint Goal en une phrase ; items #1, #2, #4, #3 découpés (one pilot client, one trade type) ; tâches + preuves de test ; #3 sans « cleared » (CCP dependency) ; DoD = integrated, tested, reviewed + control sign-off ; defer #5-#7, #8 out ; roles: Scrum Team agrees the goal, Developers own the sprint backlog, SM facilitates, Risk/Ops/CCP consulted.</li>
       </ol>
     </div>
   </div></details>
 </div>
 
-<div class="exo">
-  <div class="exo-head"><span class="n">EX 7</span><h3>Identify the two sprint visuals</h3><small>slide 32</small></div>
+<div class="exo calc">
+  <div class="exo-head"><span class="n">EX 7</span><h3>Identify the two sprint visuals</h3><span class="calc-badge">🧮 CALCULATIONS</span><small>slides 18, 32–33</small></div>
   <div class="exo-body">
-    <p>Two visuals of the same sprint (snapshot at the end of day 5).</p>
+    <p>Two visuals of the same sprint 1 (snapshot at the end of day 5 of a 10-day sprint). Scrum has four artifacts: the <strong>product backlog</strong> (ordered list of everything the product may need), the <strong>sprint backlog</strong> (the goal plus the items committed to this sprint), the <strong>task board</strong> and the <strong>burn charts</strong>.</p>
     <div class="exo-given">
       <p style="margin:0 0 4px"><strong>Visual A</strong></p>
       <div class="tbl-wrap"><table>
@@ -568,7 +633,7 @@
         <tr><td>Test limits</td><td>Live status</td><td>Portal entry</td></tr>
         <tr><td>Control sign-off</td><td></td><td>Capture / persist</td></tr>
       </table></div>
-      <p style="margin:8px 0 4px"><strong>Visual B</strong></p>
+      <p style="margin:8px 0 4px"><strong>Visual B</strong> (values read on the chart: actual line 8, 8, 7, 6, 6, 5 on days 0 to 5; reference line straight from 8 on day 0 to 0 on day 10)</p>
       <svg viewBox="0 0 360 200" role="img" aria-label="Visual B: tasks not done by sprint day, reference and actual lines" style="max-width:420px">
         <g stroke="#DCE1EA"><line x1="40" y1="20" x2="330" y2="20"/><line x1="40" y1="55" x2="330" y2="55"/><line x1="40" y1="90" x2="330" y2="90"/><line x1="40" y1="125" x2="330" y2="125"/></g>
         <line x1="40" y1="160" x2="330" y2="160" stroke="#14213D"/><line x1="40" y1="160" x2="40" y2="14" stroke="#14213D"/>
@@ -581,7 +646,7 @@
       </svg>
     </div>
     <p class="exo-lbl">Your task</p>
-    <ol class="exo-task"><li>Which is the task board and which is the burn chart?</li></ol>
+    <ol class="exo-task"><li>Which is the task board and which is the burn chart? (Then say what each tells you on day 5.)</li></ol>
   </div>
   <details><summary>Show the answer <span class="hint">+ how to find it</span></summary><div>
     <div class="box ex"><span class="tag">✓ Answer · two views of sprint progress</span>
@@ -594,19 +659,33 @@
     </div>
     <div class="box fr"><span class="tag">🇫🇷 Comment trouver la réponse</span>
       <ol>
-        <li><strong>A a des colonnes « To do / In progress / Done »</strong> et des noms de tâches : c'est une photo de l'état des tâches <em>à un instant</em> → le <strong>task board</strong> (tableau des tâches). Compte : 3 + 2 + 3 = <strong>8 tâches</strong> au total.</li>
-        <li><strong>B a un axe du temps</strong> (jours du sprint 0 à 10) et un axe « tâches pas finies » : c'est l'évolution du reste à faire → la <strong>burndown chart</strong> (courbe qui doit « brûler » jusqu'à 0).</li>
-        <li><strong>Lire B</strong> : la ligne grise (référence) part de 8 tâches au jour 0 et descend régulièrement jusqu'à 0 au jour 10, donc 8 ÷ 10 = <strong>0,8 tâche par jour</strong> → au jour 5 elle est à <strong>4</strong>. La ligne réelle est à <strong>5</strong> : l'équipe a <strong>1 tâche de retard</strong>.</li>
-        <li>Vérifie la cohérence : 8 tâches - 3 finies = <strong>5 pas finies</strong>, exactement le point du jour 5 sur B. Les paliers plats (jours 0-1 et 3-4) = rien n'a été fini ces jours-là : c'est le signal d'alerte à discuter au daily.</li>
+        <li><strong>A a des colonnes « To do / In progress / Done »</strong> et des noms de tâches : c'est une photo de l'état des tâches <em>à un instant</em> → le <strong>task board</strong>. Compte : 3 + 2 + 3 = <strong>8 tâches</strong> au total.</li>
+        <li><strong>B a un axe du temps</strong> (jours 0 à 10) et un axe « tâches pas finies » : c'est l'évolution du reste à faire → la <strong>burndown chart</strong> (la courbe doit « brûler » jusqu'à 0 à la fin du sprint).</li>
+        <li><strong>Lire B</strong> : la ligne de référence part de 8 au jour 0 et arrive à 0 au jour 10, donc 8 ÷ 10 = <strong>0,8 tâche par jour</strong> ; au jour 5 : 8 − 5 × 0,8 = <strong>4</strong>. La ligne réelle est à <strong>5</strong> : l'équipe a <strong>1 tâche de retard</strong>.</li>
+        <li><strong>Vérifie la cohérence</strong> : 8 tâches − 3 finies = <strong>5 pas finies</strong>, exactement le point du jour 5 sur B. Les paliers plats (jours 0-1 et 3-4) = rien n'a été fini ces jours-là : la slide 18 dit « a flat line means nothing is finishing ».</li>
+        <li>⚠ Piège : confondre burn-<em>down</em> (reste à faire dans le sprint, descend) et burn-<em>up</em> (travail fait sur plusieurs releases, monte). Ici la courbe descend → burndown.</li>
+        <li><strong>À l'examen :</strong> A = task board (status now: 3 to do, 2 in progress, 3 done; who works on what next) ; B = sprint burndown (5 remaining vs 4 reference on day 5 → 1 task behind → discuss blockers at the daily and re-plan). « Use both. »</li>
       </ol>
     </div>
   </div></details>
 </div>
 
 <div class="exo">
-  <div class="exo-head"><span class="n">EX 8</span><h3>Assess your maturity</h3><small>slide 38</small></div>
+  <div class="exo-head"><span class="n">EX 8</span><h3>Assess your maturity</h3><small>slides 36–39</small></div>
   <div class="exo-body">
-    <p>Judge where the in-class project's organisation sits on the maturity ladder, and what would raise it.</p>
+    <p>Judge where the in-class project's organisation (the bank running the cleared repo project) sits on the maturity ladder, and what would raise it.</p>
+    <div class="exo-given"><strong>The five maturity levels (slide 36):</strong>
+      <div class="tbl-wrap"><table>
+        <tr><th>Level</th><th>Description</th></tr>
+        <tr><td><strong>1 · Initial</strong></td><td>Ad-hoc and reactive: success rests on individual heroics.</td></tr>
+        <tr><td><strong>2 · Repeatable</strong></td><td>Basic processes exist and are reused on similar projects.</td></tr>
+        <tr><td><strong>3 · Defined</strong></td><td>Standard methods are documented and used across the org.</td></tr>
+        <tr><td><strong>4 · Managed</strong></td><td>Projects are measured and controlled with hard data.</td></tr>
+        <tr><td><strong>5 · Optimising</strong></td><td>Practice is continuously improved from evidence.</td></tr>
+      </table></div>
+      <p style="margin:6px 0 2px"><strong>What moves you up (slide 37):</strong> write it down (documented standard) → measure it (real data on cost, schedule, quality) → review and adjust (lessons fed back) → invest in people. Climb one rung at a time: you can't manage by data before you've defined the process.</p>
+      <p style="margin:6px 0 2px"><strong>What we know about the organisation:</strong> experienced people deliver similar builds again and again (e.g. the IT lead "has delivered similar builds many times") by reusing an informal playbook; nothing is an org-wide written standard and each PM works their own way. KPIs such as SPI, CPI and control sign-offs were only defined in Session 7.</p>
+    </div>
     <p class="exo-lbl">Questions to ask</p>
     <ul class="exo-qs"><li>Are projects here run from documented standards, or from memory?</li><li>Is performance measured with real data, or by gut feel?</li><li>Do lessons from one project actually change the next?</li><li>Where would you honestly place the organisation today?</li></ul>
     <p class="exo-lbl">Your task</p>
@@ -627,18 +706,48 @@
     </div>
     <div class="box fr"><span class="tag">🇫🇷 Comment trouver la réponse</span>
       <ol>
-        <li>Rappelle-toi l'échelle : 1 Initial (héros, improvisation) → 2 Repeatable (on réutilise ce qui a marché sur des projets similaires) → 3 Defined (méthode écrite, commune à toute l'organisation) → 4 Managed (piloté par des chiffres) → 5 Optimising (amélioration continue).</li>
-        <li>Monte l'échelle marche par marche avec les questions : y a-t-il une méthode ? Oui, l'IT lead « a déjà livré des projets similaires », on réutilise un playbook <strong>informel</strong> → au moins niveau 2. Est-elle <strong>écrite et commune à tous</strong> ? Non, chaque chef de projet fait à sa façon → pas encore niveau 3. Donc <strong>niveau 2</strong>.</li>
-        <li>Le <strong>plus gros manque</strong> = ce qui sépare du niveau suivant : une méthode documentée et partagée. L'<strong>action</strong> = l'écrire : un cycle de vie projet standard + des modèles (templates).</li>
-        <li>Piège : viser directement le niveau 4 ou 5. On ne peut pas piloter par les chiffres (niveau 4, avec les KPIs de la Session 7) tant que la méthode n'est pas définie (niveau 3). Une marche à la fois, et une note <strong>honnête</strong>.</li>
+        <li><strong>Monte l'échelle marche par marche</strong> et arrête-toi à la première marche que l'organisation ne remplit pas.</li>
+        <li>Niveau 2 ? Y a-t-il des façons de faire <strong>réutilisées</strong> sur des projets similaires ? Oui : un playbook informel, des gens qui ont « déjà livré des builds similaires ». → au moins <strong>niveau 2</strong>.</li>
+        <li>Niveau 3 ? La méthode est-elle <strong>écrite et commune à toute l'organisation</strong> ? Non : chaque PM fait à sa façon. → on s'arrête : <strong>niveau 2 (Repeatable)</strong>.</li>
+        <li>Le <strong>plus gros manque</strong> = ce qui sépare du niveau suivant : une méthode documentée et partagée. L'<strong>action</strong> = l'écrire et l'adopter : un cycle de vie projet standard + des modèles (templates).</li>
+        <li>⚠ Piège : viser directement le niveau 4 ou 5 (« mesurer avec des KPIs »). On ne peut pas piloter par les chiffres (niveau 4, avec les KPIs de la Session 7) tant que la méthode n'est pas définie (niveau 3). Une marche à la fois : « a solid, repeatable level beats a fragile, aspirational one ».</li>
+        <li>Remarque : la slide d'exercice ne donne aucun fait sur l'organisation ; les faits ci-dessus viennent du corrigé (slide 39) et du cas de la Session 7.</li>
+        <li><strong>À l'examen :</strong> <em>current level</em> (2, Repeatable) + <em>evidence</em> (informal playbook reused, no org-wide standard) + <em>biggest gap</em> (no documented shared method) + <em>next step</em> (standard lifecycle and templates → level 3) + <em>then</em> measure with KPIs → level 4.</li>
       </ol>
     </div>
   </div></details>
 </div>
 
+<h2 id="qcm">QCM: 20 questions</h2>
+<p class="qcm-intro">One right answer per question. Click an option: the answer and its explanation appear. Options are shuffled each time.</p>
+<section class="qcm">
+<script type="application/json" class="qcm-data">[
+ {"q":"In the model answer, which method is chosen for the Legal + onboarding workstream, and why?","o":["Agile: the client shapes the contract through repeated reviews","Hybrid: the eligibility rules are uncertain and still moving","Predictive: the addendum is fixed, signed once, zero float","Agile: legal is a small workstream, so short sprints are cheap"],"a":2,"e":"Un contrat est imposé et signé une fois, sans marge → <strong>prédictif</strong>, rien à itérer. La taille du workstream ne décide jamais de la méthode."},
+ {"q":"Which workstream is the only one the model answer runs (partly) in sprints?","o":["Clearing + capital","Execution + controls","Settlement, finance + reports","Legal + onboarding"],"a":1,"e":"Seul <strong>Execution + controls</strong> a de l'incertitude (workflow du trader, limites) → hybride : sprints testés avec le desk, contrôles imposés par les politiques de risque. Clearing suit la CCP et une porte réglementaire."},
+ {"q":"Spot the trap: what decides Agile vs predictive for a workstream in this session?","o":["The size of the workstream and the size of its budget","The sponsor's preference and past project habits","The number of people involved and their seniority","The uncertainty and the value of user feedback"],"a":3,"e":"La slide 8 : « Uncertainty and the value of feedback decide the method, not the size of the workstream ». Le piège est la taille."},
+ {"q":"Both complexity and uncertainty are extreme. What does the project matrix recommend?","o":["Reduce uncertainty first with a proof of concept","Go Agile with one-week sprints to learn as fast as possible","Go predictive with phased milestones and gates","Go hybrid: plan one axis and iterate on the other"],"a":0,"e":"« Never chaos » : on réduit d'abord l'incertitude (proof of concept), pas un plan de sprints. Hybride, c'est quand un seul axe est élevé."},
+ {"q":"Who is the Product Owner of the Scrum team in the model answer?","o":["The Project Manager","The IT lead","The FO desk lead","The Head of Risk"],"a":2,"e":"Le PO doit avoir la <strong>vraie autorité</strong> sur les priorités de la saisie des trades : le <strong>chef du desk FO</strong>. Le PM est Scrum Master."},
+ {"q":"Why does the model answer put Ops and Risk among the Developers?","o":["Because they own the product backlog items on risk and controls","Because a slice goes from capture to tested control, no silos","Because the Scrum Master must manage their daily task lists","Because they are only consulted part-time, once per sprint"],"a":1,"e":"Les Developers doivent être <strong>cross-functional</strong> : le contrôle testé fait partie du « done », donc Ops et Risk sont dans l'équipe (pas de « component silos »)."},
+ {"q":"What is the watch-out for the Scrum Master (the PM) in the model answer?","o":["Don't let the desk send a proxy to events","Avoid part-time split focus across projects","Respect the fixed gates of the Legal workstream","Coach, don't revert to assigning tasks"],"a":3,"e":"Anti-pattern « Scrum Master as manager » : il doit coacher, pas distribuer les tâches. « Don't send a proxy » est la mise en garde pour le PO."},
+ {"q":"What is the sprint goal of the first sprint in the model answer (slide 17)?","o":["Capture and validate a single trade end-to-end","Deliver the full client portal for all products","Integrate the CCP interface and margin view","Write the whole product backlog up front"],"a":0,"e":"Un but petit mais réel : <strong>saisir et valider un trade de bout en bout</strong>. Vouloir tout le portail en 2 semaines est le piège classique."},
+ {"q":"According to the course, how long is the Daily Scrum?","o":["One hour per week of sprint","Two hours at the start of the sprint","Fifteen minutes, same time every day","As long as needed to report status"],"a":2,"e":"<strong>15 minutes</strong>, même heure chaque jour ; les Developers replanifient la journée. Ce n'est pas un compte rendu de statut. « Up to 1h per week » concerne la Sprint Review."},
+ {"q":"In the backlog session, how does the Product Owner rank his two priorities?","o":["Speed first, then predictability","Predictability first, then speed","Cost first, then speed of capture","Controls first, then cost savings"],"a":1,"e":"Le PO dit : « predictability first, then speed » ; le client doit connaître l'état de son trade, et vite. Tout le classement MoSCoW découle de cette règle."},
+ {"q":"Which item is ranked 'Won't (this release)' in the product backlog?","o":["Standard API for the largest clients","Consolidated positions and margin view","Same-day confirmation and break report","Real-time margin analytics"],"a":3,"e":"Le PO avait déjà jugé l'analytics de marge temps réel comme du <strong>scope creep</strong>. API, vue positions et rapport Ops sont des <em>Should</em>."},
+ {"q":"Why is the standard API for large clients only a Should, not a Must?","o":["Item 1 already covers screen users; API = speed for big flows","The IT lead refused to build it before the CCP interface is live","The PO ruled it scope creep during the backlog ranking session","It depends on the risk-limit control, which must ship first"],"a":0,"e":"L'API sert la vitesse pour les plus gros flux, mais les petits clients utilisent l'écran (item 1) : on survit sans au début → <strong>Should</strong>."},
+ {"q":"The constraint 'nothing ships to a client without the risk-limit control working' becomes which backlog item?","o":["#1, a Should written from the client's point of view","#4, a Must written from Risk's point of view","#7, a Should written from the Ops point of view","#8, a Won't for this release, parked as scope creep"],"a":1,"e":"La contrainte devient l'item <strong>#4</strong>, écrit du point de vue de <strong>Risk</strong>, et c'est un <strong>Must</strong> puisque rien ne part sans lui."},
+ {"q":"In the three-buyer exercise, what does the COO's 'so that' focus on?","o":["Integrating securely with existing systems and staying within SLAs","Stopping the desk from chasing trades by phone all day","Cutting operating cost and errors, recovering the investment","Scaling the platform to the largest clients' volumes"],"a":2,"e":"Le COO est l'<strong>economic buyer</strong> : ROI, coût total. Sécurité/SLAs = IT lead (technical buyer) ; fin des appels = sponsor (user buyer)."},
+ {"q":"In the model answer, who is the 'user buyer' and what does their story ask for?","o":["The COO, straight-through capture with fewer manual errors","The IT lead, a standard API for the largest clients' flows","The Product Owner, a consolidated positions and margin view","The Sponsor, real-time trade status with a rejection reason"],"a":3,"e":"Le <strong>Sponsor</strong> parle pour le desk et ses utilisateurs : il veut le statut en temps réel avec un motif de rejet, pour que le desk arrête de courir après les trades par téléphone."},
+ {"q":"Which backlog items does sprint 1 select in the model answer (slide 31)?","o":["#1, #2, #4 and #3, each cut to one small slice","#1 to #7, everything in the backlog except the Won't","#5, #6 and #7, the Shoulds for Ops and clients","Only #4, the risk control, as a single slice"],"a":0,"e":"Le sprint 1 tire les 4 <strong>Must</strong> (#1, #2, #4, #3), découpés pour un client pilote et un type de trade. #5 à #7 sont reportés, #8 est hors release."},
+ {"q":"Why does the sprint 1 status slice show only 'captured / rejected', not 'cleared'?","o":["The Product Owner did not want it in the first slice","The 'cleared' status waits for the CCP interface","It was ruled scope creep in the backlog session","The desk reviews the portal only every two weeks"],"a":1,"e":"Le statut « cleared » dépend de l'<strong>interface CCP</strong>, qui n'est pas dans les hypothèses du sprint. On livre ce qu'on peut sans bloquer le sprint."},
+ {"q":"Spot the trap: in sprint 1 planning, who selects what fits capacity and owns the sprint backlog?","o":["The sponsor, who approves the sprint backlog","The Scrum Master, who assigns the tasks","The Developers, with the SM facilitating","The Product Owner alone, who ranks the items"],"a":2,"e":"Les <strong>Developers</strong> choisissent ce qui tient dans leur capacité et possèdent le sprint backlog ; la Scrum Team s'accorde sur le goal, le SM facilite. Le corrigé précise : « not sponsor approval »."},
+ {"q":"On the sprint burndown chart, what does a <strong>flat stretch</strong> of the actual line mean?","o":["The team is exactly on plan for those days of the sprint","New work was added to the sprint backlog on those days","The Scrum Master did not update the chart on those days","Nothing was finished on those days: remaining work stayed"],"a":3,"e":"Slide 18 : « a flat line means nothing is finishing ». La courbe réelle ne baisse que quand des tâches passent en Done ; un palier = rien de fini ces jours-là, à discuter au Daily Scrum. Être dans le plan, c'est suivre la ligne de référence ; du travail ajouté ferait remonter la courbe."},
+ {"q":"In the maturity exercise, at which level does the model answer place the organisation?","o":["Level 1: Initial","Level 2: Repeatable","Level 3: Defined","Level 4: Managed"],"a":1,"e":"Un playbook informel est réutilisé sur des builds similaires (niveau 2), mais rien n'est un standard écrit pour toute l'organisation (pas encore niveau 3). Prochaine étape : cycle de vie standard et templates."}
+]</script>
+</section>
 
 </main>
 </div>
+<script src="assets/exam.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>
